@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ride Booking Details - Review Submission</title>
+<!-- Tailwind CSS v3 with Plugins -->
+
+
+<style data-purpose="base-enhancements">
+    /* Remove tap highlight on mobile devices */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #E2E8F0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:-apple-system,BlinkMacSystemFont,SF Pro Text,SF Pro Display,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}[multiple],[type=date],[type=datetime-local],[type=email],[type=month],[type=number],[type=password],[type=search],[type=tel],[type=text],[type=time],[type=url],[type=week],input:where(:not([type])),select,textarea{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0;padding:.5rem .75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000}[multiple]:focus,[type=date]:focus,[type=datetime-local]:focus,[type=email]:focus,[type=month]:focus,[type=number]:focus,[type=password]:focus,[type=search]:focus,[type=tel]:focus,[type=text]:focus,[type=time]:focus,[type=url]:focus,[type=week]:focus,input:where(:not([type])):focus,select:focus,textarea:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);border-color:#2563eb}input::-moz-placeholder,textarea::-moz-placeholder{color:#6b7280;opacity:1}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-meridiem-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-year-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");background-position:right .5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}[multiple],[size]:where(select:not([size="1"])){background-image:none;background-position:0 0;background-repeat:unset;background-size:initial;padding-right:.75rem;-webkit-print-color-adjust:unset;print-color-adjust:unset}[type=checkbox],[type=radio]{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;-moz-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}[type=checkbox]{border-radius:0}[type=radio]{border-radius:100%}[type=checkbox]:focus,[type=radio]:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}[type=checkbox]:checked,[type=radio]:checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}[type=checkbox]:checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0'/%3E%3C/svg%3E")}@media (forced-colors:active) {[type=checkbox]:checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=radio]:checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3C/svg%3E")}@media (forced-colors:active) {[type=radio]:checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=checkbox]:checked:focus,[type=checkbox]:checked:hover,[type=radio]:checked:focus,[type=radio]:checked:hover{border-color:transparent;background-color:currentColor}[type=checkbox]:indeterminate{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3E%3C/svg%3E");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}@media (forced-colors:active) {[type=checkbox]:indeterminate{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=checkbox]:indeterminate:focus,[type=checkbox]:indeterminate:hover{border-color:transparent;background-color:currentColor}[type=file]{background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}[type=file]:focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.z-30{z-index:30}.-ml-1{margin-left:-.25rem}.mb-2\.5{margin-bottom:.625rem}.ml-1{margin-left:.25rem}.ml-3{margin-left:.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.contents{display:contents}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-\[420px\]{max-width:420px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.translate-y-\[-6px\]{--tw-translate-y:-6px}.scale-\[2\.2\],.translate-y-\[-6px\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-\[2\.2\]{--tw-scale-x:2.2;--tw-scale-y:2.2}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-\[\#00B14F\]\/30{border-color:rgba(0,177,79,.3)}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246/var(--tw-border-opacity,1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.border-gray-200\/80{border-color:rgba(229,231,235,.8)}.border-transparent{border-color:transparent}.bg-\[\#00B14F\]{--tw-bg-opacity:1;background-color:rgb(0 177 79/var(--tw-bg-opacity,1))}.bg-\[\#E7F6E9\]{--tw-bg-opacity:1;background-color:rgb(231 246 233/var(--tw-bg-opacity,1))}.bg-\[\#F0F4FC\]{--tw-bg-opacity:1;background-color:rgb(240 244 252/var(--tw-bg-opacity,1))}.bg-\[\#F7F9FC\]{--tw-bg-opacity:1;background-color:rgb(247 249 252/var(--tw-bg-opacity,1))}.bg-\[\#F7F9FC\]\/95{background-color:rgba(247,249,252,.95)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.fill-current{fill:currentColor}.fill-none{fill:none}.stroke-current{stroke:currentColor}.stroke-2{stroke-width:2}.stroke-\[2\.5\]{stroke-width:2.5}.stroke-\[2\]{stroke-width:2}.stroke-\[3\]{stroke-width:3}.object-cover{-o-object-fit:cover;object-fit:cover}.object-center{-o-object-position:center;object-position:center}.p-0{padding:0}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2\.5{padding:.625rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-6{padding-bottom:1.5rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[28px\]{font-size:28px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-\[\#00B14F\]{--tw-text-opacity:1;color:rgb(0 177 79/var(--tw-text-opacity,1))}.text-\[\#1F2937\]{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39/var(--tw-text-opacity,1))}.text-gray-950{--tw-text-opacity:1;color:rgb(3 7 18/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:bg-\[\#009e46\]:hover{--tw-bg-opacity:1;background-color:rgb(0 158 70/var(--tw-bg-opacity,1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.hover\:bg-gray-200\/60:hover{background-color:rgba(229,231,235,.6)}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.active\:bg-\[\#008a3d\]:active{--tw-bg-opacity:1;background-color:rgb(0 138 61/var(--tw-bg-opacity,1))}.active\:bg-gray-100:active{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.active\:bg-gray-200:active{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:p-4{padding:1rem}}</style>
+<style>
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #0B57D0!important;outline-offset:2px!important}
+.svg-inline--fa{display:inline-block;height:1em;overflow:visible;vertical-align:-.125em;box-sizing:content-box}
+.em-skip{position:absolute;left:-9999px;top:0;z-index:100}
+.em-skip:focus{left:8px;top:8px;background:#fff;color:#111;padding:10px 14px;border-radius:10px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-0 sm:p-4" data-page-lang="en">
+<!-- BEGIN: MobileContainer -->
+<div class="w-full max-w-[420px] bg-[#F7F9FC] min-h-screen shadow-2xl flex flex-col justify-between overflow-x-hidden relative" data-purpose="ios-device-frame">
+<!-- BEGIN: StatusBarAndNav -->
+<header class="sticky top-0 z-30 bg-[#F7F9FC]/95 backdrop-blur-md">
+<!-- Status Bar Area -->
+
+<!-- Navigation Bar -->
+<nav class="flex items-center justify-between px-5 py-3" data-purpose="app-navigation"><button aria-label="Go back" class="p-1.5 -ml-1 text-gray-800 hover:bg-gray-200/60 rounded-full transition-colors" type="button">
+<svg aria-hidden="true" class="w-6 h-6 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<h1 class="text-lg font-bold text-gray-900 tracking-tight flex-1 ml-3" data-i18n="header_title">Ride Booking Details</h1>
+<div class="flex items-center gap-3"><button id="lang-toggle-btn" type="button" aria-label="Switch language to Thai / สลับเป็นภาษาไทย" class="px-2 py-1 text-xs font-bold rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-1 shadow-sm"><span class="">TH</span><span class="text-gray-400 font-normal">/ EN</span></button>
+<!-- Safety Icon -->
+<button aria-label="Safety center" class="text-[#00B14F] p-1 hover:bg-emerald-50 rounded-full" type="button">
+<svg aria-hidden="true" class="w-6 h-6 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- User Profile Icon -->
+<button aria-label="User profile" class="w-8 h-8 rounded-full bg-[#00B14F] flex items-center justify-center text-white" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+<path clip-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div></nav>
+</header>
+<!-- END: StatusBarAndNav -->
+<!-- BEGIN: MainContent -->
+<main class="px-4 pb-6 space-y-3.5 flex-1"><!-- Arrived Safely Banner Card -->
+<section class="bg-white rounded-2xl border border-[#00B14F]/30 p-3.5 flex items-start gap-3.5 shadow-sm" data-purpose="trip-completion-banner">
+<div aria-hidden="true" class="w-10 h-10 rounded-full bg-[#00B14F] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+<svg aria-hidden="true" class="w-6 h-6 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4.5 12.75l6 6 9-13.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="leading-tight flex-1" id="arrived-banner-text">
+<h2 class="font-bold text-gray-900 text-[15px] tracking-tight" data-i18n="arrived_title">Arrived safely at Sukhumvit Soi</h2>
+<p class="text-xs text-gray-500 mt-1 font-normal leading-relaxed" data-i18n="arrived_subtitle">
+Trip completed at 09:38 • Ride with Somchai P.
+</p>
+</div>
+</section>
+
+<!-- Total Paid Card -->
+<section class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100" data-purpose="fare-summary-card">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold tracking-wider text-gray-500 uppercase" data-i18n="total_paid_label">TOTAL PAID</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#E7F6E9] text-[#00B14F] text-xs font-semibold">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+<path d="M21 18v1a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v1h-9a2 2 0 00-2 2v8a2 2 0 002 2h9zm-9-2h10V8H12v8zm4-2.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"></path>
+</svg>
+EmeraldPay
+</span>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<div class="text-[28px] font-black text-gray-950 tracking-tight" id="fare-amount-container">
+169 <span class="text-2xl font-bold" data-i18n="currency_baht">Baht</span>
+</div>
+<button aria-label="Download receipt" class="inline-flex items-center gap-1 text-[#00B14F] text-sm font-semibold hover:underline" type="button">
+<svg aria-hidden="true" class="w-4 h-4 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span data-i18n="receipt_btn" class="">Receipt</span>
+</button>
+</div>
+<button type="button" aria-expanded="false" aria-label="View fare breakdown" aria-controls="em-breakdown" id="em-breakdown-btn" class="w-full mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-600 font-medium cursor-pointer text-left">
+<span class="" data-i18n="fare_breakdown">View fare breakdown (4 items)</span>
+<svg aria-hidden="true" class="w-4 h-4 text-gray-400 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M19.5 8.25l-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</section>
+
+<!-- Review and Compliments Section -->
+<section class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-4" data-purpose="driver-rating-and-compliments">
+<!-- Driver Profile Header -->
+<div class="flex items-center gap-3" id="driver-header-label">
+<div class="relative w-14 h-14 rounded-full overflow-hidden shrink-0 border border-gray-200" aria-hidden="true">
+<img alt="" aria-hidden="true" class="w-full h-full object-cover object-center scale-[2.2] translate-y-[-6px]" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23D7E3DC'/%3E%3Ccircle cx='32' cy='25' r='12' fill='%2378938A'/%3E%3Cpath d='M10 64c2-14 11-21 22-21s20 7 22 21z' fill='%2378938A'/%3E%3C/svg%3E">
+</div>
+<div>
+<h3 class="font-bold text-gray-900 text-base leading-snug" data-i18n="driver_question">
+How was your ride with Somchai?
+</h3>
+<p class="text-xs text-gray-500 mt-0.5" id="em-car">Toyota Corolla Altis • <span aria-hidden="true">1กข 8421</span><span class="sr-only">plate 1, Gor Gai, Khor Khai, 8 4 2 1</span></p>
+</div>
+</div>
+
+<!-- Rating Star Chips -->
+<div class="flex justify-between items-center gap-2 pt-1" role="radiogroup" aria-label="Rating" data-purpose="rating-star-selector">
+<button role="radio" aria-checked="false" aria-label="1 star" class="w-12 h-11 rounded-xl bg-[#F0F4FC] flex items-center justify-center text-gray-800 hover:bg-gray-200 transition-colors" type="button">
+<svg aria-hidden="true" class="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
+<path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button role="radio" aria-checked="false" aria-label="2 stars" class="w-12 h-11 rounded-xl bg-[#F0F4FC] flex items-center justify-center text-gray-800 hover:bg-gray-200 transition-colors" type="button">
+<svg aria-hidden="true" class="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
+<path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button role="radio" aria-checked="false" aria-label="3 stars" class="w-12 h-11 rounded-xl bg-[#F0F4FC] flex items-center justify-center text-gray-800 hover:bg-gray-200 transition-colors" type="button">
+<svg aria-hidden="true" class="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
+<path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button role="radio" aria-checked="true" aria-label="4 stars" class="w-12 h-11 rounded-xl bg-[#00B14F] flex items-center justify-center text-white shadow-sm" type="button">
+<svg aria-hidden="true" class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+<path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path>
+</svg>
+</button>
+<button role="radio" aria-checked="false" aria-label="5 stars" class="w-12 h-11 rounded-xl bg-[#F0F4FC] flex items-center justify-center text-gray-800 hover:bg-gray-200 transition-colors" type="button">
+<svg aria-hidden="true" class="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
+<path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+
+<!-- Add compliments sub-heading -->
+<div class="pt-2">
+<p class="text-xs text-gray-600 font-semibold mb-2.5" data-i18n="compliments_label">Add compliments (optional)</p>
+<div class="grid grid-cols-2 gap-2" role="group" aria-label="Compliments" data-purpose="compliments-grid">
+<!-- Compliment 1 -->
+<button role="checkbox" aria-checked="false" class="flex items-center gap-2 p-2.5 rounded-xl bg-[#F0F4FC] text-gray-700 text-xs font-medium text-left hover:bg-gray-200 transition-colors" type="button">
+<svg aria-hidden="true" class="w-4 h-4 text-gray-600 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span data-i18n="compliment_conversation" class="">Conversation</span>
+</button>
+<!-- Compliment 2 (Selected) -->
+<button role="checkbox" aria-checked="true" class="flex items-center justify-between p-2.5 rounded-xl bg-[#E7F6E9] text-[#00B14F] text-xs font-semibold text-left" type="button">
+<div class="flex items-center gap-2 truncate">
+<svg aria-hidden="true" class="w-4 h-4 text-[#00B14F]" fill="currentColor" viewBox="0 0 24 24">
+<circle cx="12" cy="4" r="2.5"></circle>
+<path d="M19 13v-2c-1.54.02-3.09-.75-4.07-1.83l-1.29-1.43c-.4-.44-1.01-.69-1.64-.69-.64 0-1.25.26-1.66.71L7.54 10.9A3.01 3.01 0 006.75 13H9c0-1.1.9-2 2-2h1.5l1.64 1.83C15.11 13.9 16.96 15 19 15v-2zM8 15c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm0 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path>
+</svg>
+<span class="truncate font-semibold" data-i18n="compliment_assisted">Assisted ride</span>
+</div>
+<svg aria-hidden="true" class="w-4 h-4 text-[#00B14F] fill-current shrink-0 ml-1" viewBox="0 0 24 24">
+<path clip-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" fill-rule="evenodd"></path>
+</svg>
+</button>
+<!-- Compliment 3 -->
+<button role="checkbox" aria-checked="false" class="flex items-center gap-2 p-2.5 rounded-xl bg-[#F0F4FC] text-gray-700 text-xs font-medium text-left hover:bg-gray-200 transition-colors" type="button">
+<svg aria-hidden="true" class="w-4 h-4 text-gray-600 stroke-[2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span data-i18n="compliment_safe_driving" class="">Safe driving</span>
+</button>
+<!-- Compliment 4 -->
+<button role="checkbox" aria-checked="false" class="flex items-center gap-2 p-2.5 rounded-xl bg-[#F0F4FC] text-gray-700 text-xs font-medium text-left hover:bg-gray-200 transition-colors" type="button">
+<svg aria-hidden="true" class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 24 24">
+<path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.04 3H5.81l1.04-3zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"></path>
+<circle cx="7.5" cy="14.5" r="1.5"></circle>
+<circle cx="16.5" cy="14.5" r="1.5"></circle>
+</svg>
+<span data-i18n="compliment_clean_car" class="">Clean car</span>
+</button>
+</div>
+</div>
+
+<!-- Driver Tip Selector Section -->
+<div class="pt-2">
+<p id="tip-label" class="text-xs text-gray-800 font-semibold mb-2.5">
+<span data-i18n="tip_label" class="">Add tip for driver</span> <span class="text-gray-500 font-normal" data-i18n="tip_subtext">(100% goes to Somchai)</span>
+</p>
+<div class="grid grid-cols-4 gap-2" role="radiogroup" aria-labelledby="tip-label" data-purpose="driver-tip-chips">
+<!-- No Tip -->
+<button role="radio" aria-checked="false" aria-label="No tip" class="h-11 rounded-xl bg-[#F0F4FC] text-gray-800 text-xs font-semibold flex items-center justify-center hover:bg-gray-200 transition-colors" type="button">
+<span data-i18n="no_tip" class="">No tip</span>
+</button>
+<!-- 20 Baht Selected -->
+<button role="radio" aria-checked="true" aria-label="Tip 20 Baht" class="h-11 rounded-xl bg-[#00B14F] text-white text-xs font-bold flex items-center justify-center shadow-sm" type="button">
+20 ฿
+</button>
+<!-- 50 Baht -->
+<button role="radio" aria-checked="false" aria-label="Tip 50 Baht" class="h-11 rounded-xl bg-[#F0F4FC] text-gray-800 text-xs font-semibold flex items-center justify-center hover:bg-gray-200 transition-colors" type="button">
+50 ฿
+</button>
+<!-- 100 Baht -->
+<button role="radio" aria-checked="false" aria-label="Tip 100 Baht" class="h-11 rounded-xl bg-[#F0F4FC] text-gray-800 text-xs font-semibold flex items-center justify-center hover:bg-gray-200 transition-colors" type="button">
+100 ฿
+</button>
+</div>
+</div>
+</section>
+
+<!-- Issue Reporting Card -->
+<button role="button" aria-label="Report an issue or lost item" class="w-full bg-white rounded-xl px-4 py-3 border border-gray-200/80 flex items-center justify-between cursor-pointer hover:bg-gray-50 active:bg-gray-100 transition-colors text-left" data-purpose="report-issue-banner" type="button">
+<div class="flex items-center gap-2.5">
+<div class="text-red-600 flex items-center justify-center" aria-hidden="true">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<rect height="18" rx="2" stroke-width="2" width="18" x="3" y="3"></rect>
+<path d="M9.75 9.75c0-1.24 1.01-2.25 2.25-2.25s2.25 1.01 2.25 2.25c0 1.5-2.25 2-2.25 3.25m0 2.75h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-xs font-bold text-gray-800" aria-hidden="true" data-i18n="report_issue">Report an issue or lost item</span>
+</div>
+<svg aria-hidden="true" class="w-4 h-4 text-gray-400 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M8.25 4.5l7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+
+<!-- Action Buttons -->
+<div class="pt-2 space-y-2.5" data-purpose="cta-buttons">
+<!-- Primary Submit Button -->
+<button aria-label="Submit feedback" class="w-full h-12 bg-[#00B14F] hover:bg-[#009e46] active:bg-[#008a3d] text-white rounded-xl font-bold text-[15px] flex items-center justify-center gap-2 shadow-sm transition-colors" type="button">
+<span data-i18n="submit_feedback" class="">Submit Feedback</span>
+<svg aria-hidden="true" class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Secondary Return Button -->
+<button aria-label="Skip and return to home" class="w-full h-12 bg-[#F0F4FC] active:bg-gray-200 border border-transparent text-[#1F2937] rounded-xl font-semibold text-[14px] flex items-center justify-center transition-colors" type="button">
+<span data-i18n="skip_return" class="">Skip &amp; Return to Home</span>
+</button>
+</div></main>
+<!-- END: MainContent -->
+</div>
+<!-- END: MobileContainer -->
+
+
+
+
+
+
+
+
+<script>
+window.EM_PAGE=function(EM){
+  var TH={"header_title": "รายละเอียดการเดินทาง", "arrived_title": "ถึงซอยสุขุมวิทอย่างปลอดภัย", "arrived_subtitle": "เดินทางเสร็จเวลา 09:38 • เดินทางกับสมชาย ป.", "total_paid_label": "ยอดชำระทั้งหมด", "currency_baht": "บาท", "receipt_btn": "ใบเสร็จ", "fare_breakdown": "ดูรายละเอียดค่าโดยสาร (4 รายการ)", "driver_question": "การเดินทางกับสมชายเป็นอย่างไร?", "compliments_label": "เพิ่มคำชม (ไม่บังคับ)", "compliment_conversation": "คุยสนุก", "compliment_assisted": "ช่วยเหลือระหว่างเดินทาง", "compliment_safe_driving": "ขับขี่ปลอดภัย", "compliment_clean_car": "รถสะอาด", "tip_label": "ให้ทิปคนขับ", "tip_subtext": "(สมชายได้รับ 100%)", "no_tip": "ไม่ให้ทิป", "report_issue": "แจ้งปัญหาหรือของหาย", "submit_feedback": "ส่งความคิดเห็น", "skip_return": "ข้ามและกลับหน้าแรก"};
+  var EN={};document.querySelectorAll('[data-i18n]').forEach(function(e){EN[e.getAttribute('data-i18n')]=e.textContent.trim();});
+  var btn=document.getElementById('lang-toggle-btn');
+  btn.addEventListener('click',function(){setTimeout(apply,0);});
+  function apply(){var th=EM.th();
+    document.querySelectorAll('[data-i18n]').forEach(function(e){var k=e.getAttribute('data-i18n');e.textContent=th?(TH[k]||EN[k]):EN[k];});
+    btn.innerHTML=th?'<span>EN</span><span class="text-gray-400 font-normal">/ TH</span>':'<span>TH</span><span class="text-gray-400 font-normal">/ EN</span>';
+    btn.setAttribute('aria-label',th?'Switch language to English / เปลี่ยนเป็นภาษาอังกฤษ':'Switch language to Thai / สลับเป็นภาษาไทย');
+    document.getElementById('em-car').innerHTML=th?'โตโยต้า โคโรลล่า อัลติส • <span aria-hidden="true">1กข 8421</span><span class="sr-only">ทะเบียน 1 ก ข 8 4 2 1</span>':'Toyota Corolla Altis • <span aria-hidden="true">1กข 8421</span><span class="sr-only">plate 1, Gor Gai, Khor Khai, 8 4 2 1</span>';
+    stars.forEach(function(b,i){b.setAttribute('aria-label',th?(i+1)+' ดาว':(i+1)+(i?' stars':' star'));});
+    tips.forEach(function(b,i){b.setAttribute('aria-label',i?(th?'ทิป ':'Tip ')+[0,20,50,100][i]+(th?' บาท':' Baht'):(th?'ไม่ให้ทิป':'No tip'));});
+    bdRender();EM.refreshPairs();}
+  var tl=document.querySelector('[data-i18n="total_paid_label"]'),amt=document.getElementById('fare-amount-container');
+  EM.pair([tl.parentNode,amt],function(){return EM.text(tl).replace(/^./,function(c){return c;})+': '+EM.text(amt)+(EM.th()?' ชำระด้วย EmeraldPay':', paid with EmeraldPay');});
+  var stars=[].slice.call(document.querySelectorAll('[data-purpose="rating-star-selector"] [role="radio"]'));
+  var tips=[].slice.call(document.querySelectorAll('[data-purpose="driver-tip-chips"] [role="radio"]'));
+  EM.choice(stars,{attr:'aria-checked',swapSvg:true});
+  EM.choice(tips,{attr:'aria-checked'});
+  // compliments switch on and off, using the design's selected style
+  var comps=[].slice.call(document.querySelectorAll('[data-purpose="compliments-grid"] [role="checkbox"]'));
+  var onCls=comps.filter(function(c){return c.getAttribute('aria-checked')==='true';})[0].className;
+  var offCls=comps.filter(function(c){return c.getAttribute('aria-checked')!=='true';})[0].className;
+  comps.forEach(function(c){c.addEventListener('click',function(){var on=c.getAttribute('aria-checked')!=='true';c.setAttribute('aria-checked',String(on));c.className=on?onCls:offCls;});});
+  // fare breakdown
+  var bb=document.getElementById('em-breakdown-btn');var bd=document.createElement('dl');bd.id='em-breakdown';bd.hidden=true;bd.className='mt-3 space-y-1.5 text-sm text-gray-700';
+  bb.insertAdjacentElement('afterend',bd);
+  function bdRender(){var th=EM.th();var rows=th?[['ค่าโดยสารเริ่มต้น',35],['ระยะทางและเวลา',138],['ค่าบริการ',15],['ส่วนลด',-19]]:[['Base fare',35],['Distance and time',138],['Booking fee',15],['Promo',-19]];
+    bd.innerHTML=rows.map(function(r){return '<div class="flex justify-between"><dt>'+r[0]+'</dt><dd class="font-semibold">'+(r[1]<0?'−'+(-r[1]):r[1])+(th?' บาท':' Baht')+'</dd></div>';}).join('');}
+  bb.addEventListener('click',function(){var open=bd.hidden;bd.hidden=!open;bb.setAttribute('aria-expanded',String(open));});
+  var submit=document.querySelector('button[aria-label="Submit feedback"]');
+  var skip=document.querySelector('button[aria-label="Skip and return to home"]');
+  if(submit)submit.addEventListener('click',function(){EM.go('home',EM.th()?'ขอบคุณ ส่งความคิดเห็นแล้ว':'Thanks. Your feedback was sent.');});
+  if(skip)skip.addEventListener('click',function(){EM.go('home');});
+  apply();
+};
+</script>
+<script>/* Emerald Mobility: shared screen-reader layer added on top of the Stitch screens.
+   It changes behaviour and labels only. Speech always comes from VoiceOver / TalkBack. */
+(function () {
+  "use strict";
+  var PAGES = { home: "home.html", dest: "where-to.html", pickup: "pickup.html", confirm: "select-ride.html", trip: "ride.html", cancel: "cancel.html", review: "review.html" };
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem("em-" + k); localStorage.setItem("em-" + k, v); } catch (e) { return null; } }
+  function sess(k, v) { try { if (v === undefined) { var x = sessionStorage.getItem("em-" + k); sessionStorage.removeItem("em-" + k); return x; } sessionStorage.setItem("em-" + k, v); } catch (e) { return null; } }
+
+  var EM = window.EM = {
+    store: store,
+    lang: function () { return store("lang") || "en"; },
+    th: function () { return EM.lang() === "th"; },
+    go: function (page, msg) { if (msg) sess("announce", msg); location.href = PAGES[page]; },
+    back: function (fallback) {
+      var sameSite = document.referrer && document.referrer.indexOf(location.origin) === 0;
+      if (sameSite && history.length > 1) history.back(); else location.href = PAGES[fallback || "home"];
+    },
+    announce: function (msg, urgent) {
+      var el = document.getElementById(urgent ? "em-live-assertive" : "em-live-polite");
+      if (!el) return;
+      el.textContent = "";
+      setTimeout(function () { el.textContent = msg; }, 80);
+      clearTimeout(el._t); el._t = setTimeout(function () { el.textContent = ""; }, 10000);
+    },
+    /* Make a set of buttons behave as a single choice, reusing the design's own selected / unselected styles */
+    choice: function (buttons, opts) {
+      opts = opts || {};
+      var attr = opts.attr || "aria-pressed";
+      var sel = buttons.filter(function (b) { return b.getAttribute(attr) === "true"; })[0] || buttons[0];
+      var unsel = buttons.filter(function (b) { return b !== sel; })[0];
+      var on = { cls: sel.className, style: sel.getAttribute("style") || "", svg: sel.querySelector("svg") && sel.querySelector("svg").outerHTML };
+      var off = { cls: unsel.className, style: unsel.getAttribute("style") || "", svg: unsel.querySelector("svg") && unsel.querySelector("svg").outerHTML };
+      buttons.forEach(function (b) {
+        if (!b.hasAttribute(attr)) b.setAttribute(attr, String(b === sel));
+        b.addEventListener("click", function () {
+          buttons.forEach(function (x) {
+            var s = x === b ? on : off;
+            x.setAttribute(attr, String(x === b));
+            x.className = s.cls;
+            if (s.style) x.setAttribute("style", s.style); else x.removeAttribute("style");
+            if (opts.swapSvg && s.svg && x.querySelector("svg")) x.querySelector("svg").outerHTML = s.svg;
+          });
+          if (opts.onChange) opts.onChange(b);
+        });
+      });
+    }
+  };
+
+  /* A small label and its value are read together in one stop, e.g. "Total paid: 169 Baht" */
+  var pairs = [];
+  EM.pair = function (els, textFn) {
+    els = els.filter(Boolean); if (!els.length) return;
+    var sr = document.createElement("span"); sr.className = "sr-only";
+    els[0].parentNode.insertBefore(sr, els[0]);
+    els.forEach(function (e) { e.setAttribute("aria-hidden", "true"); });
+    var p = { sr: sr, fn: textFn }; pairs.push(p); sr.textContent = textFn();
+  };
+  EM.refreshPairs = function () { pairs.forEach(function (p) { p.sr.textContent = p.fn(); }); };
+  EM.text = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+  /* A short title that labels a block is read as a heading */
+  EM.heading = function (el, level) { if (el) { el.setAttribute("role", "heading"); el.setAttribute("aria-level", String(level || 3)); } };
+
+  function plateWords(p, th) {
+    var names = { "ก": th ? "ก" : "Gor Gai", "ข": th ? "ข" : "Khor Khai", "น": th ? "น" : "Nor Nu" };
+    return p.replace(/[\s-]/g, "").split("").map(function (c) { return names[c] || c; }).join(", ");
+  }
+  EM.plateWords = plateWords;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    /* live regions for announcements */
+    ["polite", "assertive"].forEach(function (k) {
+      var d = document.createElement("div");
+      d.id = "em-live-" + k; d.className = "sr-only";
+      d.setAttribute("aria-live", k); d.setAttribute("aria-atomic", "true");
+      document.body.appendChild(d);
+    });
+
+    /* decorative phone chrome is hidden from screen readers */
+    document.querySelectorAll('[data-purpose="ios-status-bar"],[data-purpose="home-indicator"],[data-purpose="ios-home-indicator"],[data-purpose="map-view"],[data-purpose="map-background"]').forEach(function (e) { e.setAttribute("aria-hidden", "true"); });
+
+    /* anything styled as a button but built from a div becomes a real button, so it is one stop read as "..., button" */
+    document.querySelectorAll('[role="button"]:not(button):not(a)').forEach(function (e) {
+      if (e.querySelector("button,a,input")) { e.tabIndex = 0; e.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); e.click(); } }); return; }
+      var b = document.createElement("button");
+      b.type = "button";
+      for (var i = 0; i < e.attributes.length; i++) { var a = e.attributes[i]; if (a.name !== "role" && a.name !== "tabindex") b.setAttribute(a.name, a.value); }
+      while (e.firstChild) b.appendChild(e.firstChild);
+      e.parentNode.replaceChild(b, e);
+    });
+
+    /* Information is never focusable like a control: labelled text blocks become plain text for the screen reader */
+    document.querySelectorAll("[aria-label]").forEach(function (e) {
+      var tag = e.tagName;
+      var role = e.getAttribute("role");
+      if (/^(BUTTON|A|INPUT|SELECT|TEXTAREA|NAV|SVG)$/.test(tag)) return;
+      if (role && role !== "region") return;
+      var label = e.getAttribute("aria-label");
+      var th = e.getAttribute("data-label-th");
+      e.removeAttribute("aria-label"); e.removeAttribute("role"); e.removeAttribute("tabindex");
+      var wrap = document.createElement("span");
+      wrap.setAttribute("aria-hidden", "true"); wrap.style.display = "contents";
+      while (e.firstChild) wrap.appendChild(e.firstChild);
+      var sr = document.createElement("span");
+      sr.className = "sr-only"; sr.textContent = label;
+      if (th) { sr.setAttribute("data-sr-en", label); sr.setAttribute("data-sr-th", th); }
+      e.appendChild(sr); e.appendChild(wrap);
+    });
+
+    /* Back buttons go back */
+    document.querySelectorAll('button[aria-label^="Go back"]').forEach(function (b) {
+      b.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopImmediatePropagation(); EM.back(); }, true);
+    });
+
+    /* One language across every screen */
+    var btn = document.getElementById("lang-toggle-btn");
+    var pageLang = document.body.getAttribute("data-page-lang") || "en";
+    var current = pageLang;
+    function refresh() {
+      document.documentElement.lang = current;
+      document.querySelectorAll("[data-sr-en]").forEach(function (s) { s.textContent = s.getAttribute("data-sr-" + current) || s.getAttribute("data-sr-en"); });
+      document.dispatchEvent(new CustomEvent("em-lang", { detail: current }));
+    }
+    if (btn) {
+      if (EM.lang() !== pageLang) { btn.click(); current = EM.lang(); }
+      btn.addEventListener("click", function () { current = current === "en" ? "th" : "en"; store("lang", current); refresh(); });
+    }
+    refresh();
+
+    /* A labelled control is read once: its label, then its role. The icon and text inside are not read again one by one. */
+    function hideInner() {
+      document.querySelectorAll('button[aria-label],a[aria-label],[role="radio"][aria-label],[role="checkbox"][aria-label]').forEach(function (c) {
+        for (var i = 0; i < c.children.length; i++) c.children[i].setAttribute("aria-hidden", "true");
+      });
+    }
+    EM.hideInner = hideInner;
+    document.addEventListener("em-lang", function () { hideInner(); EM.refreshPairs(); });
+
+    /* Page-specific wiring */
+    if (window.EM_PAGE) window.EM_PAGE(EM);
+    hideInner();
+
+    /* Message carried over from the previous screen (for example "Ride cancelled") */
+    var msg = sess("announce");
+    if (msg) setTimeout(function () { EM.announce(msg); }, 900);
+  });
+})();
+</script>
+</body></html>
+

@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Confirm Booking - Emerald Mobility</title>
+<!-- Tailwind CSS CDN with plugins -->
+
+<!-- Tailwind Custom Configuration -->
+
+<!-- Custom Stylesheet -->
+<style data-purpose="custom-scroll-and-utils">
+    body {
+      -webkit-tap-highlight-color: transparent;
+      letter-spacing: -0.01em;
+    }
+    /* Hide scrollbars while allowing swipe */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:-apple-system,BlinkMacSystemFont,SF Pro Text,SF Pro Display,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}[multiple],[type=date],[type=datetime-local],[type=email],[type=month],[type=number],[type=password],[type=search],[type=tel],[type=text],[type=time],[type=url],[type=week],input:where(:not([type])),select,textarea{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0;padding:.5rem .75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000}[multiple]:focus,[type=date]:focus,[type=datetime-local]:focus,[type=email]:focus,[type=month]:focus,[type=number]:focus,[type=password]:focus,[type=search]:focus,[type=tel]:focus,[type=text]:focus,[type=time]:focus,[type=url]:focus,[type=week]:focus,input:where(:not([type])):focus,select:focus,textarea:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);border-color:#2563eb}input::-moz-placeholder,textarea::-moz-placeholder{color:#6b7280;opacity:1}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-meridiem-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-year-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");background-position:right .5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}[multiple],[size]:where(select:not([size="1"])){background-image:none;background-position:0 0;background-repeat:unset;background-size:initial;padding-right:.75rem;-webkit-print-color-adjust:unset;print-color-adjust:unset}[type=checkbox],[type=radio]{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;-moz-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}[type=checkbox]{border-radius:0}[type=radio]{border-radius:100%}[type=checkbox]:focus,[type=radio]:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}[type=checkbox]:checked,[type=radio]:checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}[type=checkbox]:checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0'/%3E%3C/svg%3E")}@media (forced-colors:active) {[type=checkbox]:checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=radio]:checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3C/svg%3E")}@media (forced-colors:active) {[type=radio]:checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=checkbox]:checked:focus,[type=checkbox]:checked:hover,[type=radio]:checked:focus,[type=radio]:checked:hover{border-color:transparent;background-color:currentColor}[type=checkbox]:indeterminate{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3E%3C/svg%3E");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}@media (forced-colors:active) {[type=checkbox]:indeterminate{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=checkbox]:indeterminate:focus,[type=checkbox]:indeterminate:hover{border-color:transparent;background-color:currentColor}[type=file]{background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}[type=file]:focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.top-0{top:0}.z-30{z-index:30}.my-0\.5{margin-top:.125rem;margin-bottom:.125rem}.-ml-1{margin-left:-.25rem}.mr-0\.5{margin-right:.125rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.contents{display:contents}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-16{width:4rem}.w-2\.5{width:.625rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[2px\]{width:2px}.w-full{width:100%}.max-w-\[430px\]{max-width:430px}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.self-stretch{align-self:stretch}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-\[3px\]{border-width:3px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-100\/70{border-color:rgba(219,234,254,.7)}.border-blue-100\/80{border-color:rgba(219,234,254,.8)}.border-emerald-brand{--tw-border-opacity:1;border-color:rgb(0 135 68/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200\/70{border-color:rgba(226,232,240,.7)}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-200\/90{border-color:rgba(226,232,240,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-200{--tw-bg-opacity:1;background-color:rgb(191 219 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/50{background-color:rgba(239,246,255,.5)}.bg-blue-50\/70{background-color:rgba(239,246,255,.7)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-200\/80{background-color:rgba(167,243,208,.8)}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-emerald-brand{--tw-bg-opacity:1;background-color:rgb(0 135 68/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-100\/80{background-color:rgba(241,245,249,.8)}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-900\/5{background-color:rgba(15,23,42,.05)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.p-0{padding:0}.p-1\.5{padding:.375rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3\.5{padding-top:.875rem}.pb-3\.5,.py-3\.5{padding-bottom:.875rem}.pb-36{padding-bottom:9rem}.pb-6{padding-bottom:1.5rem}.pr-2{padding-right:.5rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-12{padding-top:3rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-right{text-align:right}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-brand{--tw-text-opacity:1;color:rgb(0 135 68/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.line-through{text-decoration-line:line-through}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-\[0_-8px_20px_rgba\(0\2c 0\2c 0\2c 0\.04\)\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_-8px_20px_rgba\(0\2c 0\2c 0\2c 0\.04\)\]{--tw-shadow:0 -8px 20px rgba(0,0,0,.04);--tw-shadow-colored:0 -8px 20px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-emerald-900\/20{--tw-shadow-color:rgba(6,78,59,.2);--tw-shadow:var(--tw-shadow-colored)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-blue-100\/60:hover{background-color:rgba(219,234,254,.6)}.hover\:bg-emerald-hover:hover{--tw-bg-opacity:1;background-color:rgb(0 112 56/var(--tw-bg-opacity,1))}.hover\:bg-slate-200\/80:hover{background-color:rgba(226,232,240,.8)}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:text-blue-700:hover{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.focus\:ring-emerald-brand:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(0 135 68/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.99\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99}@media (min-width:640px){.sm\:max-h-\[932px\]{max-height:932px}.sm\:min-h-\[920px\]{min-height:920px}.sm\:rounded-\[36px\]{border-radius:36px}.sm\:p-4{padding:1rem}}</style>
+<style>
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #0B57D0!important;outline-offset:2px!important}
+.svg-inline--fa{display:inline-block;height:1em;overflow:visible;vertical-align:-.125em;box-sizing:content-box}
+.em-skip{position:absolute;left:-9999px;top:0;z-index:100}
+.em-skip:focus{left:8px;top:8px;background:#fff;color:#111;padding:10px 14px;border-radius:10px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="bg-slate-100 flex justify-center items-center min-h-screen p-0 sm:p-4" data-page-lang="en">
+<!-- BEGIN: MobileIOSContainer -->
+<!-- iPhone-optimized viewport container -->
+<main class="w-full max-w-[430px] bg-slate-50 min-h-screen sm:min-h-[920px] sm:max-h-[932px] sm:rounded-[36px] shadow-2xl flex flex-col overflow-hidden relative border border-slate-200/80">
+<a href="#confirm-booking-btn" class="em-skip" id="em-skip">Skip to Confirm booking</a>
+<!-- BEGIN: TopBar -->
+<header class="sticky top-0 bg-white/95 backdrop-blur-md z-30 px-5 pt-12 pb-3.5 border-b border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-3.5">
+<button aria-label="Go back" class="p-1.5 -ml-1 text-slate-700 hover:text-slate-900 active:scale-95 transition-transform" type="button" >
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<h1 id="header-title" class="text-xl font-bold tracking-tight text-slate-900" data-en="Select Ride" data-th="เลือกรถ">Select Ride</h1>
+</div>
+<div class="flex items-center gap-2">
+<button id="lang-toggle-btn" onclick="window.toggleLanguage()" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs font-bold rounded-full transition-colors flex items-center gap-1 active:scale-95 shadow-sm border border-slate-200/70" type="button" aria-label="Switch language to Thai เปลี่ยนภาษาเป็นไทย" title="สลับภาษา / Switch Language"><span class="text-emerald-700 font-extrabold">TH</span><span class="text-slate-300">/</span><span class="text-slate-500 font-medium">EN</span></button>
+<button aria-label="User profile" class="w-9 h-9 rounded-full bg-emerald-brand text-white flex items-center justify-center font-semibold text-sm shadow-sm" type="button" style="background-color: rgb(0, 177, 79);">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</header>
+<!-- END: TopBar -->
+<!-- BEGIN: ScrollableContent -->
+<div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-36 space-y-4">
+<!-- BEGIN: RouteConfirmedCard -->
+<section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3" data-purpose="route-summary"><div class="flex items-start justify-between">
+<div class="flex gap-3">
+<!-- Origin / Destination Connector Indicator -->
+<div class="flex flex-col items-center pt-1 w-4">
+<div class="w-3.5 h-3.5 rounded-full border-[3px] border-emerald-brand bg-white" style="border-color: rgb(0, 177, 79);"></div>
+<div class="w-[2px] h-7 bg-slate-300 my-0.5"></div>
+<div class="w-3.5 h-3.5 rounded-full bg-rose-500"></div>
+</div>
+<!-- Route Details -->
+<div class="space-y-1 pr-2">
+<p id="txt-route-confirmed" class="text-[10px] font-bold tracking-wider text-slate-400 uppercase" data-en="ROUTE CONFIRMED" data-th="ยืนยันเส้นทางแล้ว">Route Confirmed</p>
+<p class="text-sm font-semibold text-slate-800 leading-snug"><span id="em-route-from">Work</span> <span class="text-slate-400 font-normal">→</span> <span id="em-route-to">Park Origin Phayathai Lobb...</span>
+              </p>
+<p id="txt-travel-meta" class="text-xs text-slate-500 font-medium pt-0.5" data-en="1.97 km • est. 8 mins travel time" data-th="1.97 กม. • ประมาณ 8 นาที">
+                1.97 km <span class="text-slate-300">•</span> est. 8 mins travel time
+              </p>
+</div>
+</div>
+<!-- Edit Route Button -->
+<button id="btn-edit-route" class="px-3.5 py-1.5 bg-blue-50 text-blue-600 text-xs font-semibold rounded-full hover:bg-blue-100 transition-colors" type="button"  aria-label="Edit route" data-en="Edit" data-th="แก้ไข">
+            Edit
+          </button>
+</div>
+<!-- Route Selector Pill/Box -->
+<div class="bg-blue-50/70 border border-blue-100/80 rounded-xl p-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span id="txt-route-name" class="text-xs font-semibold text-slate-900" data-en="Route 1: Phaya Thai Rd" data-th="เส้นทาง 1: ถ.พญาไท">Route 1: Phaya Thai Rd</span>
+<span id="txt-route-tag" class="px-1.5 py-0.5 text-[9px] font-bold text-emerald-700 bg-emerald-100 rounded-md" style="background-color: #E7F6E9; color: #00b14f;" data-en="Fastest" data-th="เร็วที่สุด">Fastest</span>
+</div>
+<p id="txt-toll-info" class="text-[11px] text-emerald-700 font-medium" style="color: rgb(0, 177, 79);" data-en="No tolls (avoid tollway) • 1.97 km" data-th="ไม่มีค่าผ่านทาง • 1.97 กม.">No tolls (avoid tollway) • 1.97 km</p>
+</div>
+</div>
+<button id="btn-change-route" class="flex items-center text-xs font-semibold text-blue-600 hover:text-blue-700 gap-0.5" type="button" aria-label="Change route">
+            <span id="txt-change-route" data-en="Change Route" data-th="เปลี่ยนเส้นทาง" class="">Change Route</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div></section>
+<!-- END: RouteConfirmedCard -->
+<!-- BEGIN: FilterChips -->
+<section class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" data-purpose="booking-preferences-bar"><button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-brand text-white text-xs font-semibold whitespace-nowrap shadow-sm active:scale-95 transition-all" type="button" style="background-color: rgb(0, 177, 79);" aria-label="Pick up now">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="txt-chip-now" data-en="Pick up Now" data-th="เรียกรถตอนนี้" class="">Pick up Now</span>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-blue-50 text-slate-700 border border-blue-100 text-xs font-semibold whitespace-nowrap active:scale-95 transition-all" type="button" aria-label="Schedule later">
+<svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="txt-chip-later" data-en="Later" data-th="กำหนดเวลาล่วงหน้า" class="">Later</span>
+<svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-blue-50 text-slate-700 border border-blue-100 text-xs font-semibold whitespace-nowrap active:scale-95 transition-all" type="button" aria-label="1 Seat passenger">
+<svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="txt-chip-seat" data-en="1 Seat" data-th="1 ที่นั่ง" class="">1 Seat</span>
+<svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button></section>
+<!-- END: FilterChips -->
+<!-- BEGIN: AvailableServices -->
+<section class="space-y-3" data-purpose="services-selection-list"><div class="flex items-center justify-between px-1">
+<h2 id="txt-available-services" class="text-base font-bold text-slate-900 tracking-tight" data-en="Available Services" data-th="บริการที่พร้อมให้บริการ">Available Services</h2>
+<span class="text-xs text-slate-400 font-medium"><br></span>
+</div>
+<div role="radiogroup" aria-label="Available Services" class="space-y-3" id="services-group">
+<!-- Option 1: JustRide (Selected State) -->
+<article id="service-card-1" role="radio" aria-checked="false" tabindex="0" onclick="selectService(1, 169)" class="service-card bg-white border border-slate-200/90 rounded-2xl p-3.5 shadow-sm hover:border-slate-300 transition-all cursor-pointer relative" aria-label="JustRide Standard Car, 4 mins away, 4 seats, 169 Baht,">
+<div class="flex items-start justify-between pointer-events-none">
+<div class="flex items-center gap-3">
+<div class="w-16 h-14 rounded-xl bg-slate-100 flex items-center justify-center p-1.5 flex-shrink-0">
+<svg class="w-12 h-12 text-slate-700" fill="currentColor" viewBox="0 0 24 24">
+<path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"></path>
+<circle cx="7.5" cy="14.5" r="1.5"></circle>
+<circle cx="16.5" cy="14.5" r="1.5"></circle>
+</svg>
+</div>
+<div class="space-y-0.5">
+<div class="flex items-center gap-1.5">
+<h3 class="font-bold text-sm text-slate-900 leading-none">JustRide / Standard Car</h3>
+</div>
+<div class="pt-0.5">
+<span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded" style="background-color: rgb(231, 246, 233); color: rgb(0, 177, 79);">Popular</span>
+</div>
+<p class="text-xs text-slate-600 flex items-center gap-1.5 pt-0.5">
+<span class="text-emerald-600 font-semibold flex items-center" style="color: rgb(0, 177, 79);">
+<svg class="w-3 h-3 inline mr-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.381z"></path></svg>
+                    4 mins away
+                  </span>
+<span class="text-slate-300">•</span>
+<span class="text-slate-500 font-medium">4 seats</span>
+</p>
+<p class="text-[11px] text-slate-400">Car or taxi • Guaranteed upfront fare</p>
+</div>
+</div>
+<div class="text-right flex flex-col items-end justify-between self-stretch">
+<div><span class="sr-only">Discounted price: 169 Baht, originally 188 Baht</span><p class="text-base font-extrabold text-slate-900" aria-hidden="true">฿169</p><p class="text-[11px] text-slate-400 line-through" aria-hidden="true">฿188</p></div>
+<!-- Selected Radio Indicator -->
+<div class="service-radio w-5 h-5 rounded-full border border-slate-300 bg-slate-100/80 mt-2 flex items-center justify-center"></div>
+</div>
+</div>
+</article>
+<!-- Option 2: EmeraldCar Premium -->
+<article id="service-card-2" role="radio" aria-checked="false" tabindex="0" onclick="selectService(2, 240)" class="service-card bg-white border border-slate-200/90 rounded-2xl p-3.5 shadow-sm hover:border-slate-300 transition-all cursor-pointer relative" aria-label="EmeraldCar Premium, 7 mins away, 4 seats, 240 Baht,">
+<div class="flex items-start justify-between pointer-events-none">
+<div class="flex items-center gap-3">
+<div class="w-16 h-14 rounded-xl bg-slate-900/5 flex items-center justify-center p-1.5 flex-shrink-0">
+<svg class="w-12 h-12 text-slate-800" fill="currentColor" viewBox="0 0 24 24">
+<path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"></path>
+<circle cx="7.5" cy="14.5" r="1.5"></circle>
+<circle cx="16.5" cy="14.5" r="1.5"></circle>
+</svg>
+</div>
+<div class="space-y-0.5">
+<div class="flex items-center gap-1.5">
+<h3 class="font-bold text-sm text-slate-900 leading-none">EmeraldCar Premium</h3>
+<span class="px-1.5 py-0.2 bg-blue-100 text-blue-700 text-[10px] font-semibold rounded">High Rated</span>
+</div>
+<p class="text-xs text-slate-600 flex items-center gap-1.5 pt-0.5">
+<span class="text-slate-600 font-medium">7 mins away</span>
+<span class="text-slate-300">•</span>
+<span class="text-slate-500 font-medium">4 seats</span>
+</p>
+<p class="text-[11px] text-slate-400">Spacious premium ride &amp; top 1% drivers</p>
+</div>
+</div>
+<div class="text-right flex flex-col items-end justify-between self-stretch">
+<p class="text-base font-extrabold text-slate-900">฿240</p>
+<div class="service-radio w-5 h-5 rounded-full border border-slate-300 bg-slate-100/80 mt-2 flex items-center justify-center"></div>
+</div>
+</div>
+</article>
+<!-- Option 3: EmeraldBike (Win) -->
+<article id="service-card-3" role="radio" aria-checked="false" tabindex="0" onclick="selectService(3, 57)" class="service-card bg-white border border-slate-200/90 rounded-2xl p-3.5 shadow-sm hover:border-slate-300 transition-all cursor-pointer relative" aria-label="EmeraldBike Win, 3 mins away, 1 seat, 57 Baht,">
+<div class="flex items-start justify-between pointer-events-none">
+<div class="flex items-center gap-3">
+<div class="w-16 h-14 rounded-xl bg-amber-50 flex items-center justify-center p-1.5 flex-shrink-0">
+<svg class="w-10 h-10 text-emerald-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="5.5" cy="17.5" r="3.5"></circle>
+<circle cx="18.5" cy="17.5" r="3.5"></circle>
+<path d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 5.5l2-3.5h3.5M9 17.5l3-7 3.5 2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="space-y-0.5">
+<div class="flex items-center gap-1.5">
+<h3 class="font-bold text-sm text-slate-900 leading-none">EmeraldBike (Win)</h3>
+<span class="px-1.5 py-0.2 bg-blue-100 text-blue-700 text-[10px] font-semibold rounded">Fastest</span>
+</div>
+<p class="text-xs text-slate-600 flex items-center gap-1.5 pt-0.5">
+<span class="text-emerald-600 font-medium">3 mins away</span>
+<span class="text-slate-300">•</span>
+<span class="text-slate-500 font-medium">1 seat (helmet provided)</span>
+</p>
+<p class="text-[11px] text-slate-400">Beat traffic with licensed rider</p>
+</div>
+</div>
+<div class="text-right flex flex-col items-end justify-between self-stretch">
+<div><span class="sr-only">Discounted price: 57 Baht, originally 64 Baht</span><p class="text-base font-extrabold text-slate-900" aria-hidden="true">฿57</p><p class="text-[11px] text-slate-400 line-through" aria-hidden="true">฿64</p></div>
+<div class="service-radio w-5 h-5 rounded-full border border-slate-300 bg-slate-100/80 mt-2 flex items-center justify-center"></div>
+</div>
+</div>
+</article>
+<!-- Option 4: EmeraldAccess / Assist -->
+<article id="service-card-4" role="radio" aria-checked="true" tabindex="0" onclick="selectService(4, 169)" class="service-card bg-white border-2 border-emerald-brand rounded-2xl p-3.5 shadow-sm transition-all relative cursor-pointer" style="border-color: rgb(0, 177, 79);" aria-label="EmeraldAccess Assist, 4 mins away, Assist Trained, 169 Baht,">
+<div class="flex items-start justify-between pointer-events-none">
+<div class="flex items-center gap-3">
+<div class="w-16 h-14 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center p-1.5 flex-shrink-0">
+<svg class="w-8 h-8 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="12" cy="4" r="2"></circle>
+<path d="M19 10a7 7 0 01-14 0v-1a2 2 0 012-2h10a2 2 0 012 2v1zM9 13v6m6-6v6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="space-y-0.5">
+<div class="flex items-center gap-1.5">
+<h3 class="font-bold text-sm text-slate-900 leading-none">EmeraldAccess / Assist</h3>
+<span class="px-1.5 py-0.2 bg-emerald-700 text-white text-[10px] font-semibold rounded">Certified</span>
+</div>
+<p class="text-xs text-slate-600 flex items-center gap-1.5 pt-0.5">
+<span class="text-emerald-600 font-medium">4 mins away</span>
+<span class="text-slate-300">•</span>
+<span class="text-slate-500 font-medium">Assist Trained</span>
+</p>
+<p class="text-[11px] text-slate-400">Wheelchair stowage &amp; guide dog friendly</p>
+</div>
+</div>
+<div class="text-right flex flex-col items-end justify-between self-stretch">
+<p class="text-base font-extrabold text-slate-900">฿169</p>
+<div class="service-radio w-5 h-5 rounded-full border-2 border-emerald-brand flex items-center justify-center mt-2" style="border-color: rgb(0, 177, 79);"><div class="w-2.5 h-2.5 rounded-full bg-emerald-brand" style="background-color: rgb(0, 177, 79);"></div></div>
+</div>
+</div>
+</article>
+</div></section>
+<!-- END: AvailableServices -->
+<!-- BEGIN: RideAndDriverPreferences -->
+<section class="bg-blue-50/50 rounded-2xl p-4 border border-blue-100/70 space-y-3" data-purpose="ride-preferences"><div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-emerald-brand" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="color: rgb(0, 177, 79);">
+<path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<h3 id="txt-preferences-title" class="text-sm font-bold text-slate-900 tracking-tight" data-en="Ride &amp; Driver Preferences" data-th="ความต้องการคนขับและการเดินทาง">Ride &amp; Driver Preferences</h3>
+</div>
+<div class="space-y-2"><!-- Preference item 1 -->
+<label class="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-200/70 cursor-pointer select-none hover:bg-slate-50 transition-colors" for="pref-quiet">
+<div class="flex items-center gap-3" aria-hidden="true">
+<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="txt-pref-quiet" class="text-xs font-semibold text-slate-800" data-en="Quiet ride requested" data-th="รถเงียบ (ไม่ชวนคุย)">Quiet ride requested</span>
+</div>
+<input id="pref-quiet" class="w-4 h-4 rounded text-emerald-brand focus:ring-emerald-brand border-slate-300" type="checkbox" aria-label="Quiet ride requested">
+</label>
+<!-- Preference item 2 -->
+<label class="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-200/70 cursor-pointer select-none hover:bg-slate-50 transition-colors" for="pref-women">
+<div class="flex items-center gap-3" aria-hidden="true">
+<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 14.5c-2.4 1.2-3 3-3 4.5h14c0-1.5-.6-3.3-3-4.5a8.7 8.7 0 00-8 0z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9 8.5C9 10 10 11.5 12 11.5s3-1.5 3-3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span id="txt-pref-women" class="text-xs font-semibold text-slate-800" data-en="Women driver only" data-th="คนขับผู้หญิงเท่านั้น">Women driver only</span>
+</div>
+<input id="pref-women" class="w-4 h-4 rounded text-emerald-brand focus:ring-emerald-brand border-slate-300" type="checkbox" aria-label="Women driver only">
+</label>
+<!-- Preference item 3 (Checked) -->
+<label class="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-200/70 cursor-pointer select-none hover:bg-slate-50 transition-colors" for="pref-ac">
+<div class="flex items-center gap-3" aria-hidden="true">
+<svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color: rgb(0, 177, 79);">
+<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="txt-pref-ac" class="text-xs font-semibold text-slate-800" data-en="Air conditioning high" data-th="แอร์เย็นฉ่ำ">Air conditioning high</span>
+</div>
+<input id="pref-ac" checked="" class="w-4 h-4 rounded text-emerald-brand focus:ring-emerald-brand border-slate-300" type="checkbox" style="accent-color: rgb(0, 177, 79);" aria-label="Air conditioning high">
+</label></div></section>
+<!-- END: RideAndDriverPreferences -->
+</div>
+<!-- END: ScrollableContent -->
+<!-- BEGIN: BottomStickyActionArea -->
+<div id="lang-switch-script-carrier" class="sr-only" aria-hidden="true" onload=""><img src="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg'/&gt;" onerror="window.currentLang = 'en'; window.currentSelectedPrice = 169; window.toggleLanguage = function() { window.currentLang = window.currentLang === 'en' ? 'th' : 'en'; const isTh = window.currentLang === 'th'; const btn = document.getElementById('lang-toggle-btn'); if (btn) { btn.innerHTML = isTh ? '&lt;span class=\'text-slate-500 font-medium\'&gt;TH&lt;/span&gt;&lt;span class=\'text-slate-300\'&gt;/&lt;/span&gt;&lt;span class=\'text-emerald-700 font-extrabold\'&gt;EN&lt;/span&gt;' : '&lt;span class=\'text-emerald-700 font-extrabold\'&gt;TH&lt;/span&gt;&lt;span class=\'text-slate-300\'&gt;/&lt;/span&gt;&lt;span class=\'text-slate-500 font-medium\'&gt;EN&lt;/span&gt;'; btn.setAttribute('aria-label', isTh ? 'Switch language to English เปลี่ยนเป็นภาษาอังกฤษ' : 'Switch language to Thai เปลี่ยนภาษาเป็นไทย'); } const translatable = document.querySelectorAll('[data-en][data-th]'); translatable.forEach(el =&gt; { if (el.id !== 'confirm-btn-label') { el.textContent = isTh ? el.getAttribute('data-th') : el.getAttribute('data-en'); } }); const confirmSpan = document.getElementById('confirm-btn-label'); if (confirmSpan) { const base = isTh ? 'ยืนยันการจอง' : 'Confirm Booking'; confirmSpan.textContent = base + ' • ฿' + window.currentSelectedPrice; } }; const origSelect = window.selectService; window.selectService = function(id, price) { if (origSelect) origSelect(id, price); window.currentSelectedPrice = price; const confirmSpan = document.getElementById('confirm-btn-label'); if (confirmSpan) { const isTh = window.currentLang === 'th'; const base = isTh ? 'ยืนยันการจอง' : 'Confirm Booking'; confirmSpan.textContent = base + ' • ฿' + price; } };" alt=""></div><footer class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-4 pt-3 pb-6 space-y-3 z-30 shadow-[0_-8px_20px_rgba(0,0,0,0.04)]">
+<!-- Payment Method and Promo Card Grid -->
+<div class="grid grid-cols-2 gap-2.5">
+<!-- EmeraldPay Selection -->
+<button class="flex items-center justify-between p-2.5 bg-blue-50/70 rounded-xl border border-blue-100 hover:bg-blue-100/60 transition-colors text-left" type="button" aria-label="EmeraldPay balance 450 Baht payment">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-emerald-brand text-white flex items-center justify-center font-black text-[10px]" style="background-color: rgb(0, 177, 79);">
+              GP
+            </div>
+<div>
+<p class="text-[10px] text-slate-500 font-medium leading-none">EmeraldPay</p>
+<p class="text-xs font-bold text-slate-900 leading-tight">฿450</p>
+</div>
+</div>
+<svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Promo Selector -->
+<button class="flex items-center justify-between p-2.5 bg-blue-50/70 rounded-xl border border-blue-100 hover:bg-blue-100/60 transition-colors text-left" type="button" aria-label="1 Promo applied save 19 Baht">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-blue-200 text-blue-800 flex items-center justify-center">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<span id="txt-promo-tag" class="inline-block px-1 py-0.2 bg-emerald-200/80 text-emerald-800 text-[9px] font-bold rounded" style="background-color: rgb(231, 246, 233); color: rgb(0, 177, 79);" data-en="1 Promo" data-th="1 ส่วนลด">1 Promo</span>
+<p class="text-xs font-bold text-slate-900 leading-tight"><span class="sr-only">Discount of 19 Baht</span><span aria-hidden="true" class="">-฿19</span></p>
+</div>
+</div>
+<svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Main Action Confirmation Button -->
+<button id="confirm-booking-btn" class="w-full bg-emerald-brand hover:bg-emerald-hover active:scale-[0.99] text-white py-3.5 px-4 rounded-2xl font-bold text-base flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-900/20 transition-all" type="button" style="background-color: rgb(0, 177, 79);" aria-label="Confirm booking">
+<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"></path>
+<circle cx="7.5" cy="14.5" r="1.5"></circle>
+<circle cx="16.5" cy="14.5" r="1.5"></circle>
+</svg>
+<span id="confirm-btn-label" class="" data-en="Confirm Booking" data-th="ยืนยันการจอง" data-price="169">Confirm Booking • ฿169</span>
+</button>
+</footer>
+<!-- END: BottomStickyActionArea -->
+</main>
+<!-- END: MobileIOSContainer -->
+
+
+
+
+
+
+
+
+<script class="">
+window.selectService = function(id, price) {
+  const cards = document.querySelectorAll('.service-card');
+  cards.forEach(card => {
+    card.setAttribute('aria-checked', 'false');
+    card.className = 'service-card bg-white border border-slate-200/90 rounded-2xl p-3.5 shadow-sm hover:border-slate-300 transition-all cursor-pointer relative';
+    card.style.borderColor = '';
+    const radio = card.querySelector('.service-radio');
+    if (radio) {
+      radio.className = 'service-radio w-5 h-5 rounded-full border border-slate-300 bg-slate-100/80 mt-2 flex items-center justify-center';
+      radio.style.borderColor = '';
+      radio.innerHTML = '';
+    }
+  });
+  const selected = document.getElementById('service-card-' + id);
+  if (selected) {
+    selected.setAttribute('aria-checked', 'true');
+    selected.className = 'service-card bg-white border-2 border-emerald-brand rounded-2xl p-3.5 shadow-sm transition-all relative cursor-pointer';
+    selected.style.borderColor = 'rgb(0, 177, 79)';
+    const radio = selected.querySelector('.service-radio');
+    if (radio) {
+      radio.className = 'service-radio w-5 h-5 rounded-full border-2 border-emerald-brand flex items-center justify-center mt-2';
+      radio.style.borderColor = 'rgb(0, 177, 79)';
+      radio.innerHTML = '<div class="w-2.5 h-2.5 rounded-full bg-emerald-brand" style="background-color: rgb(0, 177, 79);"></div>';
+    }
+  }
+  const label = document.getElementById('confirm-btn-label');
+  if (label && price) {
+    label.textContent = 'Confirm Booking • ฿' + price;
+  }
+};
+</script>
+
+
+
+
+
+<script>
+window.EM_PAGE=function(EM){
+  var dest=EM.store('dest'),pick=EM.store('pickup');
+  if(dest)document.getElementById('em-route-to').textContent=dest;
+  if(pick)document.getElementById('em-route-from').textContent=pick;
+  var rc=document.getElementById('txt-route-confirmed'),rl=rc.nextElementSibling,rm=document.getElementById('txt-travel-meta');
+  EM.pair([rc,rl,rm],function(){return EM.text(rc)+': '+EM.text(document.getElementById('em-route-from'))+(EM.th()?' ไป ':' to ')+EM.text(document.getElementById('em-route-to'))+'. '+EM.text(rm).replace(' • ',', ');});
+  var skip=document.getElementById('em-skip');
+  skip.addEventListener('click',function(e){e.preventDefault();document.getElementById('confirm-booking-btn').focus();});
+  document.addEventListener('em-lang',function(){skip.textContent=EM.th()?'ข้ามไปที่ปุ่มยืนยันการจอง':'Skip to Confirm booking';});
+  // ride options: one choice, reachable and changeable with keyboard and screen-reader gestures
+  var cards=[].slice.call(document.querySelectorAll('[role="radio"].service-card, #services-group [role="radio"]'));
+  cards.forEach(function(c,i){
+    c.tabIndex=c.getAttribute('aria-checked')==='true'?0:-1;
+    c.addEventListener('keydown',function(e){
+      if(e.key===' '||e.key==='Enter'){e.preventDefault();c.click();}
+      if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();var d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:-1;var n=cards[(i+d+cards.length)%cards.length];n.click();n.focus();}
+    });
+    c.addEventListener('click',function(){cards.forEach(function(x){x.tabIndex=x===c?0:-1;});});
+  });
+  ['Pick up now','Schedule later'].forEach(function(){});
+  var now=document.querySelector('button[aria-label^="Pick up now"]'),later=document.querySelector('button[aria-label^="Schedule later"]');
+  if(now&&later){now.setAttribute('aria-pressed','true');later.setAttribute('aria-pressed','false');EM.choice([now,later]);}
+  document.getElementById('confirm-booking-btn').addEventListener('click',function(){
+    var sel=cards.filter(function(c){return c.getAttribute('aria-checked')==='true';})[0];
+    var name=sel?sel.querySelector('h3').textContent.trim():'';
+    EM.store('ride',name);
+    EM.go('trip',EM.th()?'จองแล้ว '+name+' กำลังหาคนขับ':'Booking confirmed: '+name+'. Finding your driver.');
+  });
+};
+</script>
+<script>/* Emerald Mobility: shared screen-reader layer added on top of the Stitch screens.
+   It changes behaviour and labels only. Speech always comes from VoiceOver / TalkBack. */
+(function () {
+  "use strict";
+  var PAGES = { home: "home.html", dest: "where-to.html", pickup: "pickup.html", confirm: "select-ride.html", trip: "ride.html", cancel: "cancel.html", review: "review.html" };
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem("em-" + k); localStorage.setItem("em-" + k, v); } catch (e) { return null; } }
+  function sess(k, v) { try { if (v === undefined) { var x = sessionStorage.getItem("em-" + k); sessionStorage.removeItem("em-" + k); return x; } sessionStorage.setItem("em-" + k, v); } catch (e) { return null; } }
+
+  var EM = window.EM = {
+    store: store,
+    lang: function () { return store("lang") || "en"; },
+    th: function () { return EM.lang() === "th"; },
+    go: function (page, msg) { if (msg) sess("announce", msg); location.href = PAGES[page]; },
+    back: function (fallback) {
+      var sameSite = document.referrer && document.referrer.indexOf(location.origin) === 0;
+      if (sameSite && history.length > 1) history.back(); else location.href = PAGES[fallback || "home"];
+    },
+    announce: function (msg, urgent) {
+      var el = document.getElementById(urgent ? "em-live-assertive" : "em-live-polite");
+      if (!el) return;
+      el.textContent = "";
+      setTimeout(function () { el.textContent = msg; }, 80);
+      clearTimeout(el._t); el._t = setTimeout(function () { el.textContent = ""; }, 10000);
+    },
+    /* Make a set of buttons behave as a single choice, reusing the design's own selected / unselected styles */
+    choice: function (buttons, opts) {
+      opts = opts || {};
+      var attr = opts.attr || "aria-pressed";
+      var sel = buttons.filter(function (b) { return b.getAttribute(attr) === "true"; })[0] || buttons[0];
+      var unsel = buttons.filter(function (b) { return b !== sel; })[0];
+      var on = { cls: sel.className, style: sel.getAttribute("style") || "", svg: sel.querySelector("svg") && sel.querySelector("svg").outerHTML };
+      var off = { cls: unsel.className, style: unsel.getAttribute("style") || "", svg: unsel.querySelector("svg") && unsel.querySelector("svg").outerHTML };
+      buttons.forEach(function (b) {
+        if (!b.hasAttribute(attr)) b.setAttribute(attr, String(b === sel));
+        b.addEventListener("click", function () {
+          buttons.forEach(function (x) {
+            var s = x === b ? on : off;
+            x.setAttribute(attr, String(x === b));
+            x.className = s.cls;
+            if (s.style) x.setAttribute("style", s.style); else x.removeAttribute("style");
+            if (opts.swapSvg && s.svg && x.querySelector("svg")) x.querySelector("svg").outerHTML = s.svg;
+          });
+          if (opts.onChange) opts.onChange(b);
+        });
+      });
+    }
+  };
+
+  /* A small label and its value are read together in one stop, e.g. "Total paid: 169 Baht" */
+  var pairs = [];
+  EM.pair = function (els, textFn) {
+    els = els.filter(Boolean); if (!els.length) return;
+    var sr = document.createElement("span"); sr.className = "sr-only";
+    els[0].parentNode.insertBefore(sr, els[0]);
+    els.forEach(function (e) { e.setAttribute("aria-hidden", "true"); });
+    var p = { sr: sr, fn: textFn }; pairs.push(p); sr.textContent = textFn();
+  };
+  EM.refreshPairs = function () { pairs.forEach(function (p) { p.sr.textContent = p.fn(); }); };
+  EM.text = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+  /* A short title that labels a block is read as a heading */
+  EM.heading = function (el, level) { if (el) { el.setAttribute("role", "heading"); el.setAttribute("aria-level", String(level || 3)); } };
+
+  function plateWords(p, th) {
+    var names = { "ก": th ? "ก" : "Gor Gai", "ข": th ? "ข" : "Khor Khai", "น": th ? "น" : "Nor Nu" };
+    return p.replace(/[\s-]/g, "").split("").map(function (c) { return names[c] || c; }).join(", ");
+  }
+  EM.plateWords = plateWords;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    /* live regions for announcements */
+    ["polite", "assertive"].forEach(function (k) {
+      var d = document.createElement("div");
+      d.id = "em-live-" + k; d.className = "sr-only";
+      d.setAttribute("aria-live", k); d.setAttribute("aria-atomic", "true");
+      document.body.appendChild(d);
+    });
+
+    /* decorative phone chrome is hidden from screen readers */
+    document.querySelectorAll('[data-purpose="ios-status-bar"],[data-purpose="home-indicator"],[data-purpose="ios-home-indicator"],[data-purpose="map-view"],[data-purpose="map-background"]').forEach(function (e) { e.setAttribute("aria-hidden", "true"); });
+
+    /* anything styled as a button but built from a div becomes a real button, so it is one stop read as "..., button" */
+    document.querySelectorAll('[role="button"]:not(button):not(a)').forEach(function (e) {
+      if (e.querySelector("button,a,input")) { e.tabIndex = 0; e.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); e.click(); } }); return; }
+      var b = document.createElement("button");
+      b.type = "button";
+      for (var i = 0; i < e.attributes.length; i++) { var a = e.attributes[i]; if (a.name !== "role" && a.name !== "tabindex") b.setAttribute(a.name, a.value); }
+      while (e.firstChild) b.appendChild(e.firstChild);
+      e.parentNode.replaceChild(b, e);
+    });
+
+    /* Information is never focusable like a control: labelled text blocks become plain text for the screen reader */
+    document.querySelectorAll("[aria-label]").forEach(function (e) {
+      var tag = e.tagName;
+      var role = e.getAttribute("role");
+      if (/^(BUTTON|A|INPUT|SELECT|TEXTAREA|NAV|SVG)$/.test(tag)) return;
+      if (role && role !== "region") return;
+      var label = e.getAttribute("aria-label");
+      var th = e.getAttribute("data-label-th");
+      e.removeAttribute("aria-label"); e.removeAttribute("role"); e.removeAttribute("tabindex");
+      var wrap = document.createElement("span");
+      wrap.setAttribute("aria-hidden", "true"); wrap.style.display = "contents";
+      while (e.firstChild) wrap.appendChild(e.firstChild);
+      var sr = document.createElement("span");
+      sr.className = "sr-only"; sr.textContent = label;
+      if (th) { sr.setAttribute("data-sr-en", label); sr.setAttribute("data-sr-th", th); }
+      e.appendChild(sr); e.appendChild(wrap);
+    });
+
+    /* Back buttons go back */
+    document.querySelectorAll('button[aria-label^="Go back"]').forEach(function (b) {
+      b.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopImmediatePropagation(); EM.back(); }, true);
+    });
+
+    /* One language across every screen */
+    var btn = document.getElementById("lang-toggle-btn");
+    var pageLang = document.body.getAttribute("data-page-lang") || "en";
+    var current = pageLang;
+    function refresh() {
+      document.documentElement.lang = current;
+      document.querySelectorAll("[data-sr-en]").forEach(function (s) { s.textContent = s.getAttribute("data-sr-" + current) || s.getAttribute("data-sr-en"); });
+      document.dispatchEvent(new CustomEvent("em-lang", { detail: current }));
+    }
+    if (btn) {
+      if (EM.lang() !== pageLang) { btn.click(); current = EM.lang(); }
+      btn.addEventListener("click", function () { current = current === "en" ? "th" : "en"; store("lang", current); refresh(); });
+    }
+    refresh();
+
+    /* A labelled control is read once: its label, then its role. The icon and text inside are not read again one by one. */
+    function hideInner() {
+      document.querySelectorAll('button[aria-label],a[aria-label],[role="radio"][aria-label],[role="checkbox"][aria-label]').forEach(function (c) {
+        for (var i = 0; i < c.children.length; i++) c.children[i].setAttribute("aria-hidden", "true");
+      });
+    }
+    EM.hideInner = hideInner;
+    document.addEventListener("em-lang", function () { hideInner(); EM.refreshPairs(); });
+
+    /* Page-specific wiring */
+    if (window.EM_PAGE) window.EM_PAGE(EM);
+    hideInner();
+
+    /* Message carried over from the previous screen (for example "Ride cancelled") */
+    var msg = sess("announce");
+    if (msg) setTimeout(function () { EM.announce(msg); }, 900);
+  });
+})();
+</script>
+</body></html>
+

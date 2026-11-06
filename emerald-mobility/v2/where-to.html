@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drop-off Selection</title>
+<!-- Tailwind CSS CDN with Forms Plugin -->
+
+<!-- Tailwind Configuration for Emerald Mobility System -->
+
+<!-- Custom Styles for Mobile Form Factor & Hide Scrollbar -->
+<style data-purpose="base-enhancements">
+    body {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:-apple-system,BlinkMacSystemFont,SF Pro Text,SF Pro Display,Roboto,Helvetica,Arial,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}[multiple],[type=date],[type=datetime-local],[type=email],[type=month],[type=number],[type=password],[type=search],[type=tel],[type=text],[type=time],[type=url],[type=week],input:where(:not([type])),select,textarea{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0;padding:.5rem .75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000}[multiple]:focus,[type=date]:focus,[type=datetime-local]:focus,[type=email]:focus,[type=month]:focus,[type=number]:focus,[type=password]:focus,[type=search]:focus,[type=tel]:focus,[type=text]:focus,[type=time]:focus,[type=url]:focus,[type=week]:focus,input:where(:not([type])):focus,select:focus,textarea:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);border-color:#2563eb}input::-moz-placeholder,textarea::-moz-placeholder{color:#6b7280;opacity:1}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-meridiem-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-year-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");background-position:right .5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}[multiple],[size]:where(select:not([size="1"])){background-image:none;background-position:0 0;background-repeat:unset;background-size:initial;padding-right:.75rem;-webkit-print-color-adjust:unset;print-color-adjust:unset}[type=checkbox],[type=radio]{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;-moz-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}[type=checkbox]{border-radius:0}[type=radio]{border-radius:100%}[type=checkbox]:focus,[type=radio]:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}[type=checkbox]:checked,[type=radio]:checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}[type=checkbox]:checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0'/%3E%3C/svg%3E")}@media (forced-colors:active) {[type=checkbox]:checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=radio]:checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3C/svg%3E")}@media (forced-colors:active) {[type=radio]:checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=checkbox]:checked:focus,[type=checkbox]:checked:hover,[type=radio]:checked:focus,[type=radio]:checked:hover{border-color:transparent;background-color:currentColor}[type=checkbox]:indeterminate{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3E%3C/svg%3E");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}@media (forced-colors:active) {[type=checkbox]:indeterminate{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=checkbox]:indeterminate:focus,[type=checkbox]:indeterminate:hover{border-color:transparent;background-color:currentColor}[type=file]{background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}[type=file]:focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.absolute{position:absolute}.relative{position:relative}.bottom-6{bottom:1.5rem}.left-0{left:0}.right-0{right:0}.right-2\.5{right:.625rem}.z-20{z-index:20}.z-30{z-index:30}.my-0\.5{margin-top:.125rem;margin-bottom:.125rem}.-ml-1{margin-left:-.25rem}.-mr-1{margin-right:-.25rem}.ml-0\.5{margin-left:.125rem}.ml-1{margin-left:.25rem}.mt-0\.5{margin-top:.125rem}.block{display:block}.flex{display:flex}.contents{display:contents}.hidden{display:none}.h-1{height:.25rem}.h-11{height:2.75rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-\[100dvh\]{height:100dvh}.h-\[82px\]{height:82px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-1{width:.25rem}.w-3\.5{width:.875rem}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[430px\]{max-width:430px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.space-x-1>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.25rem*var(--tw-space-x-reverse));margin-left:calc(.25rem*(1 - var(--tw-space-x-reverse)))}.space-x-1\.5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.375rem*var(--tw-space-x-reverse));margin-left:calc(.375rem*(1 - var(--tw-space-x-reverse)))}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.5rem*var(--tw-space-x-reverse));margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)))}.space-x-3\.5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.875rem*var(--tw-space-x-reverse));margin-left:calc(.875rem*(1 - var(--tw-space-x-reverse)))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-neutral-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(245 245 245/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:.25rem}.rounded-\[1\.5px\]{border-radius:1.5px}.rounded-\[4px\]{border-radius:4px}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-\[3\.5px\]{border-width:3.5px}.border-b{border-bottom-width:1px}.border-blue-600{--tw-border-opacity:1;border-color:rgb(37 99 235/var(--tw-border-opacity,1))}.border-emeraldBrand-border{--tw-border-opacity:1;border-color:rgb(0 177 79/var(--tw-border-opacity,1))}.border-neutral-100{--tw-border-opacity:1;border-color:rgb(245 245 245/var(--tw-border-opacity,1))}.border-neutral-200\/50{border-color:hsla(0,0%,90%,.5)}.border-neutral-200\/80{border-color:hsla(0,0%,90%,.8)}.border-neutral-900{--tw-border-opacity:1;border-color:rgb(23 23 23/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-emeraldBrand-light{--tw-bg-opacity:1;background-color:rgb(230 247 239/var(--tw-bg-opacity,1))}.bg-neutral-100{--tw-bg-opacity:1;background-color:rgb(245 245 245/var(--tw-bg-opacity,1))}.bg-neutral-100\/80{background-color:hsla(0,0%,96%,.8)}.bg-neutral-300{--tw-bg-opacity:1;background-color:rgb(212 212 212/var(--tw-bg-opacity,1))}.bg-neutral-900{--tw-bg-opacity:1;background-color:rgb(23 23 23/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.fill-current{fill:currentColor}.fill-none{fill:none}.fill-red-500{fill:#ef4444}.stroke-current{stroke:currentColor}.p-0{padding:0}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-\[1px\]{padding:1px}.px-1{padding-left:.25rem;padding-right:.25rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.pb-2{padding-bottom:.5rem}.pb-20{padding-bottom:5rem}.pb-3{padding-bottom:.75rem}.pl-3\.5{padding-left:.875rem}.pr-2{padding-right:.5rem}.pr-20{padding-right:5rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.font-sans{font-family:-apple-system,BlinkMacSystemFont,SF Pro Text,SF Pro Display,Roboto,Helvetica,Arial,sans-serif}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-emeraldBrand{--tw-text-opacity:1;color:rgb(0 177 79/var(--tw-text-opacity,1))}.text-neutral-400{--tw-text-opacity:1;color:rgb(163 163 163/var(--tw-text-opacity,1))}.text-neutral-500{--tw-text-opacity:1;color:rgb(115 115 115/var(--tw-text-opacity,1))}.text-neutral-600{--tw-text-opacity:1;color:rgb(82 82 82/var(--tw-text-opacity,1))}.text-neutral-700{--tw-text-opacity:1;color:rgb(64 64 64/var(--tw-text-opacity,1))}.text-neutral-800{--tw-text-opacity:1;color:rgb(38 38 38/var(--tw-text-opacity,1))}.text-neutral-900{--tw-text-opacity:1;color:rgb(23 23 23/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-neutral-400::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(163 163 163/var(--tw-placeholder-opacity,1))}.placeholder-neutral-400::placeholder{--tw-placeholder-opacity:1;color:rgb(163 163 163/var(--tw-placeholder-opacity,1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-floating{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-floating{--tw-shadow:0 8px 24px -4px rgba(16,24,40,.15),0 2px 6px -2px rgba(16,24,40,.06);--tw-shadow-colored:0 8px 24px -4px var(--tw-shadow-color),0 2px 6px -2px var(--tw-shadow-color)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-blue-100\/50{--tw-ring-color:rgba(219,234,254,.5)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-150,.transition-transform{transition-duration:.15s}.hover\:bg-neutral-100:hover{--tw-bg-opacity:1;background-color:rgb(245 245 245/var(--tw-bg-opacity,1))}.hover\:bg-neutral-50:hover{--tw-bg-opacity:1;background-color:rgb(250 250 250/var(--tw-bg-opacity,1))}.hover\:text-black:hover{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:text-neutral-700:hover{--tw-text-opacity:1;color:rgb(64 64 64/var(--tw-text-opacity,1))}.hover\:text-neutral-800:hover{--tw-text-opacity:1;color:rgb(38 38 38/var(--tw-text-opacity,1))}.hover\:text-neutral-900:hover{--tw-text-opacity:1;color:rgb(23 23 23/var(--tw-text-opacity,1))}.focus\:border-emeraldBrand:focus{--tw-border-opacity:1;border-color:rgb(0 177 79/var(--tw-border-opacity,1))}.focus\:border-neutral-300:focus{--tw-border-opacity:1;border-color:rgb(212 212 212/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-neutral-100:active{--tw-bg-opacity:1;background-color:rgb(245 245 245/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:h-\[900px\]{height:900px}.sm\:rounded-\[44px\]{border-radius:44px}.sm\:p-4{padding:1rem}}</style>
+<style>
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #0B57D0!important;outline-offset:2px!important}
+.svg-inline--fa{display:inline-block;height:1em;overflow:visible;vertical-align:-.125em;box-sizing:content-box}
+.em-skip{position:absolute;left:-9999px;top:0;z-index:100}
+.em-skip:focus{left:8px;top:8px;background:#fff;color:#111;padding:10px 14px;border-radius:10px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="bg-neutral-100 flex items-center justify-center min-h-screen p-0 sm:p-4 text-neutral-800 antialiased font-sans" data-page-lang="en">
+<!-- Mobile Container (iPhone Aspect Ratio) -->
+<main class="w-full max-w-[430px] h-[100dvh] sm:h-[900px] bg-white sm:rounded-[44px] shadow-2xl flex flex-col relative overflow-hidden border border-neutral-200/80">
+<!-- BEGIN: iOSStatusBar -->
+<header class="w-full pt-3 px-7 pb-2 flex justify-between items-center z-30 select-none" data-purpose="ios-status-bar">
+<!-- Left: Clock -->
+<span class="text-[15px] font-semibold tracking-tight text-neutral-900">15:30</span>
+<!-- Right: Cellular, WiFi, Battery -->
+<div class="flex items-center space-x-1.5 text-neutral-900">
+<!-- Cellular Signal Strength -->
+<svg class="w-4 h-3.5 fill-current" viewBox="0 0 17 12">
+<rect height="3" rx="0.5" width="2.5" x="0" y="9"></rect>
+<rect height="5.5" rx="0.5" width="2.5" x="3.5" y="6.5"></rect>
+<rect height="8" rx="0.5" width="2.5" x="7" y="4"></rect>
+<rect height="11" rx="0.5" width="2.5" x="10.5" y="1"></rect>
+</svg>
+<!-- Wi-Fi Icon -->
+<svg class="w-4 h-3.5 fill-current ml-0.5" viewBox="0 0 16 12">
+<path d="M8 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm-4.2-4.2a6 6 0 0 1 8.4 0 .8.8 0 1 0 1.1-1.1 7.6 7.6 0 0 0-10.6 0 .8.8 0 0 0 1.1 1.1zm-2.8-2.8a10 10 0 0 1 14 0 .8.8 0 1 0 1.1-1.1 11.6 11.6 0 0 0-16.2 0 .8.8 0 0 0 1.1 1.1z"></path>
+</svg>
+<!-- Battery Icon -->
+<div class="w-6 h-3 rounded-[4px] border border-neutral-900 p-[1px] ml-1 flex items-center">
+<div class="h-full w-full bg-neutral-900 rounded-[1.5px]"></div>
+</div>
+</div>
+</header>
+<!-- END: iOSStatusBar -->
+<h1 class="sr-only" id="em-h1">Where to?</h1>
+<!-- BEGIN: SearchHeaderSection -->
+<section class="px-4 pt-1 pb-3 flex flex-col gap-3.5 border-b border-neutral-100" data-purpose="search-header-controls">
+<!-- Top Bar: Back Button, Time Filter Pills, Language/World Icon -->
+<div class="flex items-center justify-between">
+<!-- Back Navigation Button -->
+<button aria-label="Go back" class="p-1.5 -ml-1 text-neutral-800 hover:text-black rounded-full active:bg-neutral-100 transition-colors" type="button" >
+<svg class="w-6 h-6 stroke-current" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+<line x1="19" x2="5" y1="12" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg>
+</button>
+<!-- Segmented Control: Now / Later -->
+<div class="bg-neutral-100 p-0.5 rounded-full flex items-center space-x-1 shadow-inner border border-neutral-200/50" data-purpose="time-picker-toggle">
+<button class="flex items-center gap-1.5 px-4 py-1.5 bg-white text-neutral-900 text-xs font-semibold rounded-full shadow-sm" type="button" aria-label="Book now"><svg class="w-3.5 h-3.5 fill-current text-neutral-900" viewBox="0 0 24 24"><path d="M13 2L3 14h7v8l10-12h-7z"></path></svg><span id="txt-now" class="">Now</span></button>
+<button class="flex items-center gap-1.5 px-3.5 py-1.5 text-neutral-500 hover:text-neutral-800 text-xs font-medium rounded-full transition-colors" type="button" aria-label="Schedule later"><svg class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg><span id="txt-later" class="">Later</span></button>
+</div>
+<!-- Global Language Button -->
+<button id="lang-toggle-btn" aria-label="Switch language to Thai (TH)" class="p-1.5 -mr-1 text-neutral-700 hover:text-black rounded-full active:bg-neutral-100 transition-colors flex items-center gap-1 cursor-pointer" type="button" onclick="window.toggleLanguage &amp;&amp; window.toggleLanguage()" title="Change language"><svg class="w-5 h-5 stroke-current fill-none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" x2="22" y1="12" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span id="lang-badge" class="text-xs font-semibold text-neutral-800 bg-neutral-100 rounded px-1 py-0.5">TH</span></button>
+</div>
+<!-- Pick-up & Destination Input Box Container -->
+<div class="flex items-center gap-3 relative px-1" data-purpose="inputs-container">
+<!-- Visual Connector Indicator (Blue Dot to Red Pin) -->
+<div class="flex flex-col items-center justify-between h-[82px] py-2.5 shrink-0 select-none">
+<!-- Origin Dot (Blue Ring) -->
+<div class="w-3.5 h-3.5 rounded-full border-[3.5px] border-blue-600 bg-white ring-2 ring-blue-100/50"></div>
+<!-- Route Track Dots -->
+<div class="flex flex-col space-y-1 my-0.5">
+<div class="w-1 h-1 rounded-full bg-neutral-300"></div>
+<div class="w-1 h-1 rounded-full bg-neutral-300"></div>
+<div class="w-1 h-1 rounded-full bg-neutral-300"></div>
+</div>
+<!-- Destination Pin (Red/Orange) -->
+<svg class="w-3.5 h-3.5 fill-red-500" viewBox="0 0 24 24" style="fill: rgb(0, 177, 79);">
+<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path>
+</svg>
+</div>
+<!-- Input Fields Column -->
+<div class="flex-1 flex flex-col space-y-2.5">
+<!-- Pick-up Input (Pre-filled: Work) -->
+<div class="relative">
+<input aria-label="Pick-up Location" class="w-full h-11 px-3.5 bg-neutral-100/80 hover:bg-neutral-100 text-neutral-800 font-medium text-[15px] rounded-xl border border-transparent focus:border-neutral-300 focus:bg-white focus:outline-none transition-all duration-150" type="text" value="Work" id="input-pickup">
+</div>
+<!-- Destination Input (Active with Emerald Border and Action Icons) -->
+<div class="relative flex items-center">
+<input aria-label="Destination Location" autofocus="" class="w-full h-11 pl-3.5 pr-20 bg-white text-neutral-800 placeholder-neutral-400 font-normal text-[15px] rounded-xl border-2 border-emeraldBrand-border focus:ring-0 focus:border-emeraldBrand focus:outline-none shadow-sm transition-all" placeholder="Find airports by flight no." type="text" style="border-color: rgb(0, 177, 79);" id="input-destination">
+<!-- Quick Action Buttons Inside Drop-off Input -->
+<div class="absolute right-2.5 flex items-center space-x-2 text-neutral-600">
+<!-- Camera / Scan Flight Icon -->
+<button aria-label="Scan or search by camera" class="p-1 hover:text-black active:scale-95 transition-transform" type="button">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+<circle cx="12" cy="13" r="4"></circle>
+</svg>
+</button>
+<!-- Add Stop Icon -->
+<button aria-label="Add stop" class="p-1 hover:text-black active:scale-95 transition-transform" type="button">
+<svg class="w-5 h-5 stroke-current" fill="none" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Segment Tabs (Recent, Suggested, Saved) -->
+<nav class="flex items-center space-x-2 pt-1 px-1" data-purpose="search-category-tabs"><button id="tab-recent" class="px-4 py-1.5 rounded-full bg-emeraldBrand-light text-emeraldBrand font-semibold text-[13px] tracking-wide transition-colors" type="button" style="background-color: rgb(231, 246, 233); color: rgb(0, 177, 79);" aria-label="Recent places">Recent</button><button id="tab-suggested" class="px-4 py-1.5 rounded-full text-neutral-600 hover:text-neutral-900 font-medium text-[13px] hover:bg-neutral-100 transition-colors" type="button" aria-label="Suggested places">Suggested</button><button id="tab-saved" class="px-4 py-1.5 rounded-full text-neutral-600 hover:text-neutral-900 font-medium text-[13px] hover:bg-neutral-100 transition-colors" type="button" aria-label="Saved places">Saved</button></nav>
+</section>
+<!-- END: SearchHeaderSection -->
+<!-- BEGIN: DestinationHistoryList -->
+<section class="flex-1 overflow-y-auto no-scrollbar divide-y divide-neutral-100" data-purpose="search-results-history">
+<!-- List Item 1: Park Origin Phayathai -->
+<article class="flex items-center justify-between px-4 py-3.5 hover:bg-neutral-50 active:bg-neutral-100 cursor-pointer transition-colors"  data-place="Park Origin Phayathai">
+<div class="flex items-start space-x-3.5 flex-1 min-w-0 pr-2">
+<!-- Clock Icon for Recent Searches -->
+<div class="mt-0.5 text-neutral-600 shrink-0">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<!-- Title & Subtitle Info -->
+<div class="flex-1 min-w-0">
+<h3 class="text-[15px] font-semibold text-neutral-900 truncate tracking-tight"><button type="button" class="text-left em-place" aria-describedby="em-addr-1">Park Origin Phayathai Lobby Entrance</button></h3>
+<p id="em-addr-1" class="text-xs text-neutral-500 truncate mt-0.5">1.97km · 89, Phaya Thai Rd, Thanon Phaya Thai, Ratchathewi, Bangkok, 10400, Thailand</p>
+</div>
+</div>
+<!-- More Options Action -->
+<button aria-label="More options" class="p-1 text-neutral-400 hover:text-neutral-700 shrink-0" type="button">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<circle cx="12" cy="5" r="2"></circle>
+<circle cx="12" cy="12" r="2"></circle>
+<circle cx="12" cy="19" r="2"></circle>
+</svg>
+</button>
+</article>
+<!-- List Item 2: Arpa Prime Residence -->
+<article class="flex items-center justify-between px-4 py-3.5 hover:bg-neutral-50 active:bg-neutral-100 cursor-pointer transition-colors"  data-place="Arpa Prime Residence">
+<div class="flex items-start space-x-3.5 flex-1 min-w-0 pr-2">
+<div class="mt-0.5 text-neutral-600 shrink-0">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-[15px] font-semibold text-neutral-900 truncate tracking-tight"><button type="button" class="text-left em-place" aria-describedby="em-addr-2">Arpa Prime Residence</button></h3>
+<p id="em-addr-2" class="text-xs text-neutral-500 truncate mt-0.5">3.17km · 32, Soi Bun Yu, Sam Sen Nai, Phaya Thai, Bangkok, 10400, Thailand</p>
+</div>
+</div>
+<button aria-label="More options" class="p-1 text-neutral-400 hover:text-neutral-700 shrink-0" type="button">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<circle cx="12" cy="5" r="2"></circle>
+<circle cx="12" cy="12" r="2"></circle>
+<circle cx="12" cy="19" r="2"></circle>
+</svg>
+</button>
+</article>
+<!-- List Item 3: BTS Victory Monument Exit 4 -->
+<article class="flex items-center justify-between px-4 py-3.5 hover:bg-neutral-50 active:bg-neutral-100 cursor-pointer transition-colors"  data-place="BTS Victory Monument Exit 4">
+<div class="flex items-start space-x-3.5 flex-1 min-w-0 pr-2">
+<div class="mt-0.5 text-neutral-600 shrink-0">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-[15px] font-semibold text-neutral-900 truncate tracking-tight"><button type="button" class="text-left em-place" aria-describedby="em-addr-3">BTS Victory Monument Exit 4</button></h3>
+<p id="em-addr-3" class="text-xs text-neutral-500 truncate mt-0.5">2.41km · Phaya Thai, Ratchathewi, Bangkok, 10400, Thailand</p>
+</div>
+</div>
+<button aria-label="More options" class="p-1 text-neutral-400 hover:text-neutral-700 shrink-0" type="button">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<circle cx="12" cy="5" r="2"></circle>
+<circle cx="12" cy="12" r="2"></circle>
+<circle cx="12" cy="19" r="2"></circle>
+</svg>
+</button>
+</article>
+<!-- List Item 4: Siam Paragon Main Gate -->
+<article class="flex items-center justify-between px-4 py-3.5 hover:bg-neutral-50 active:bg-neutral-100 cursor-pointer transition-colors"  data-place="Siam Paragon Main Gate">
+<div class="flex items-start space-x-3.5 flex-1 min-w-0 pr-2">
+<div class="mt-0.5 text-neutral-600 shrink-0">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-[15px] font-semibold text-neutral-900 truncate tracking-tight"><button type="button" class="text-left em-place" aria-describedby="em-addr-4">Siam Paragon Main Gate</button></h3>
+<p id="em-addr-4" class="text-xs text-neutral-500 truncate mt-0.5">2.85km · 991 Rama I Rd, Pathum Wan, Bangkok, 10330, Thailand</p>
+</div>
+</div>
+<button aria-label="More options" class="p-1 text-neutral-400 hover:text-neutral-700 shrink-0" type="button">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<circle cx="12" cy="5" r="2"></circle>
+<circle cx="12" cy="12" r="2"></circle>
+<circle cx="12" cy="19" r="2"></circle>
+</svg>
+</button>
+</article>
+<!-- List Item 5: CentralWorld Hug Thai Entrance -->
+<article class="flex items-center justify-between px-4 py-3.5 hover:bg-neutral-50 active:bg-neutral-100 cursor-pointer transition-colors"  data-place="CentralWorld Hug Thai Entrance">
+<div class="flex items-start space-x-3.5 flex-1 min-w-0 pr-2">
+<div class="mt-0.5 text-neutral-600 shrink-0">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-[15px] font-semibold text-neutral-900 truncate tracking-tight"><button type="button" class="text-left em-place" aria-describedby="em-addr-5">CentralWorld Hug Thai Entrance</button></h3>
+<p id="em-addr-5" class="text-xs text-neutral-500 truncate mt-0.5">3.40km · 4, 4/5 Ratchadamri Rd, Pathum Wan, Bangkok, 10330, Thailand</p>
+</div>
+</div>
+<button aria-label="More options" class="p-1 text-neutral-400 hover:text-neutral-700 shrink-0" type="button">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<circle cx="12" cy="5" r="2"></circle>
+<circle cx="12" cy="12" r="2"></circle>
+<circle cx="12" cy="19" r="2"></circle>
+</svg>
+</button>
+</article>
+<!-- List Item 6: Suvarnabhumi Airport Terminal 1 -->
+<article class="flex items-center justify-between px-4 py-3.5 hover:bg-neutral-50 active:bg-neutral-100 cursor-pointer transition-colors"  data-place="Suvarnabhumi Airport Terminal 1">
+<div class="flex items-start space-x-3.5 flex-1 min-w-0 pr-2">
+<div class="mt-0.5 text-neutral-600 shrink-0">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-[15px] font-semibold text-neutral-900 truncate tracking-tight"><button type="button" class="text-left em-place" aria-describedby="em-addr-6">Suvarnabhumi Airport Terminal 1</button></h3>
+<p id="em-addr-6" class="text-xs text-neutral-500 truncate mt-0.5">28.4km · 999 Moo 1, Nong Prue, Bang Phli, Samut Prakan, 10540, Thailand</p>
+</div>
+</div>
+<button aria-label="More options" class="p-1 text-neutral-400 hover:text-neutral-700 shrink-0" type="button">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<circle cx="12" cy="5" r="2"></circle>
+<circle cx="12" cy="12" r="2"></circle>
+<circle cx="12" cy="19" r="2"></circle>
+</svg>
+</button>
+</article>
+<!-- List Item 7: ICONSIAM River Park -->
+<article class="flex items-center justify-between px-4 py-3.5 hover:bg-neutral-50 active:bg-neutral-100 cursor-pointer transition-colors"  data-place="ICONSIAM River Park">
+<div class="flex items-start space-x-3.5 flex-1 min-w-0 pr-2">
+<div class="mt-0.5 text-neutral-600 shrink-0">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-[15px] font-semibold text-neutral-900 truncate tracking-tight"><button type="button" class="text-left em-place" aria-describedby="em-addr-7">ICONSIAM River Park</button></h3>
+<p id="em-addr-7" class="text-xs text-neutral-500 truncate mt-0.5">6.20km · 299 Charoen Nakhon Rd, Khlong San, Bangkok, 10600, Thailand</p>
+</div>
+</div>
+<button aria-label="More options" class="p-1 text-neutral-400 hover:text-neutral-700 shrink-0" type="button">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<circle cx="12" cy="5" r="2"></circle>
+<circle cx="12" cy="12" r="2"></circle>
+<circle cx="12" cy="19" r="2"></circle>
+</svg>
+</button>
+</article>
+<!-- List Item 8: King Chulalongkorn Memorial Hospital -->
+<article class="flex items-center justify-between px-4 py-3.5 hover:bg-neutral-50 active:bg-neutral-100 cursor-pointer transition-colors pb-20"  data-place="King Chulalongkorn Memorial Hospital">
+<div class="flex items-start space-x-3.5 flex-1 min-w-0 pr-2">
+<div class="mt-0.5 text-neutral-600 shrink-0">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="text-[15px] font-semibold text-neutral-900 truncate tracking-tight"><button type="button" class="text-left em-place" aria-describedby="em-addr-8">King Chulalongkorn Memorial Hospital</button></h3>
+<p id="em-addr-8" class="text-xs text-neutral-500 truncate mt-0.5">4.75km · 1874 Rama IV Rd, Pathum Wan, Bangkok, 10330, Thailand</p>
+</div>
+</div>
+<button aria-label="More options" class="p-1 text-neutral-400 hover:text-neutral-700 shrink-0" type="button">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<circle cx="12" cy="5" r="2"></circle>
+<circle cx="12" cy="12" r="2"></circle>
+<circle cx="12" cy="19" r="2"></circle>
+</svg>
+</button>
+</article>
+</section>
+<!-- END: DestinationHistoryList -->
+<!-- BEGIN: FloatingMapButton -->
+<div class="absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none z-20" data-purpose="floating-map-trigger">
+<button class="pointer-events-auto bg-white hover:bg-neutral-50 text-neutral-900 font-semibold text-sm px-5 py-2.5 rounded-full shadow-floating border border-neutral-200/80 flex items-center gap-2 active:scale-95 transition-all duration-150" type="button"  aria-label="Choose on EmeraldMaps"><svg class="w-4 h-4 stroke-current fill-none" style="color: rgb(0, 177, 79);" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" x2="8" y1="2" y2="18"></line><line x1="16" x2="16" y1="6" y2="22"></line></svg><span id="txt-grabmaps" class="text-neutral-900 font-semibold text-sm">Choose on EmeraldMaps</span></button>
+</div>
+<!-- END: FloatingMapButton -->
+<!-- BEGIN: iOSHomeIndicator -->
+<footer class="w-full pb-2 pt-1 flex justify-center bg-white z-30 select-none" data-purpose="ios-home-indicator">
+<div class="w-32 h-1 bg-black rounded-full"></div>
+</footer>
+<!-- END: iOSHomeIndicator -->
+</main>
+
+
+
+
+
+
+
+
+<script>(function(){let currentLang='EN';window.toggleLanguage=function(){currentLang=currentLang==='EN'?'TH':'EN';const isThai=currentLang==='TH';const badge=document.getElementById('lang-badge');if(badge)badge.textContent=isThai?'EN':'TH';const btn=document.getElementById('lang-toggle-btn');if(btn)btn.setAttribute('aria-label',isThai?'Switch language to English (EN)':'Switch language to Thai (TH)');const nowEl=document.getElementById('txt-now');if(nowEl)nowEl.textContent=isThai?'ตอนนี้':'Now';const laterEl=document.getElementById('txt-later');if(laterEl)laterEl.textContent=isThai?'จองล่วงหน้า':'Later';const pickupInp=document.getElementById('input-pickup');if(pickupInp){pickupInp.value=isThai?'ที่ทำงาน':'Work';pickupInp.setAttribute('aria-label',isThai?'จุดรับผู้โดยสาร':'Pick-up Location');}const destInp=document.getElementById('input-destination');if(destInp){destInp.placeholder=isThai?'ค้นหาสนามบินตามเที่ยวบิน':'Find airports by flight no.';destInp.setAttribute('aria-label',isThai?'ค้นหาจุดหมายปลายทาง':'Destination Location');}const tabRecent=document.getElementById('tab-recent');if(tabRecent){tabRecent.textContent=isThai?'ล่าสุด':'Recent';tabRecent.setAttribute('aria-label',isThai?'แท็บสถานที่ล่าสุด':'Recent places');}const tabSuggested=document.getElementById('tab-suggested');if(tabSuggested){tabSuggested.textContent=isThai?'แนะนำ':'Suggested';tabSuggested.setAttribute('aria-label',isThai?'แท็บสถานที่แนะนำ':'Suggested places');}const tabSaved=document.getElementById('tab-saved');if(tabSaved){tabSaved.textContent=isThai?'บันทึกไว้':'Saved';tabSaved.setAttribute('aria-label',isThai?'แท็บสถานที่บันทึกไว้':'Saved places');}const mapsTxt=document.getElementById('txt-grabmaps');if(mapsTxt)mapsTxt.textContent=isThai?'เลือกบน EmeraldMaps':'Choose on EmeraldMaps';const mapsBtn=document.querySelector("div[data-purpose='floating-map-trigger'] >");if(mapsBtn)mapsBtn.setAttribute('aria-label',isThai?'เลือกตำแหน่งบน EmeraldMaps':'Choose on EmeraldMaps');};})();</script><script>
+window.EM_PAGE=function(EM){
+  var h1=document.getElementById('em-h1');
+  document.addEventListener('em-lang',function(){h1.textContent=EM.th()?'ไปที่ไหน':'Where to?';});
+  h1.textContent=EM.th()?'ไปที่ไหน':'Where to?';
+  var arts=[].slice.call(document.querySelectorAll('article[data-place]'));
+  arts.forEach(function(a){
+    var name=a.querySelector('.em-place').textContent.trim();
+    a.addEventListener('click',function(ev){ if(ev.target.closest('button[aria-label^="More options"]'))return; EM.store('dest',name); EM.go('pickup',(EM.th()?'ตั้งปลายทางแล้ว: ':'Destination set: ')+name);});
+    var more=a.querySelector('button[aria-label^="More options"]'); if(more) more.setAttribute('aria-label','More options for '+name);
+  });
+  // search filters the list and says how many places match, after typing pauses
+  var inp=document.getElementById('input-destination'),t;
+  inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase(),n=0;
+    arts.forEach(function(a){var hit=!q||a.textContent.toLowerCase().indexOf(q)>-1;a.hidden=!hit;if(hit)n++;});
+    clearTimeout(t);t=setTimeout(function(){EM.announce(n? (EM.th()?'พบ '+n+' สถานที่':n+(n===1?' place':' places')+' found') : (EM.th()?'ไม่พบสถานที่':'No places found'));},900);});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=arts.filter(function(a){return !a.hidden;})[0];if(f)f.click();}});
+  var now=document.querySelector('button[aria-label^="Book now"]'),later=document.querySelector('button[aria-label^="Schedule later"]');
+  now.setAttribute('aria-pressed','true');later.setAttribute('aria-pressed','false');EM.choice([now,later]);
+  var tabs=['tab-recent','tab-suggested','tab-saved'].map(function(id){return document.getElementById(id);});
+  tabs[0].setAttribute('aria-pressed','true');EM.choice(tabs);
+  document.querySelector('[data-purpose="floating-map-trigger"] button').addEventListener('click',function(){EM.go('pickup');});
+};
+</script>
+<script>/* Emerald Mobility: shared screen-reader layer added on top of the Stitch screens.
+   It changes behaviour and labels only. Speech always comes from VoiceOver / TalkBack. */
+(function () {
+  "use strict";
+  var PAGES = { home: "home.html", dest: "where-to.html", pickup: "pickup.html", confirm: "select-ride.html", trip: "ride.html", cancel: "cancel.html", review: "review.html" };
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem("em-" + k); localStorage.setItem("em-" + k, v); } catch (e) { return null; } }
+  function sess(k, v) { try { if (v === undefined) { var x = sessionStorage.getItem("em-" + k); sessionStorage.removeItem("em-" + k); return x; } sessionStorage.setItem("em-" + k, v); } catch (e) { return null; } }
+
+  var EM = window.EM = {
+    store: store,
+    lang: function () { return store("lang") || "en"; },
+    th: function () { return EM.lang() === "th"; },
+    go: function (page, msg) { if (msg) sess("announce", msg); location.href = PAGES[page]; },
+    back: function (fallback) {
+      var sameSite = document.referrer && document.referrer.indexOf(location.origin) === 0;
+      if (sameSite && history.length > 1) history.back(); else location.href = PAGES[fallback || "home"];
+    },
+    announce: function (msg, urgent) {
+      var el = document.getElementById(urgent ? "em-live-assertive" : "em-live-polite");
+      if (!el) return;
+      el.textContent = "";
+      setTimeout(function () { el.textContent = msg; }, 80);
+      clearTimeout(el._t); el._t = setTimeout(function () { el.textContent = ""; }, 10000);
+    },
+    /* Make a set of buttons behave as a single choice, reusing the design's own selected / unselected styles */
+    choice: function (buttons, opts) {
+      opts = opts || {};
+      var attr = opts.attr || "aria-pressed";
+      var sel = buttons.filter(function (b) { return b.getAttribute(attr) === "true"; })[0] || buttons[0];
+      var unsel = buttons.filter(function (b) { return b !== sel; })[0];
+      var on = { cls: sel.className, style: sel.getAttribute("style") || "", svg: sel.querySelector("svg") && sel.querySelector("svg").outerHTML };
+      var off = { cls: unsel.className, style: unsel.getAttribute("style") || "", svg: unsel.querySelector("svg") && unsel.querySelector("svg").outerHTML };
+      buttons.forEach(function (b) {
+        if (!b.hasAttribute(attr)) b.setAttribute(attr, String(b === sel));
+        b.addEventListener("click", function () {
+          buttons.forEach(function (x) {
+            var s = x === b ? on : off;
+            x.setAttribute(attr, String(x === b));
+            x.className = s.cls;
+            if (s.style) x.setAttribute("style", s.style); else x.removeAttribute("style");
+            if (opts.swapSvg && s.svg && x.querySelector("svg")) x.querySelector("svg").outerHTML = s.svg;
+          });
+          if (opts.onChange) opts.onChange(b);
+        });
+      });
+    }
+  };
+
+  /* A small label and its value are read together in one stop, e.g. "Total paid: 169 Baht" */
+  var pairs = [];
+  EM.pair = function (els, textFn) {
+    els = els.filter(Boolean); if (!els.length) return;
+    var sr = document.createElement("span"); sr.className = "sr-only";
+    els[0].parentNode.insertBefore(sr, els[0]);
+    els.forEach(function (e) { e.setAttribute("aria-hidden", "true"); });
+    var p = { sr: sr, fn: textFn }; pairs.push(p); sr.textContent = textFn();
+  };
+  EM.refreshPairs = function () { pairs.forEach(function (p) { p.sr.textContent = p.fn(); }); };
+  EM.text = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+  /* A short title that labels a block is read as a heading */
+  EM.heading = function (el, level) { if (el) { el.setAttribute("role", "heading"); el.setAttribute("aria-level", String(level || 3)); } };
+
+  function plateWords(p, th) {
+    var names = { "ก": th ? "ก" : "Gor Gai", "ข": th ? "ข" : "Khor Khai", "น": th ? "น" : "Nor Nu" };
+    return p.replace(/[\s-]/g, "").split("").map(function (c) { return names[c] || c; }).join(", ");
+  }
+  EM.plateWords = plateWords;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    /* live regions for announcements */
+    ["polite", "assertive"].forEach(function (k) {
+      var d = document.createElement("div");
+      d.id = "em-live-" + k; d.className = "sr-only";
+      d.setAttribute("aria-live", k); d.setAttribute("aria-atomic", "true");
+      document.body.appendChild(d);
+    });
+
+    /* decorative phone chrome is hidden from screen readers */
+    document.querySelectorAll('[data-purpose="ios-status-bar"],[data-purpose="home-indicator"],[data-purpose="ios-home-indicator"],[data-purpose="map-view"],[data-purpose="map-background"]').forEach(function (e) { e.setAttribute("aria-hidden", "true"); });
+
+    /* anything styled as a button but built from a div becomes a real button, so it is one stop read as "..., button" */
+    document.querySelectorAll('[role="button"]:not(button):not(a)').forEach(function (e) {
+      if (e.querySelector("button,a,input")) { e.tabIndex = 0; e.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); e.click(); } }); return; }
+      var b = document.createElement("button");
+      b.type = "button";
+      for (var i = 0; i < e.attributes.length; i++) { var a = e.attributes[i]; if (a.name !== "role" && a.name !== "tabindex") b.setAttribute(a.name, a.value); }
+      while (e.firstChild) b.appendChild(e.firstChild);
+      e.parentNode.replaceChild(b, e);
+    });
+
+    /* Information is never focusable like a control: labelled text blocks become plain text for the screen reader */
+    document.querySelectorAll("[aria-label]").forEach(function (e) {
+      var tag = e.tagName;
+      var role = e.getAttribute("role");
+      if (/^(BUTTON|A|INPUT|SELECT|TEXTAREA|NAV|SVG)$/.test(tag)) return;
+      if (role && role !== "region") return;
+      var label = e.getAttribute("aria-label");
+      var th = e.getAttribute("data-label-th");
+      e.removeAttribute("aria-label"); e.removeAttribute("role"); e.removeAttribute("tabindex");
+      var wrap = document.createElement("span");
+      wrap.setAttribute("aria-hidden", "true"); wrap.style.display = "contents";
+      while (e.firstChild) wrap.appendChild(e.firstChild);
+      var sr = document.createElement("span");
+      sr.className = "sr-only"; sr.textContent = label;
+      if (th) { sr.setAttribute("data-sr-en", label); sr.setAttribute("data-sr-th", th); }
+      e.appendChild(sr); e.appendChild(wrap);
+    });
+
+    /* Back buttons go back */
+    document.querySelectorAll('button[aria-label^="Go back"]').forEach(function (b) {
+      b.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopImmediatePropagation(); EM.back(); }, true);
+    });
+
+    /* One language across every screen */
+    var btn = document.getElementById("lang-toggle-btn");
+    var pageLang = document.body.getAttribute("data-page-lang") || "en";
+    var current = pageLang;
+    function refresh() {
+      document.documentElement.lang = current;
+      document.querySelectorAll("[data-sr-en]").forEach(function (s) { s.textContent = s.getAttribute("data-sr-" + current) || s.getAttribute("data-sr-en"); });
+      document.dispatchEvent(new CustomEvent("em-lang", { detail: current }));
+    }
+    if (btn) {
+      if (EM.lang() !== pageLang) { btn.click(); current = EM.lang(); }
+      btn.addEventListener("click", function () { current = current === "en" ? "th" : "en"; store("lang", current); refresh(); });
+    }
+    refresh();
+
+    /* A labelled control is read once: its label, then its role. The icon and text inside are not read again one by one. */
+    function hideInner() {
+      document.querySelectorAll('button[aria-label],a[aria-label],[role="radio"][aria-label],[role="checkbox"][aria-label]').forEach(function (c) {
+        for (var i = 0; i < c.children.length; i++) c.children[i].setAttribute("aria-hidden", "true");
+      });
+    }
+    EM.hideInner = hideInner;
+    document.addEventListener("em-lang", function () { hideInner(); EM.refreshPairs(); });
+
+    /* Page-specific wiring */
+    if (window.EM_PAGE) window.EM_PAGE(EM);
+    hideInner();
+
+    /* Message carried over from the previous screen (for example "Ride cancelled") */
+    var msg = sess("announce");
+    if (msg) setTimeout(function () { EM.announce(msg); }, 900);
+  });
+})();
+</script>
+</body></html>
+
