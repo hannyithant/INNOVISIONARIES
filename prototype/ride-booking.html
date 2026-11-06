@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ride Booking Prototype</title>
+<style>
+:root{--g:#00b14f;--gd:#007a37;--ink:#14191f;--mut:#7b8490;--line:#eceef1;--soft:#f3f5f7;--red:#e5383b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#1b1d21;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center}
+#phone{width:390px;height:800px;max-height:100vh;background:#fff;position:relative;overflow:hidden;border-radius:30px;border:7px solid #aab2bd;display:flex;flex-direction:column}
+@media(max-width:480px){#phone{width:100%;height:100%;border:0;border-radius:0}}
+#app{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff}
+.scroll{flex:1;min-height:0;overflow-y:auto}
+.c{cursor:pointer}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.small{font-size:11px;color:var(--mut)}
+.bold{font-weight:700}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.head{background:var(--g);color:#fff;padding:18px 14px 12px}
+.iconb{width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.pill{padding:6px 12px;border-radius:20px;background:var(--gd);color:#fff;font-size:12px;font-weight:700}
+.card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{font-size:15px;margin:16px 14px 10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px}
+.tile{background:#fff;border-radius:12px;padding:10px 2px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:11.5px;font-weight:600}
+.tile .e{font-size:23px;display:block;margin-bottom:4px}
+.tile.on{background:#e7f7ee}
+.tile small{display:block;font-size:9.5px;color:var(--mut);font-weight:400}
+.promo{margin:0 14px 14px;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.1);background:#fff}
+.banner{height:96px;background:linear-gradient(120deg,#07a35a,#0c6b66);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.banner.dark{background:linear-gradient(120deg,#0c1f3f,#124f5c)}
+.btn{background:var(--gd);color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:700;font-size:12px;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.big{display:block;width:100%;padding:14px;border-radius:12px;font-size:15px}
+.nav{display:flex;border-top:1px solid var(--line);background:#fff}
+.nav div{flex:1;text-align:center;font-size:10px;color:var(--mut);padding:7px 0 9px}
+.nav div.on{color:var(--gd);font-weight:700}
+.nav span{display:block;font-size:17px;filter:grayscale(1)}
+.nav .on span{filter:none}
+.where{background:#fff;color:var(--ink);border-radius:24px;padding:10px 12px;display:flex;align-items:center;gap:9px;margin-top:12px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
+.dot.b{background:#2f6fed}.dot.gr{background:var(--g)}
+.item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.item b{display:block;font-size:13px}
+.seg{display:flex;background:var(--soft);border-radius:18px;padding:3px}
+.seg div{padding:5px 13px;font-size:12px;border-radius:15px;color:var(--mut)}
+.seg .on{background:#fff;color:var(--ink);font-weight:700}
+.field{background:var(--soft);border-radius:9px;padding:10px;font-size:13px;width:100%;border:2px solid transparent;font-family:inherit;outline:none}
+.field.on{background:#fff;border-color:var(--g)}
+.tabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tabs div{padding:6px 12px;border-radius:15px;font-size:12px}
+.tabs .on{background:#e7f7ee;color:var(--gd);font-weight:700}
+.float{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#fff;padding:9px 16px;border-radius:20px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.2);white-space:nowrap}
+.map{position:relative;background:#e9eee6;overflow:hidden;flex:1;min-height:150px}
+.map svg.bg{position:absolute;inset:0;width:100%;height:100%;stroke:none}
+.pin{position:absolute;font-size:26px;transform:translate(-50%,-100%)}
+.car{position:absolute;font-size:24px;transform:translate(-50%,-50%);transition:left 1s linear,top 1s linear}
+.sheet{background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -3px 12px rgba(0,0,0,.12);padding:12px 14px;position:relative}
+.opt{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;border:2px solid transparent}
+.opt.on{border-color:var(--g);background:#f0fbf5}
+.opt .e{font-size:26px}
+.topb{position:absolute;top:14px;left:12px;z-index:3;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25);color:var(--ink)}
+.spin{width:64px;height:64px;border:6px solid #d8efe1;border-top-color:var(--g);border-radius:50%;animation:s 1s linear infinite;margin:0 auto 14px}
+@keyframes s{to{transform:rotate(360deg)}}
+.star{font-size:32px;color:#cfd4da}.star.on{color:#ffb400}
+#toast{position:absolute;left:16px;right:16px;bottom:74px;background:#222;color:#fff;font-size:13px;padding:10px 12px;border-radius:9px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;text-align:center}
+#toast.show{opacity:1}
+select{padding:8px;border-radius:8px;border:1px solid #ccd;font-size:13px;width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="phone"><div id="app"></div><div id="toast"></div></div>
+<script>
+var I={back:'<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>',access:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v6l-3 6M12 15l3 6"/></svg>',pin:'<svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2"/></svg>',clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',cam:'<svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',more:'<svg viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 1-4.500 4.500L18 21l-6-3-6 3 1.500-6.500L3 10l6-1z"/></svg>',phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c-9 1-17-7-16-16z"/></svg>',chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>'};
+var PLACES=[
+{n:'Park Origin Phayathai Lobby Entrance',a:'89, Phaya Thai Rd, Thanon Phaya Thai, Ratchathewi',k:1.97},
+{n:'Arpa Prime Residence',a:'32, Soi Bun Yu, Sam Sen Nai, Phaya Thai, Bangkok',k:3.17},
+{n:'BTS Victory Monument Exit 4',a:'Phaya Thai, Ratchathewi, Bangkok, 10400',k:2.41},
+{n:'Siam Paragon Main Gate',a:'991 Rama I Rd, Pathum Wan, Bangkok',k:2.85},
+{n:'CentralWorld Hug Thai Entrance',a:'4, 4/5 Ratchadamri Rd, Pathum Wan, Bangkok',k:3.4},
+{n:'Suvarnabhumi Airport Terminal 1',a:'999 Moo 1, Nong Prue, Bang Phli, Samut Prakan',k:28.4},
+{n:'ICONSIAM River Park',a:'299 Charoen Nakhon Rd, Khlong San, Bangkok',k:6.2},
+{n:'King Chulalongkorn Memorial Hospital',a:'1874 Rama IV Rd, Pathum Wan, Bangkok',k:4.78}];
+var EXTRA=[
+{n:'Disability Services Center Bangkok',a:'Ratchawithi Rd, Thung Phaya Thai, Ratchathewi',k:2.3},
+{n:'Skills Development Center For The Blind',a:'78/2, Soi Tiwanon-Pakkret 1, Bang Talat, Pak Kret',k:17.6},
+{n:'Queen Sirikit National Convention Center',a:'60, Ratchadaphisek Rd, Khlong Toei, Bangkok',k:6.9}];
+var RIDES=[{id:'saver',n:'Saver',d:'Share-friendly, 4 seats',e:'🚙',m:.9,w:7},{id:'std',n:'Standard',d:'4 seats',e:'🚗',m:1,w:4},{id:'suv',n:'Plus SUV',d:'6 seats',e:'🚐',m:1.4,w:6},{id:'prem',n:'Premium',d:'Top-rated drivers',e:'🚘',m:1.7,w:8}];
+var DRV={n:'Somchai K.',r:'4.9',car:'White Toyota Vios',plate:'1กข 2345'};
+var S={screen:'home',hist:[],bal:420.5,pickup:{n:'Work',a:'Your saved pickup',k:0},dest:null,when:'now',time:'18:00',field:'dest',tab:'Recent',q:'',ride:'std',pay:'balance',saved:[EXTRA[0]],stars:0,voucher:false,mapPin:null,nav:'Home'};
+var T=[];
+function clearT(){T.forEach(clearTimeout);T=[]}
+function later(f,ms){T.push(setTimeout(f,ms))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function fare(r){var k=S.dest?S.dest.k:0;var v=(45+12*k)*r.m;if(S.voucher)v*=.7;return Math.round(v)}
+function ride(){return RIDES.filter(function(r){return r.id===S.ride})[0]}
+function go(s){if(S.screen!==s)S.hist.push(S.screen);S.screen=s;render()}
+function back(){clearT();S.screen=S.hist.pop()||'home';render()}
+function reset(){clearT();S.hist=[];S.dest=null;S.stars=0;S.screen='home';S.nav='Home';render()}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('show')},1800)}
+function bg(){var s='<svg class="bg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><rect width="400" height="400" fill="#e9eee6"/><path d="M270 0h130v130H300z" fill="#cfe6c6"/><path d="M0 330q100-30 200 10t200 0v60H0z" fill="#bfdcf0"/>';[60,150,240,330].forEach(function(x){s+='<path d="M'+x+' 0v400" stroke="#fff" stroke-width="9"/>'});[70,170,270].forEach(function(y){s+='<path d="M0 '+y+'h400" stroke="#fff" stroke-width="9"/>'});return s+'<path d="M0 220L400 110" stroke="#ffd98a" stroke-width="12"/></svg>'}
+var V={
+home:function(){return '<div class="head row between"><div class="row bold" style="font-size:17px">'+I.pin.replace('<svg','<svg')+'Home</div><div class="row" style="gap:6px"><div class="iconb c" data-a="lang">TH</div><div class="iconb c" data-a="soon">'+I.access+'</div><div class="iconb c" data-a="navAccount">'+I.user+'</div></div></div>'+
+'<div class="scroll" style="background:#f6f7f8"><div class="card row between c" style="margin:10px 12px 0"><div><div class="small">Pay Balance</div><div class="bold">฿'+S.bal.toFixed(2)+'</div></div><button class="btn alt" data-a="topup">Top Up</button></div>'+
+'<h2>Explore Services</h2><div class="grid">'+[['🚗','Rides','Priority','rides'],['🍜','Food','Meals'],['🛍️','Mart','Groceries'],['📦','Express','Delivery'],['🍽️','Dine Out','Deals'],['🔑','Driver','Valet'],['📅','Advance','Schedule','adv'],['⊞','More','Explore']].map(function(t,i){return '<div class="tile c '+(i?'':'on')+'" data-a="'+(t[3]||'soon')+'"><span class="e">'+t[0]+'</span>'+t[1]+'<small>'+t[2]+'</small></div>'}).join('')+'</div>'+
+'<h2 class="row between">Special Offers &amp; Promotions<span class="c" data-a="soon" style="color:var(--gd);font-size:12px">View all</span></h2>'+
+'<div class="promo"><div class="banner">30% OFF</div><div style="padding:12px"><div class="small">SUPERCENTER · AD · Ends in 2 days</div><div class="bold" style="margin:4px 0">Payweek Grocery Essentials Mega Deal</div><div class="small" style="margin-bottom:9px">Get instant free delivery and 30% off kitchen essentials and fresh produce when ordering over ฿500.</div><div class="row"><button class="btn" data-a="soon">Collect Voucher</button><button class="btn alt" data-a="soon">Details</button></div></div></div>'+
+'<div class="promo"><div class="banner dark">RIDE 30%</div><div style="padding:12px"><div class="small">RIDE DISCOUNT</div><div class="bold" style="margin:4px 0">30% off your next ride</div><div class="row"><button class="btn" data-a="voucher">'+(S.voucher?'Collected':'Collect Voucher')+'</button></div></div></div></div>'+nav()},
+tab:function(){return '<div class="head bold" style="font-size:17px">'+S.nav+'</div><div class="scroll" style="padding:40px 20px;text-align:center;color:var(--mut)">Nothing here yet.</div>'+nav()},
+rides:function(){return '<div class="head"><div class="row between"><div class="c" data-a="back">'+I.back+'</div><div class="c" data-a="search" style="text-align:center"><div style="font-size:10px">PICK UP</div><div class="bold">'+esc(S.pickup.n)+' ⌄</div></div><div class="row" style="gap:6px"><div class="pill c" data-a="lang">TH</div><div class="pill c" data-a="map">Map</div></div></div>'+
+'<div class="where"><span class="dot"></span><div class="grow c bold" style="color:var(--mut)" data-a="search">Where to?</div><div class="c small" data-a="searchLater">📅 Later</div></div>'+
+'<div class="row between" style="margin-top:14px"><div><div class="bold" style="font-size:18px">Need a ride ASAP?</div><div style="font-size:12px;margin:3px 0 8px">Beat the rush. Book FAST now!</div><div class="c bold" style="font-size:12px" data-a="search">Book FAST now →</div></div><div style="font-size:44px">🚕</div></div></div>'+
+'<div class="scroll"><h2>Recent destinations</h2>'+EXTRA.map(function(p,i){return place(p,'x'+i)}).join('')+
+'<h2>Rides for your every need</h2><div class="grid">'+[['📅','Advance Booking','searchLater'],['🚘','Premium','prem'],['🚐','Plus SUV','suv'],['👥','Group Ride','suv'],['🧑‍✈️','Rent by the hour','soon'],['✈️','Airport pickup','air'],['🔑','Drive for your car','soon'],['⊞','See all','search']].map(function(t){return '<div class="tile c" data-a="'+t[2]+'"><span class="e">'+t[0]+'</span>'+t[1]+'</div>'}).join('')+'</div><div style="height:14px"></div></div>'},
+search:function(){var q=S.q.toLowerCase();var list=S.tab==='Recent'?PLACES:S.tab==='Suggested'?EXTRA:S.saved;
+if(q)list=PLACES.concat(EXTRA).filter(function(p){return (p.n+' '+p.a).toLowerCase().indexOf(q)>-1});
+return '<div style="padding:16px 14px 0"><div class="row between"><div class="c" data-a="back">'+I.back+'</div><div class="seg"><div class="c '+(S.when==='now'?'on':'')+'" data-a="now">⚡ Now</div><div class="c '+(S.when==='later'?'on':'')+'" data-a="laterMode">📅 Later</div></div><div class="row c small" data-a="lang">'+I.globe+'TH</div></div>'+
+(S.when==='later'?'<select id="time">'+['17:00','18:00','19:00','20:00','21:00'].map(function(t){return '<option'+(t===S.time?' selected':'')+'>'+t+'</option>'}).join('')+'</select>':'')+
+'<div class="row" style="margin-top:12px"><span class="dot b"></span><div class="field c '+(S.field==='pickup'?'on':'')+'" data-a="fPickup">'+esc(S.pickup.n)+'</div></div>'+
+'<div class="row" style="margin-top:8px"><span class="dot gr"></span><div class="row grow" style="position:relative"><input id="q" class="field '+(S.field==='dest'?'on':'')+'" placeholder="Find airports by flight no." value="'+esc(S.q).replace(/"/g,'&quot;')+'" autocomplete="off"><span class="c" style="position:absolute;right:34px" data-a="soon">'+I.cam+'</span><span class="c" style="position:absolute;right:9px" data-a="soon">'+I.plus+'</span></div></div></div>'+
+'<div class="tabs">'+['Recent','Suggested','Saved'].map(function(t){return '<div class="c '+(S.tab===t?'on':'')+'" data-a="tab" data-v="'+t+'">'+t+'</div>'}).join('')+'</div>'+
+'<div class="scroll" style="position:relative" id="list">'+(list.length?list.map(function(p){return place(p,(PLACES.indexOf(p)>-1?'p'+PLACES.indexOf(p):'x'+EXTRA.indexOf(p)),true)}).join(''):'<div style="padding:28px;text-align:center;color:var(--mut);font-size:13px">No places found</div>')+'<div style="height:50px"></div></div><div class="float c" data-a="map">🗺️ Choose on Map</div>'},
+map:function(){var p=S.mapPin;return '<div class="map c" id="pick" data-a="mappick"><div class="iconb c topb" data-a="back">'+I.back+'</div>'+bg()+(p?'<div class="pin" style="left:'+p.x+'%;top:'+p.y+'%">📍</div>':'')+'</div><div class="sheet"><div class="bold" style="margin-bottom:9px">'+(p?'Pinned location':'Tap the map to drop a pin')+'</div>'+(p?'<button class="btn big" data-a="mapok">Confirm location</button>':'')+'</div>'},
+options:function(){var r=ride();return '<div class="map" style="min-height:190px"><div class="iconb c topb" data-a="back">'+I.back+'</div>'+bg()+'<div class="pin" style="left:30%;top:68%">🟢</div><div class="pin" style="left:72%;top:32%">📍</div></div>'+
+'<div class="sheet" style="max-height:66%;display:flex;flex-direction:column"><div class="row small" style="margin-bottom:6px"><div class="ell grow">'+esc(S.pickup.n)+' → '+esc(S.dest.n)+'</div></div><div class="scroll">'+RIDES.map(function(o){return '<div class="opt c '+(o.id===S.ride?'on':'')+'" data-a="pick" data-v="'+o.id+'"><span class="e">'+o.e+'</span><div class="grow"><div class="bold" style="font-size:14px">'+o.n+'</div><div class="small">'+o.d+' · '+o.w+' min</div></div><div class="bold">฿'+fare(o)+'</div></div>'}).join('')+'</div>'+
+'<div class="row between c small" style="padding:9px 2px" data-a="payswap"><span>💳 '+(S.pay==='balance'?'Pay Balance ฿'+S.bal.toFixed(2):'Cash')+'</span><span>'+(S.voucher?'30% voucher applied':'Change')+'</span></div><button class="btn big" data-a="book">'+(S.when==='later'?'Schedule for '+S.time:'Book '+r.n)+'</button></div>'},
+scheduled:function(){return '<div class="scroll" style="padding:60px 24px;text-align:center"><div style="font-size:52px">📅</div><div class="bold" style="font-size:18px;margin:12px 0 6px">Ride scheduled</div><div class="small" style="margin-bottom:22px">'+esc(ride().n)+' to '+esc(S.dest.n)+' at '+S.time+'</div><button class="btn big" data-a="done">Done</button></div>'},
+finding:function(){return '<div class="map">'+bg()+'</div><div class="sheet" style="text-align:center;padding:24px"><div class="spin"></div><div class="bold" id="st">Finding your driver…</div><div class="small" style="margin:6px 0 14px">'+esc(ride().n)+' · ฿'+fare(ride())+'</div><button class="btn alt big" data-a="cancel">Cancel</button></div>'},
+track:function(){return '<div class="map" id="tm">'+bg()+'<div class="pin" style="left:72%;top:32%">📍</div><div class="pin" style="left:30%;top:68%">🟢</div><div class="car" id="car" style="left:'+S.cx+'%;top:'+S.cy+'%">🚗</div></div><div class="sheet"><div class="bold" id="st" style="font-size:16px">'+S.status+'</div><div class="row" style="margin-top:11px"><div style="font-size:30px">🧑</div><div class="grow"><div class="bold">'+DRV.n+' ⭐'+DRV.r+'</div><div class="small">'+DRV.car+' · '+DRV.plate+'</div></div><div class="iconb c" style="background:var(--soft)" data-a="soon">'+I.phone+'</div><div class="iconb c" style="background:var(--soft)" data-a="soon">'+I.chat+'</div></div><div style="height:10px"></div>'+(S.phase==='trip'?'':'<button class="btn alt big" data-a="cancel">Cancel</button>')+'</div>'},
+rate:function(){var a='';for(var i=1;i<=5;i++)a+='<span class="star c '+(i<=S.stars?'on':'')+'" data-a="star" data-v="'+i+'">★</span>';return '<div class="scroll" style="padding:50px 24px;text-align:center"><div style="font-size:48px">🏁</div><div class="bold" style="font-size:18px;margin:10px 0 4px">You have arrived</div><div class="small">'+esc(S.dest.n)+'</div><div class="bold" style="font-size:24px;margin:16px 0">฿'+S.paid+'</div><div class="small">Rate '+DRV.n+'</div><div style="margin:8px 0 24px">'+a+'</div><button class="btn big" data-a="done">Done</button></div>'}
+};
+function place(p,id,dots){return '<div class="item c" data-a="dest" data-v="'+id+'"><span>'+(dots?I.clock:I.pin)+'</span><div class="grow"><b class="ell">'+esc(p.n)+'</b><div class="small ell">'+(dots?p.k.toFixed(2)+'km · ':'')+esc(p.a)+'</div></div>'+(dots?'<span class="c" data-a="save" data-v="'+id+'" style="color:var(--mut)">'+I.more+'</span>':'')+'</div>'}
+function nav(){return '<div class="nav">'+[['🏠','Home'],['📋','Activity'],['💳','Payment'],['💬','Messages'],['👤','Account']].map(function(n){return '<div class="c '+(S.nav===n[1]?'on':'')+'" data-a="nav" data-v="'+n[1]+'"><span>'+n[0]+'</span>'+n[1]+'</div>'}).join('')+'</div>'}
+function render(){document.getElementById('app').innerHTML=V[S.screen]();var q=document.getElementById('q');if(q){q.oninput=function(){S.q=q.value;S.field='dest';var pos=q.selectionStart;render();var n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)};q.onfocus=function(){if(S.field!=='dest'){S.field='dest';document.querySelector('[data-a=fPickup]').classList.remove('on');q.classList.add('on')}}}var t=document.getElementById('time');if(t)t.onchange=function(){S.time=t.value}}
+function byId(id){return (id[0]==='p'?PLACES:EXTRA)[+id.slice(1)]}
+function setDest(p){if(S.field==='pickup'){S.pickup=p;S.field='dest';S.q='';toast('Pickup updated');render();return}S.dest=p;S.q='';go('options')}
+function startBooking(){var f=fare(ride());if(S.pay==='balance'&&f>S.bal){toast('Not enough balance. Top up or pay by cash.');return}if(S.when==='later'){S.hist=[];S.screen='scheduled';render();return}S.hist=[];S.screen='finding';render();later(function(){S.phase='pickup';S.cx=12;S.cy=88;S.left=S.eta=ride().w;S.status='Driver is '+S.eta+' min away';S.screen='track';render();step(30,68,function(){S.status='Your driver has arrived';S.phase='arrived';render();later(function(){S.phase='trip';S.status='On the way to '+S.dest.n;render();step(72,32,finish)},2500)})},2500)}
+function step(tx,ty,done){var n=5,sx=S.cx,sy=S.cy,i=0;(function tick(){i++;S.cx=sx+(tx-sx)*i/n;S.cy=sy+(ty-sy)*i/n;var c=document.getElementById('car');if(c){c.style.left=S.cx+'%';c.style.top=S.cy+'%'}if(S.phase==='pickup'){S.eta=Math.max(1,Math.ceil(S.left*(n-i)/n));S.status='Driver is '+S.eta+' min away';var e=document.getElementById('st');if(e)e.textContent=S.status}if(i<n)later(tick,1000);else later(done,500)})()}
+function finish(){var f=fare(ride());if(S.pay==='balance')S.bal-=f;S.paid=f;S.voucher=false;S.screen='rate';render()}
+var A={back:back,soon:function(){toast('Not part of this prototype')},lang:function(){toast('Thai language is not part of this prototype')},topup:function(){S.bal+=100;toast('Demo: added ฿100');render()},voucher:function(){S.voucher=true;toast('Ride voucher collected');render()},
+rides:function(){go('rides')},adv:function(){S.when='later';go('search')},search:function(){S.when='now';go('search')},searchLater:function(){S.when='later';go('search')},air:function(){S.q='Suvarnabhumi';go('search')},prem:function(){S.ride='prem';go('search')},suv:function(){S.ride='suv';go('search')},
+now:function(){S.when='now';render()},laterMode:function(){S.when='later';render()},fPickup:function(){S.field='pickup';render()},tab:function(v){S.tab=v;S.q='';render()},dest:function(v){setDest(byId(v))},
+save:function(v){var p=byId(v),i=S.saved.indexOf(p);if(i>-1){S.saved.splice(i,1);toast('Removed from Saved')}else{S.saved.push(p);toast('Added to Saved')}render()},
+map:function(){S.mapPin=null;go('map')},mapok:function(){S.hist.pop();S.screen='search';setDest({n:'Pinned location',a:'Selected on map',k:3})},pick:function(v){S.ride=v;render()},payswap:function(){S.pay=S.pay==='balance'?'cash':'balance';render()},book:startBooking,
+cancel:function(){clearT();toast('Booking cancelled');S.hist=['home','rides','search'];S.screen='options';render()},star:function(v){S.stars=+v;render()},done:reset,nav:function(v){S.nav=v;S.hist=[];S.screen=v==='Home'?'home':'tab';render()},navAccount:function(){A.nav('Account')}};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(!t)return;var a=t.getAttribute('data-a');if(a==='mappick'){var r=t.getBoundingClientRect();S.mapPin={x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100};render();return}A[a](t.getAttribute('data-v'))});
+render();
+</script>
+</body>
+</html>

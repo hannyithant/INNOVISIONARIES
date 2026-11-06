@@ -1,0 +1,25 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and tool caches
+.vscode/
+.idea/
+.impeccable/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Node / Tailwind build tools used by build.py
+node_modules/
+tw/
+
+# Hosting tool state
+.netlify/
+
+# Local secrets
+.env
+.env.*
