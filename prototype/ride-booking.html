@@ -71,10 +71,18 @@ h2{font-size:15px;margin:16px 14px 10px}
 #toast{position:absolute;left:16px;right:16px;bottom:74px;background:#222;color:#fff;font-size:13px;padding:10px 12px;border-radius:9px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;text-align:center}
 #toast.show{opacity:1}
 select{padding:8px;border-radius:8px;border:1px solid #ccd;font-size:13px;width:100%;margin-top:8px}
+
+/* ===== Screen-reader layer (no change to the drawn design) ===== */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0;border:0}
+.sr-focus:focus{position:absolute!important;width:auto;height:auto;clip:auto;white-space:normal;margin:0;top:8px;left:8px;right:8px;z-index:20;background:#14191f;color:#fff;border:3px solid #ffd400;border-radius:12px;padding:12px;font:700 15px/1.3 inherit;font-family:inherit}
+#app [role=button]:focus-visible,#app [role=radio]:focus-visible,#app button:focus-visible,#app input:focus-visible,#app select:focus-visible{outline:3px solid #14191f;outline-offset:2px;box-shadow:0 0 0 5px #ffd400}
+[data-h1]:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.car{transition:none}}
 </style>
 </head>
 <body>
-<div id="phone"><div id="app"></div><div id="toast"></div></div>
+<div id="phone"><div id="app"></div><div id="toast" aria-hidden="true"></div></div>
+<div id="live-p" class="sr" aria-live="polite" aria-atomic="true"></div><div id="live-a" class="sr" aria-live="assertive" aria-atomic="true"></div>
 <script>
 var I={back:'<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>',access:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v6l-3 6M12 15l3 6"/></svg>',pin:'<svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2"/></svg>',clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',cam:'<svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',more:'<svg viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 1-4.500 4.500L18 21l-6-3-6 3 1.500-6.500L3 10l6-1z"/></svg>',phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c-9 1-17-7-16-16z"/></svg>',chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>'};
 var PLACES=[
@@ -97,7 +105,7 @@ var T=[];
 function clearT(){T.forEach(clearTimeout);T=[]}
 function later(f,ms){T.push(setTimeout(f,ms))}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function fare(r){var k=S.dest?S.dest.k:0;var v=(45+12*k)*r.m;if(S.voucher)v*=.7;return Math.round(v)}
+function fare(r){var k=S.dest?S.dest.k:0;var v=(45+12*k)*r.m;if(S.voucher||autoVoucher())v*=.7;return Math.round(v)}
 function ride(){return RIDES.filter(function(r){return r.id===S.ride})[0]}
 function go(s){if(S.screen!==s)S.hist.push(S.screen);S.screen=s;render()}
 function back(){clearT();S.screen=S.hist.pop()||'home';render()}
@@ -139,9 +147,9 @@ function nav(){return '<div class="nav">'+[['🏠','Home'],['📋','Activity'],[
 function render(){document.getElementById('app').innerHTML=V[S.screen]();var q=document.getElementById('q');if(q){q.oninput=function(){S.q=q.value;S.field='dest';var pos=q.selectionStart;render();var n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)};q.onfocus=function(){if(S.field!=='dest'){S.field='dest';document.querySelector('[data-a=fPickup]').classList.remove('on');q.classList.add('on')}}}var t=document.getElementById('time');if(t)t.onchange=function(){S.time=t.value}}
 function byId(id){return (id[0]==='p'?PLACES:EXTRA)[+id.slice(1)]}
 function setDest(p){if(S.field==='pickup'){S.pickup=p;S.field='dest';S.q='';toast('Pickup updated');render();return}S.dest=p;S.q='';go('options')}
-function startBooking(){var f=fare(ride());if(S.pay==='balance'&&f>S.bal){toast('Not enough balance. Top up or pay by cash.');return}if(S.when==='later'){S.hist=[];S.screen='scheduled';render();return}S.hist=[];S.screen='finding';render();later(function(){S.phase='pickup';S.cx=12;S.cy=88;S.left=S.eta=ride().w;S.status='Driver is '+S.eta+' min away';S.screen='track';render();step(30,68,function(){S.status='Your driver has arrived';S.phase='arrived';render();later(function(){S.phase='trip';S.status='On the way to '+S.dest.n;render();step(72,32,finish)},2500)})},2500)}
-function step(tx,ty,done){var n=5,sx=S.cx,sy=S.cy,i=0;(function tick(){i++;S.cx=sx+(tx-sx)*i/n;S.cy=sy+(ty-sy)*i/n;var c=document.getElementById('car');if(c){c.style.left=S.cx+'%';c.style.top=S.cy+'%'}if(S.phase==='pickup'){S.eta=Math.max(1,Math.ceil(S.left*(n-i)/n));S.status='Driver is '+S.eta+' min away';var e=document.getElementById('st');if(e)e.textContent=S.status}if(i<n)later(tick,1000);else later(done,500)})()}
-function finish(){var f=fare(ride());if(S.pay==='balance')S.bal-=f;S.paid=f;S.voucher=false;S.screen='rate';render()}
+function startBooking(){if(ev('precheck'))return;var f=fare(ride());if(S.pay==='balance'&&f>S.bal){toast('Not enough balance. Top up or pay by cash.');return}if(S.when==='later'){S.hist=[];S.screen='scheduled';render();ev('scheduled');return}S.hist=[];S.screen='finding';render();ev('booked');later(function(){S.phase='pickup';S.cx=12;S.cy=88;S.left=S.eta=ride().w;S.status='Driver is '+S.eta+' min away';S.screen='track';render();ev('assigned');step(30,68,function(){S.status='Your driver has arrived';S.phase='arrived';render();ev('arrived');later(function(){S.phase='trip';S.status='On the way to '+S.dest.n;render();ev('trip');step(72,32,finish)},2500)})},2500)}
+function step(tx,ty,done){var n=5,sx=S.cx,sy=S.cy,i=0;(function tick(){i++;S.cx=sx+(tx-sx)*i/n;S.cy=sy+(ty-sy)*i/n;var c=document.getElementById('car');if(c){c.style.left=S.cx+'%';c.style.top=S.cy+'%'}if(S.phase==='pickup'){S.eta=Math.max(1,Math.ceil(S.left*(n-i)/n));S.status='Driver is '+S.eta+' min away';var e=document.getElementById('st');if(e)e.textContent=S.status;ev('eta')}if(i<n)later(tick,1000);else later(done,500)})()}
+function finish(){var f=fare(ride());if(S.pay==='balance')S.bal-=f;S.paid=f;if(S.voucher||autoVoucher())S.voucherUsed=true;S.voucher=false;S.screen='rate';render();ev('finished')}
 var A={back:back,soon:function(){toast('Not part of this prototype')},lang:function(){toast('Thai language is not part of this prototype')},topup:function(){S.bal+=100;toast('Demo: added ฿100');render()},voucher:function(){S.voucher=true;toast('Ride voucher collected');render()},
 rides:function(){go('rides')},adv:function(){S.when='later';go('search')},search:function(){S.when='now';go('search')},searchLater:function(){S.when='later';go('search')},air:function(){S.q='Suvarnabhumi';go('search')},prem:function(){S.ride='prem';go('search')},suv:function(){S.ride='suv';go('search')},
 now:function(){S.when='now';render()},laterMode:function(){S.when='later';render()},fPickup:function(){S.field='pickup';render()},tab:function(v){S.tab=v;S.q='';render()},dest:function(v){setDest(byId(v))},
@@ -149,7 +157,178 @@ save:function(v){var p=byId(v),i=S.saved.indexOf(p);if(i>-1){S.saved.splice(i,1)
 map:function(){S.mapPin=null;go('map')},mapok:function(){S.hist.pop();S.screen='search';setDest({n:'Pinned location',a:'Selected on map',k:3})},pick:function(v){S.ride=v;render()},payswap:function(){S.pay=S.pay==='balance'?'cash':'balance';render()},book:startBooking,
 cancel:function(){clearT();toast('Booking cancelled');S.hist=['home','rides','search'];S.screen='options';render()},star:function(v){S.stars=+v;render()},done:reset,nav:function(v){S.nav=v;S.hist=[];S.screen=v==='Home'?'home':'tab';render()},navAccount:function(){A.nav('Account')}};
 document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(!t)return;var a=t.getAttribute('data-a');if(a==='mappick'){var r=t.getBoundingClientRect();S.mapPin={x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100};render();return}A[a](t.getAttribute('data-v'))});
-render();
+</script>
+<script>
+/* ===== Screen-reader layer =====
+   The original screens (V) render exactly as designed. After each render, enhance()
+   adds semantics on top without changing what is drawn:
+   - every tappable element becomes a real button (role, label, keyboard), and
+     features that are not built yet say "unavailable"
+   - promotions and info text stay plain text, prefixed so they are clearly not buttons
+   - decoration (emoji, icons, map, spinner) is hidden from the screen reader
+   - each screen gets a level-1 heading; focus goes there only when the screen changes
+   - selected states are announced (pressed / checked / current page)
+   - booking and driver updates are announced through live regions
+   Always on as well (spoken only, nothing drawn): "Where to?" shortcut, pickup landmarks and instructions,
+   plate read character by character, driver guidance, ride explanations, quieter
+   search, vibration on driver arrival. */
+var DEF={mode:false,text:'normal',announce:'all',haptic:'on',map:'map',confirm:'single'};
+var P=(function(){var p={};try{p=JSON.parse(localStorage.getItem('ride-a11y-prefs')||'{}')||{}}catch(e){}for(var k in DEF)if(!(k in p))p[k]=DEF[k];return p})();
+function savePref(){try{localStorage.setItem('ride-a11y-prefs',JSON.stringify(P))}catch(e){}}
+(function(){try{var q=new URLSearchParams(location.search).get('a11y');if(q==='1')P.mode=true;if(q==='0')P.mode=false}catch(e){}})();
+S.blind=true; /* screen-reader extras always on; no separate mode */S.simOff=false;S.voucherUsed=false;S.armed=false;
+DRV.plateSay='1, Gor Gai, Khor Khai, 2, 3, 4, 5';
+var EXPL={saver:'Cheapest. May share part of the route, so it can take longer.',std:'A regular car.',suv:'A larger car. More room for a guide dog or luggage.',prem:'Newer cars and top-rated drivers.'};
+var LOG=[],lastScreen=null,lastEta=null;
+var stdRender=render,stdToast=toast,stdSetDest=setDest;
+function $(id){return document.getElementById(id)}
+function autoVoucher(){return false}
+function isOffline(){return S.simOff||navigator.onLine===false}
+function baht(v){var w=Math.floor(v),s=Math.round((v-w)*100);return w+' baht'+(s?' '+s+' satang':'')}
+function mins(n){return n+' minute'+(n===1?'':'s')}
+function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function srOnly(t){return '<span class="sr">'+t+'</span>'}
+
+/* pickup landmark + instructions (spoken only) */
+function point(){return S.pickup.n==='Work'
+ ?{name:'main lobby entrance, next to 7-Eleven',addr:'Park Origin Phayathai, 89 Phaya Thai Road, Ratchathewi',how:'Wait just outside the main lobby doors. The driver will stop in the drop-off lane, about 10 steps to your right as you walk out.',stop:'in the drop-off lane, about 10 steps to your right as you leave the main lobby',road:'Phaya Thai Road'}
+ :{name:'main entrance',addr:S.pickup.a,how:'Wait at the main entrance. The driver will stop at the nearest kerb and call out your name.',stop:'at the kerb nearest the main entrance',road:'the main road'}}
+function carSay(){return 'white Toyota Vios, plate '+(S.blind?DRV.plateSay:DRV.plate)+', driver '+DRV.n}
+function guide(){var pt=point();if(S.phase==='arrived')return 'The car has stopped '+pt.stop+'.';var e=S.eta;
+ return e>=3?'The driver is on '+pt.road+', heading towards you.':e===2?'The driver has turned onto your street, about 300 metres away.':'The driver is about 100 metres away, approaching from your left.'}
+
+/* ---- announcements ---- */
+function say(m,o){o=o||{};m=m.replace(/\.\./g,'.');if(!o.ess&&S.blind&&P.announce==='essential')return;
+ if(!o.nolog){LOG.push({t:hm(),m:m});if(LOG.length>30)LOG.shift()}
+ var el=$(o.urgent?'live-a':'live-p');el.textContent='';setTimeout(function(){el.textContent=m},80)}
+function buzz(p){if(S.blind&&P.haptic==='on'&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+toast=function(m,o){stdToast(m);say(m,o||{nolog:1,ess:1})};
+
+function ev(type){var r=ride(),rich=S.blind;
+ if(type==='precheck'){if(!isOffline())return false;
+  stdToast('You are offline');say('Your booking could not be completed because you are offline. Check your internet connection, then press Book again.',{urgent:1,ess:1});return true}
+ if(type==='dest')say('Destination selected: '+S.dest.n+'. Your estimated fare is '+fare(r)+' baht.');
+ if(type==='booked')say('Your ride has been requested. Finding your driver.',{ess:1});
+ if(type==='scheduled')say('Your ride has been scheduled for '+S.time+'.',{ess:1});
+ if(type==='assigned'){lastEta=S.eta;say('Your ride has been confirmed. Your driver is arriving in '+mins(S.eta)+'.'+(rich?' Look for a '+carSay()+'.':''),{ess:1});buzz(200)}
+ if(type==='eta'){var g=$('guide');if(g)g.textContent=guide();if(S.eta!==lastEta&&(S.eta<=3||S.eta%5===0)){lastEta=S.eta;say('Driver '+mins(S.eta)+' away.'+(rich?' '+guide():''))}}
+ if(type==='arrived'){say('Your driver has arrived at the pickup location.'+(rich?' '+guide()+' Look for a '+carSay()+'.':''),{urgent:1,ess:1});buzz([400,150,400])}
+ if(type==='trip')say('Trip started. On the way to '+S.dest.n+'.');
+ if(type==='finished')say('You have arrived. Fare '+S.paid+' baht.',{ess:1});
+ return false}
+
+/* ---- helpers for enhance() ---- */
+var EMO=/[\p{Extended_Pictographic}️‍⌄→⊞]/gu;
+function txt(el){var out=[];(function w(n){if(n.nodeType===3){var t=n.textContent.replace(EMO,'').replace(/\s+/g,' ').trim();if(t)out.push(t);return}
+ if(n.nodeType!==1||n.getAttribute('aria-hidden')==='true'||n.classList.contains('sr')||n.tagName==='svg')return;n.childNodes.forEach(w)})(el);return out.join(', ')}
+function hide(el){if(el)el.setAttribute('aria-hidden','true')}
+function lab(el,l){if(el)el.setAttribute('aria-label',l)}
+function h1(el,text){if(!el)return;if(text){el.insertAdjacentHTML('beforebegin','<h1 class="sr" data-h1 tabindex="-1">'+text+'</h1>');return}
+ el.setAttribute('role','heading');el.setAttribute('aria-level','1');el.setAttribute('tabindex','-1');el.setAttribute('data-h1','')}
+function replaceText(el,t){if(!el)return;hide(el);el.insertAdjacentHTML('afterend',srOnly(t))}
+var UNAVAIL={soon:1,lang:1};
+
+function enhance(){var app=$('app'),sc=S.screen,rich=S.blind,q=function(s){return app.querySelector(s)},qa=function(s){return Array.prototype.slice.call(app.querySelectorAll(s))};
+ // 1. decoration: icons, emoji, map, pins, spinner, banner art
+ qa('svg,.e,.nav span,.pin,.car,.dot,.spin,.banner,.map svg.bg').forEach(hide);
+ qa('*').forEach(function(el){if(el.closest('[aria-hidden=true]')||el.matches('[data-a],input,select,option'))return;
+  if(el.querySelector('[data-a],input,select'))return;var t=el.textContent.trim();if(t&&!/[\p{L}\p{N}]/u.test(t))hide(el)});
+ // 2. every tappable thing is a real button with a clean name
+ qa('[data-a]').forEach(function(el){var a=el.getAttribute('data-a');if(el.id==='pick')return;
+  if(!/^(BUTTON|INPUT|SELECT)$/.test(el.tagName)){el.setAttribute('role','button');el.tabIndex=0}
+  if(UNAVAIL[a])el.setAttribute('aria-disabled','true');
+  if(!el.getAttribute('aria-label')){var t=txt(el);if(t)lab(el,t)}});
+ // tiles: one stop, read as just the service name ("Rides, button"); nothing inside is read separately
+ qa('.tile').forEach(function(t){var main=Array.prototype.filter.call(t.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent.trim()}).join(' ').trim();if(main)lab(t,main==='Advance'?'Advance booking':main)});
+ qa('[role=button]').forEach(function(el){if(el.querySelector('[data-a]'))return;Array.prototype.forEach.call(el.children,function(c){c.setAttribute('aria-hidden','true')})});
+ var L={back:'Back',lang:'Thai language',navAccount:'Account',map:'Choose on map',searchLater:'Schedule for later',now:'Ride now',laterMode:'Schedule for later',cancel:'Cancel booking'};
+ qa('[data-a]').forEach(function(el){var a=el.getAttribute('data-a');if(L[a]&&!txt(el))lab(el,L[a])});
+ qa('[data-a=searchLater],[data-a=laterMode]').forEach(function(el){if(!el.classList.contains('tile'))lab(el,'Later, schedule a ride')});
+ qa('[data-a=now]').forEach(function(el){lab(el,'Now')});
+ qa('[data-a=lang]').forEach(function(el){lab(el,'Thai language')});
+ qa('[data-a=map]').forEach(function(el){lab(el,'Choose on map');if(rich&&P.map==='text'){hide(el);el.tabIndex=-1}});
+ // the original accessibility icon on Home: labelled placeholder
+ var acc=qa('.head .iconb[data-a=soon]').filter(function(el){return el.innerHTML.indexOf('circle cx="12" cy="5"')>-1})[0];
+ if(acc)lab(acc,'Accessibility')
+ // 3. selected states
+ qa('.seg [data-a],.tabs [data-a]').forEach(function(el){el.setAttribute('aria-pressed',String(el.classList.contains('on')))});
+ qa('.nav [data-a=nav]').forEach(function(el){if(el.classList.contains('on'))el.setAttribute('aria-current','page')});
+ var nv=q('.nav');if(nv){nv.setAttribute('role','navigation');nv.setAttribute('aria-label','Main menu')}
+ // 4. per-screen headings, merged text and labels
+ if(sc==='home'){h1(q('.head .row.bold'));
+  var bc=q('.card.row');if(bc){bc.classList.remove('c');replaceText(bc.firstElementChild,'Pay balance: '+baht(S.bal))}
+  qa('.promo').forEach(function(p){var title=txt(p.querySelector('.bold'));var info=p.querySelector('[style*="padding:12px"]');
+   if(info){var kids=Array.prototype.slice.call(info.children).filter(function(c){return !c.querySelector('[data-a]')&&!c.matches('[data-a]')});
+    var hd3=info.querySelector('.bold'),rest=kids.filter(function(k){return k!==hd3}).map(function(k){return txt(k)}).filter(Boolean);kids.forEach(function(k){if(k!==hd3)hide(k)});
+    if(hd3){hd3.setAttribute('role','heading');hd3.setAttribute('aria-level','3');hd3.insertAdjacentHTML('afterend',srOnly('Promotion. '+rest.map(function(x){x=x.replace(/ · /g,', ');x=x.replace(/\b[A-Z]{2,}\b/g,function(w){return w.charAt(0)+w.slice(1).toLowerCase()});return /[.!?]$/.test(x)?x:x+'.'}).join(' ')))}}
+Array.prototype.forEach.call(p.querySelectorAll('[data-a]'),function(b){var a=b.getAttribute('data-a');
+    if(a==='voucher')lab(b,S.voucher?'Ride voucher collected':'Collect voucher: '+title);else if(b.textContent.indexOf('Collect')>-1)lab(b,'Collect voucher: '+title);else lab(b,'Details: '+title)})});
+  qa('h2 [data-a]').forEach(function(b){lab(b,'View all offers');lab(b.closest('h2'),'Special Offers and Promotions')});
+  if(rich){var hd=q('[data-h1]');if(hd)hd.insertAdjacentHTML('afterend','<button class="sr sr-focus" data-a="search">Where to? Book a ride</button>')}}
+ if(sc==='tab'){h1(q('.head'))}
+ if(sc==='rides'){h1(q('.where'),'Book a ride');var pk=q('.head [data-a=search]');lab(pk,'Pickup: '+S.pickup.n+(rich?', '+point().name+', '+point().addr:'')+'. Change pickup');
+  var w=q('.where [data-a=search]');lab(w,'Where to? Search destination');
+  var fast=q('.head .row.between[style*="margin-top:14px"]');if(fast){var f=fast.firstElementChild;var ft=f.children[0];Array.prototype.forEach.call(f.children,function(c){if(!c.matches('[data-a]')&&c!==ft)hide(c)});
+   ft.setAttribute('role','heading');ft.setAttribute('aria-level','2');ft.insertAdjacentHTML('afterend',srOnly('Promotion. Beat the rush. Book fast now.'));lab(f.querySelector('[data-a]'),'Book a ride now')}}
+ if(sc==='search'){var pick=S.field==='pickup';
+  h1(q('[data-a=fPickup]').closest('.row'),pick?'Choose pickup place':'Where to?');
+  lab(q('[data-a=fPickup]'),'Pickup: '+S.pickup.n+'. '+(pick?'Editing pickup':'Change pickup'));
+  var inp=$('q');if(inp){inp.setAttribute('aria-label',pick?'Search pickup place':'Search destination');inp.setAttribute('type','search')}
+  var tm=$('time');if(tm)tm.setAttribute('aria-label','Pickup time');
+  var tb=q('.tabs');if(tb){tb.setAttribute('role','group');tb.setAttribute('aria-label','Place lists')}
+  var cams=qa('[data-a=soon]');cams.forEach(function(el){lab(el,el.innerHTML.indexOf('<circle cx="12" cy="13"')>-1?'Scan with camera':'Add a stop')});
+  enhanceList()}
+ if(sc==='map'){var pkm=$('pick');pkm.insertAdjacentHTML('afterbegin','<h1 class="sr" data-h1 tabindex="-1">Choose on map</h1><p class="sr">This map needs sight. Use Back to search for a place by name.</p>')}
+ if(sc==='options'){hide(q('.map'));h1(q('.sheet'),'Choose your ride');
+  var rt=q('.sheet .row.small');replaceText(rt,'From '+S.pickup.n+' to '+S.dest.n+'.'+(rich?' Pickup point: '+point().name+'. '+point().how:''));
+  var grp=q('.sheet .scroll');grp.setAttribute('role','radiogroup');grp.setAttribute('aria-label','Ride type');
+  qa('.opt').forEach(function(o){var r=RIDES.filter(function(x){return x.id===o.getAttribute('data-v')})[0];o.setAttribute('role','radio');o.setAttribute('aria-checked',String(o.classList.contains('on')));
+   lab(o,r.n+', '+fare(r)+' baht, '+mins(r.w)+' away, '+r.d+(rich?'. '+EXPL[r.id]:''))});
+  lab(q('[data-a=payswap]'),'Payment: '+(S.pay==='balance'?'Pay balance, '+baht(S.bal):'Cash')+(S.voucher?'. 30% voucher applied':'')+'. Change payment');
+  var bk=q('[data-a=book]');lab(bk,bk.textContent+', '+fare(ride())+' baht')}
+ if(sc==='scheduled'){h1(q('.bold'))}
+ if(sc==='finding'){h1($('st'));q('.sheet').setAttribute('aria-busy','true')}
+ if(sc==='track'){hide(q('.map'));h1($('st'));lab(q('[data-a=cancel]'),'Cancel ride');
+  var dr=q('.sheet .row');if(dr){Array.prototype.forEach.call(dr.children,function(c){if(!c.matches('[data-a]'))hide(c)});
+   dr.insertAdjacentHTML('afterbegin',srOnly('Driver: '+DRV.n+', rated '+DRV.r+' stars. White Toyota Vios, plate '+(rich?DRV.plateSay:DRV.plate)+'.'));
+   var ic=dr.querySelectorAll('[data-a=soon]');lab(ic[0],'Call '+DRV.n);lab(ic[1],'Message '+DRV.n)}
+  if(rich&&S.phase!=='trip')dr.insertAdjacentHTML('afterend',srOnly('Where the driver is: <span id="guide">'+guide()+'</span> Your pickup: '+point().name+'.'));
+  if(rich)q('.sheet').insertAdjacentHTML('beforeend','<button class="sr sr-focus" data-a="repeat">Repeat car details</button>')}
+ if(sc==='rate'){h1(qa('.scroll .bold')[0]);var st=qa('.star');var g=st[0].parentNode;g.setAttribute('role','radiogroup');g.setAttribute('aria-label','Rate '+DRV.n);
+  st.forEach(function(s,i){s.setAttribute('role','radio');s.setAttribute('aria-checked',String(i+1===S.stars));lab(s,(i+1)+' star'+(i?'s':''));s.removeAttribute('aria-hidden')});
+  replaceText(qa('.scroll .bold')[1],'Fare: '+S.paid+' baht');qa('.scroll .small').forEach(function(s){if(/^Rate /.test(s.textContent))hide(s)})}
+}
+function enhanceList(){var app=$('app');Array.prototype.forEach.call(app.querySelectorAll('#list svg'),hide);Array.prototype.forEach.call(app.querySelectorAll('#list .item'),function(it){var g=it.querySelector('.grow');
+ g.setAttribute('data-a',it.getAttribute('data-a'));g.setAttribute('data-v',it.getAttribute('data-v'));g.setAttribute('role','button');g.tabIndex=0;Array.prototype.forEach.call(g.children,function(c){c.setAttribute('aria-hidden','true')});it.removeAttribute('role');it.removeAttribute('tabindex');it.removeAttribute('aria-label');
+ var pl=byId(it.getAttribute('data-v')),name=pl.n;lab(g,pl.n+', '+(+pl.k).toFixed(1)+' km, '+pl.a);hide(it.firstElementChild);
+ var sv=it.querySelector('[data-a=save]');if(sv){sv.setAttribute('role','button');sv.tabIndex=0;sv.removeAttribute('aria-hidden');var p=pl;lab(sv,(S.saved.indexOf(p)>-1?'Remove from saved: ':'Save place: ')+name)}});
+ var l=$('list');if(l&&!l.querySelector('.item'))l.setAttribute('aria-live','off')}
+
+/* ---- render: original screens + semantic layer + focus management ---- */
+render=function(){S.armed=false;
+ var app=$('app'),ae=document.activeElement,inApp=ae&&app.contains(ae),key=null;
+ if(inApp)key=ae.id?'#'+ae.id:ae.getAttribute('data-a')?'[data-a="'+ae.getAttribute('data-a')+'"]'+(ae.getAttribute('data-v')?'[data-v="'+ae.getAttribute('data-v')+'"]':''):null;
+ stdRender();
+ enhance();
+ var q=$('q');if(q&&S.blind){q.oninput=function(){S.q=q.value;S.field=S.field||'dest';var tmp=document.createElement('div');tmp.innerHTML=V.search();$('list').innerHTML=tmp.querySelector('#list').innerHTML;enhanceList();
+  clearTimeout(say.d);say.d=setTimeout(function(){var n=$('list').querySelectorAll('.item').length;say(n?n+' place'+(n>1?'s':'')+' found':'No places found',{nolog:1})},1200)}}
+ var changed=S.screen!==lastScreen||(S.screen==='tab'&&render.nav!==S.nav),t=null;lastScreen=S.screen;render.nav=S.nav;if(changed)clearTimeout(say.d);
+ if(!changed&&key)t=Array.prototype.slice.call(app.querySelectorAll(key)).filter(function(e){return e.tabIndex>=0||e.tagName==='INPUT'})[0];
+ if(!t&&(changed||inApp))t=app.querySelector('[data-h1]');
+ if(t&&document.activeElement!==t)t.focus({preventScroll:changed?false:true});
+};
+
+function applyPrefs(){}
+
+setDest=function(p){var wasDest=S.field!=='pickup';stdSetDest(p);if(wasDest)ev('dest')};
+A.repeat=function(){say(carSay()+'. '+(S.phase==='trip'?'':guide()),{ess:1,nolog:1})};
+var _search=A.search,_later=A.searchLater;A.search=function(){S.field='dest';_search()};A.searchLater=function(){S.field='dest';_later()};
+window.addEventListener('offline',function(){say('You are offline. Booking needs a connection.',{ess:1})});window.addEventListener('online',function(){say('Back online.',{ess:1})});
+// keyboard / switch access for role=button and radio
+document.addEventListener('keydown',function(e){var t=e.target;if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('[role=button],[role=radio]')){e.preventDefault();t.click()}
+ if(e.key==='Escape'&&S.hist.length&&S.screen!=='finding'&&S.screen!=='track')back()});
+
+applyPrefs();render();
 </script>
 </body>
 </html>
