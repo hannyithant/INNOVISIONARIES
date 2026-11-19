@@ -2,9 +2,9 @@ import re, os, json, subprocess, sys, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
-TW = os.path.join(ROOT, "..", "tw")
-OUT = "/mnt/project-files/stitch-app/v2"
-ART = os.path.join(ROOT, "artifact")
+TW = os.environ.get("EM_TW", os.path.join(ROOT, "..", "tw"))
+OUT = os.path.join(ROOT, "..", "v2")  # clone: writes only into stitch-app-thai/v2, never the original
+ART = os.environ.get("EM_ART", os.path.join(ROOT, "artifact"))
 os.makedirs(OUT, exist_ok=True); os.makedirs(ART, exist_ok=True)
 FA = os.path.join(TW, "node_modules/@fortawesome/fontawesome-free/svgs")
 EMJS = open(os.path.join(ROOT, "em.js")).read()
@@ -120,12 +120,12 @@ def p_s4(s):
     js = r"""
 window.EM_PAGE=function(EM){
   var h1=document.getElementById('em-h1');
-  document.addEventListener('em-lang',function(){h1.textContent=EM.th()?'ไปที่ไหน':'Where to?';});
-  h1.textContent=EM.th()?'ไปที่ไหน':'Where to?';
+  document.addEventListener('em-lang',function(){h1.textContent=EM.th()?'จะไปที่ไหน?':'Where to?';});
+  h1.textContent=EM.th()?'จะไปที่ไหน?':'Where to?';
   var arts=[].slice.call(document.querySelectorAll('article[data-place]'));
   arts.forEach(function(a){
     var name=a.querySelector('.em-place').textContent.trim();
-    a.addEventListener('click',function(ev){ if(ev.target.closest('button[aria-label^="More options"]'))return; EM.store('dest',name); EM.go('pickup',(EM.th()?'ตั้งปลายทางแล้ว: ':'Destination set: ')+name);});
+    a.addEventListener('click',function(ev){ var bt=ev.target.closest('button'); if(bt&&!bt.classList.contains('em-place'))return; name=a.querySelector('.em-place').textContent.trim(); EM.store('dest',name); EM.go('pickup',(EM.th()?'ตั้งปลายทางแล้ว: ':'Destination set: ')+name);});
     var more=a.querySelector('button[aria-label^="More options"]'); if(more) more.setAttribute('aria-label','More options for '+name);
   });
   // search filters the list and says how many places match, after typing pauses
@@ -164,7 +164,7 @@ window.EM_PAGE=function(EM){
     while(h.firstChild)b.appendChild(h.firstChild);h.appendChild(b);
     var dist=c.querySelector('p');if(dist){dist.id='em-dist-'+i;b.setAttribute('aria-describedby',dist.id);}
     var more=c.querySelector('button[aria-label^="More options"]');if(more)more.setAttribute('aria-label','More options for '+(i?'Intellectual Property Institute':'Work'));
-    c.addEventListener('click',function(ev){if(ev.target.closest('button[aria-label^="More options"]'))return;if(ev.target!==b)b.click();});
+    c.addEventListener('click',function(ev){var bt=ev.target.closest('button');if(bt&&bt!==b)return;if(ev.target!==b)b.click();});
     return b;});
   var icons=cards.map(function(c){return c.querySelector('div > div');});
   var onCls=icons[0].className,offCls=icons[1].className;
@@ -208,7 +208,7 @@ window.EM_PAGE=function(EM){
     var sel=cards.filter(function(c){return c.getAttribute('aria-checked')==='true';})[0];
     var name=sel?sel.querySelector('h3').textContent.trim():'';
     EM.store('ride',name);
-    EM.go('trip',EM.th()?'จองแล้ว '+name+' กำลังหาคนขับ':'Booking confirmed: '+name+'. Finding your driver.');
+    EM.go('trip',EM.th()?'จองแล้ว '+name+' กำลังหาคนขับให้คุณ':'Booking confirmed: '+name+'. Finding your driver.');
   });
 };
 """
@@ -238,33 +238,33 @@ window.EM_PAGE=function(EM){
   var m=3,arrived=false,last='';
   function set(el,en,th){el.setAttribute('data-i18n-en',en);el.setAttribute('data-i18n-th',th);el.innerText=EM.th()?th:en;}
   // a demo control appears only when the driver has arrived, so the last screen can be reached
-  var share=[].slice.call(document.querySelectorAll('[data-purpose="ride-controls"] button')).filter(function(b){return /Share/.test(b.textContent);})[0];
-  var cancel=[].slice.call(document.querySelectorAll('[data-purpose="ride-controls"] button')).filter(function(b){return /Cancel/.test(b.textContent);})[0];
+  var share=[].slice.call(document.querySelectorAll('[data-purpose="ride-controls"] button')).filter(function(b){return /Share|แชร์/.test(b.textContent);})[0];
+  var cancel=[].slice.call(document.querySelectorAll('[data-purpose="ride-controls"] button')).filter(function(b){return /Cancel|ยกเลิก/.test(b.textContent);})[0];
   var fin=document.createElement('button');fin.type='button';fin.className=share.className+' w-full mt-3';fin.hidden=true;
   cancel.insertAdjacentElement('afterend',fin);
   function finLabel(){fin.textContent=EM.th()?'จบการเดินทาง (ทดลอง)':'Finish trip (demo)';}finLabel();
   fin.addEventListener('click',function(){EM.go('review');});
   cancel.addEventListener('click',function(){EM.go('cancel');});
-  var plateTh='2 ก ข 8 9 2 0',plateEn='2, Gor Gai, Khor Khai, 8 9 2 0';
+  var plateTh='2 กอไก่ ขอไข่ 8 9 2 0',plateEn='2, Gor Gai, Khor Khai, 8 9 2 0';
   function tick(){
     if(arrived)return;
     m-=1;
     if(m<=0){arrived=true;
       set(h2,'Your driver has arrived','คนขับมาถึงแล้ว');if(badge)set(badge,'ARRIVED','มาถึงแล้ว');
       if(bar)bar.style.width='100%';
-      mapDesc.textContent=EM.th()?'แผนที่: รถอยู่ที่จุดรับของคุณแล้ว':'Map: the car is at your pick-up point.';
-      last=EM.th()?'คนขับมาถึงแล้วที่ประตู 1 โตโยต้า คัมรี สีขาว ทะเบียน '+plateTh:'Your driver has arrived at Gate 1. White Toyota Camry, plate '+plateEn+'.';
+      mapDesc.textContent=EM.th()?'แผนที่ รถยนต์มาถึงจุดนัดพบที่จุฬาลงกรณ์มหาวิทยาลัย ประตูหนึ่งแล้ว':'Map: the car is at your pick-up point.';
+      last=EM.th()?'คนขับมาถึงประตู 1 แล้ว รถโตโยต้า แคมรี สีขาว ทะเบียน '+plateTh:'Your driver has arrived at Gate 1. White Toyota Camry, plate '+plateEn+'.';
       EM.announce(last,true);try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}
       fin.hidden=false;EM.refreshPairs();return;}
     set(h2,'Driver is '+m+(m===1?' min':' mins')+' away','คนขับกำลังเดินทางมา '+m+' นาที');
     if(bar)bar.style.width=(100-m*25)+'%';
-    mapDesc.textContent=EM.th()?'แผนที่: รถอยู่บนถนนอังรีดูนังต์ ห่างประมาณ '+(m*150)+' เมตร':'Map: the car is on Henri Dunant Road, about '+(m*150)+' metres away.';
+    mapDesc.textContent=EM.th()?'แผนที่ รถยนต์กำลังวิ่งบนถนนอังรีดูนังต์ อยู่ห่างจากจุดนัดพบที่จุฬาลงกรณ์มหาวิทยาลัย ประตูหนึ่งอีก '+(m*150)+' เมตร':'Map: the car is on Henri Dunant Road, about '+(m*150)+' metres away.';
     last=EM.th()?'คนขับจะถึงในอีก '+m+' นาที':'Driver is '+m+(m===1?' minute':' minutes')+' away.';
     EM.announce(last);EM.refreshPairs();setTimeout(tick,10000);
   }
   setTimeout(tick,10000);
   var ride=EM.store('ride');
-  setTimeout(function(){EM.announce(EM.th()?'พบคนขับแล้ว สมชายกำลังมาด้วยโตโยต้า คัมรี สีขาว ทะเบียน '+plateTh+' อีก 3 นาที':'Driver found. Somchai is coming in a white Toyota Camry, plate '+plateEn+'. 3 minutes away.');},2500);
+  setTimeout(function(){EM.announce(EM.th()?'พบคนขับแล้ว สมชายกำลังมารับด้วยรถโตโยต้า แคมรี สีขาว ทะเบียน '+plateTh+' จะถึงในอีก 3 นาที':'Driver found. Somchai is coming in a white Toyota Camry, plate '+plateEn+'. 3 minutes away.');},2500);
   document.addEventListener('em-lang',function(){finLabel();});
 };
 """
@@ -272,9 +272,9 @@ window.EM_PAGE=function(EM){
 
 
 def p_s6_1(s):
-    s = sub1(s, 'license plate 1 Kor Nor 8842', 'license plate 1, Gor Gai, Gor Gai, 8 8 4 2')
-    s = sub1(s, 'aria-label="No cancellation fee.', 'data-label-th="ไม่มีค่าธรรมเนียมการยกเลิก ช่วงยกเลิกฟรี คนขับสมชายอยู่ห่างออกไป 3 นาที หากยกเลิกตอนนี้ จะคิดค่าธรรมเนียม 0 บาท" aria-label="No cancellation fee.')
-    s = sub1(s, 'aria-label="Standard Car, 169 Baht', 'data-label-th="รถมาตรฐาน 169 บาท โตโยต้า คัมรี สีขาว ทะเบียน 1 ก ก 8 8 4 2 สุขุมวิท ซอย 31 วัฒนา" aria-label="Standard Car, 169 Baht')
+    s = sub1(s, 'license plate 1 Kor Nor 8842', 'license plate 2, Gor Gai, Khor Khai, 8 9 2 0')
+    s = sub1(s, 'aria-label="No cancellation fee.', 'data-label-th="ไม่มีค่าธรรมเนียมการยกเลิก ช่วงยกเลิกฟรี คนขับสมชายจะมาถึงในอีก 3 นาที หากยกเลิกตอนนี้ จะคิดค่าธรรมเนียม 0 บาท" aria-label="No cancellation fee.')
+    s = sub1(s, 'aria-label="Standard Car, 169 Baht', 'data-label-th="รถมาตรฐาน 169 บาท โตโยต้า แคมรี สีขาว ทะเบียน 2 กอไก่ ขอไข่ 8 9 2 0 สุขุมวิท ซอย 31 วัฒนา" aria-label="Standard Car, 169 Baht')
     js = r"""
 window.EM_PAGE=function(EM){
   var err=document.createElement('p');err.setAttribute('role','alert');err.className='text-sm font-semibold text-red-700 px-1';err.hidden=true;
@@ -282,8 +282,8 @@ window.EM_PAGE=function(EM){
   document.getElementById('keep-ride-btn').addEventListener('click',function(){EM.go('trip');});
   document.getElementById('confirm-cancel-btn').addEventListener('click',function(){
     var r=document.querySelector('input[name="cancel_reason"]:checked');
-    if(!r){err.textContent=EM.th()?'เลือกเหตุผลก่อน แล้วยืนยันการยกเลิก':'Choose a reason first, then confirm the cancellation.';err.hidden=false;document.querySelector('input[name="cancel_reason"]').focus();return;}
-    EM.go('home',EM.th()?'ยกเลิกการเดินทางแล้ว ไม่มีค่าธรรมเนียม':'Ride cancelled. You were not charged.');});
+    if(!r){err.textContent=EM.th()?'โปรดเลือกเหตุผลก่อน แล้วจึงยืนยันการยกเลิก':'Choose a reason first, then confirm the cancellation.';err.hidden=false;document.querySelector('input[name="cancel_reason"]').focus();return;}
+    EM.go('home',EM.th()?'ยกเลิกการเดินทางแล้ว ไม่เสียค่าธรรมเนียม':'Ride cancelled. You were not charged.');});
   group.addEventListener('change',function(){err.hidden=true;});
 };
 """
@@ -308,7 +308,7 @@ def p_s7(s):
     s = sub1(s, 'tabindex="0" id="fare-amount-container" aria-label="Total paid: 169 Baht via EmeraldPay"', 'id="fare-amount-container"')
     s = re.sub(r'tabindex="0" id="driver-header-label" aria-label="[^"]*"', 'id="driver-header-label"', s)
     s = re.sub(r'(<div[^>]*?) aria-hidden="true">(\s*<span[^>]*data-i18n="total_paid_label")', r'\1>\2', s)
-    s = s.replace('data-i18n="car_info">Toyota Corolla Altis • 1กข 8421</p>', 'id="em-car">Toyota Corolla Altis • <span aria-hidden="true">1กข 8421</span><span class="sr-only">plate 1, Gor Gai, Khor Khai, 8 4 2 1</span></p>')
+    s = s.replace('data-i18n="car_info">White Toyota Camry • 2กข 8920</p>', 'id="em-car">White Toyota Camry • <span aria-hidden="true">2กข 8920</span><span class="sr-only">plate 2, Gor Gai, Khor Khai, 8 9 2 0</span></p>')
     assert 'id="em-car"' in s
     # Rating chips: say "1 star" ... "5 stars"
     for n in range(1, 6):
@@ -326,7 +326,7 @@ window.EM_PAGE=function(EM){
     document.querySelectorAll('[data-i18n]').forEach(function(e){var k=e.getAttribute('data-i18n');e.textContent=th?(TH[k]||EN[k]):EN[k];});
     btn.innerHTML=th?'<span>EN</span><span class="text-gray-400 font-normal">/ TH</span>':'<span>TH</span><span class="text-gray-400 font-normal">/ EN</span>';
     btn.setAttribute('aria-label',th?'Switch language to English / เปลี่ยนเป็นภาษาอังกฤษ':'Switch language to Thai / สลับเป็นภาษาไทย');
-    document.getElementById('em-car').innerHTML=th?'โตโยต้า โคโรลล่า อัลติส • <span aria-hidden="true">1กข 8421</span><span class="sr-only">ทะเบียน 1 ก ข 8 4 2 1</span>':'Toyota Corolla Altis • <span aria-hidden="true">1กข 8421</span><span class="sr-only">plate 1, Gor Gai, Khor Khai, 8 4 2 1</span>';
+    document.getElementById('em-car').innerHTML=th?'โตโยต้า แคมรี สีขาว • <span aria-hidden="true">2กข 8920</span><span class="sr-only">ทะเบียนรถ 2 กอไก่ ขอไข่ 8 9 2 0</span>':'White Toyota Camry • <span aria-hidden="true">2กข 8920</span><span class="sr-only">plate 2, Gor Gai, Khor Khai, 8 9 2 0</span>';
     stars.forEach(function(b,i){b.setAttribute('aria-label',th?(i+1)+' ดาว':(i+1)+(i?' stars':' star'));});
     tips.forEach(function(b,i){b.setAttribute('aria-label',i?(th?'ทิป ':'Tip ')+[0,20,50,100][i]+(th?' บาท':' Baht'):(th?'ไม่ให้ทิป':'No tip'));});
     bdRender();EM.refreshPairs();}
@@ -344,7 +344,7 @@ window.EM_PAGE=function(EM){
   // fare breakdown
   var bb=document.getElementById('em-breakdown-btn');var bd=document.createElement('dl');bd.id='em-breakdown';bd.hidden=true;bd.className='mt-3 space-y-1.5 text-sm text-gray-700';
   bb.insertAdjacentElement('afterend',bd);
-  function bdRender(){var th=EM.th();var rows=th?[['ค่าโดยสารเริ่มต้น',35],['ระยะทางและเวลา',138],['ค่าบริการ',15],['ส่วนลด',-19]]:[['Base fare',35],['Distance and time',138],['Booking fee',15],['Promo',-19]];
+  function bdRender(){var th=EM.th();var rows=th?[['ค่าโดยสารเริ่มต้น',35],['ระยะทางและเวลา',138],['ค่าธรรมเนียมการจอง',15],['ส่วนลด',-19]]:[['Base fare',35],['Distance and time',138],['Booking fee',15],['Promo',-19]];
     bd.innerHTML=rows.map(function(r){return '<div class="flex justify-between"><dt>'+r[0]+'</dt><dd class="font-semibold">'+(r[1]<0?'−'+(-r[1]):r[1])+(th?' บาท':' Baht')+'</dd></div>';}).join('');}
   bb.addEventListener('click',function(){var open=bd.hidden;bd.hidden=!open;bb.setAttribute('aria-expanded',String(open));});
   var submit=document.querySelector('button[aria-label="Submit feedback"]');

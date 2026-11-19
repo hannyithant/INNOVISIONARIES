@@ -61,7 +61,7 @@
   EM.heading = function (el, level) { if (el) { el.setAttribute("role", "heading"); el.setAttribute("aria-level", String(level || 3)); } };
 
   function plateWords(p, th) {
-    var names = { "ก": th ? "ก" : "Gor Gai", "ข": th ? "ข" : "Khor Khai", "น": th ? "น" : "Nor Nu" };
+    var names = { "ก": th ? "กอไก่" : "Gor Gai", "ข": th ? "ขอไข่" : "Khor Khai", "น": th ? "นอหนู" : "Nor Nu" };
     return p.replace(/[\s-]/g, "").split("").map(function (c) { return names[c] || c; }).join(", ");
   }
   EM.plateWords = plateWords;
@@ -122,7 +122,9 @@
     }
     if (btn) {
       if (EM.lang() !== pageLang) { btn.click(); current = EM.lang(); }
-      btn.addEventListener("click", function () { current = current === "en" ? "th" : "en"; store("lang", current); refresh(); });
+      btn.addEventListener("click", function (ev) { current = current === "en" ? "th" : "en"; store("lang", current); refresh();
+        /* iPhone VoiceOver keeps the voice of the language the page loaded in, so a real tap reloads the screen in the new language */
+        if (ev.isTrusted) { var u = new URL(location.href); u.searchParams.set("lang", current); u.searchParams.set("sw", "1"); location.replace(u.toString()); } });   // the language rides in the address too, in case storage is slow to save
     }
     refresh();
 

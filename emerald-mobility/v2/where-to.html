@@ -29,6 +29,682 @@
 .em-skip:focus{left:8px;top:8px;background:#fff;color:#111;padding:10px 14px;border-radius:10px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--EM-TH-START--><script>/* English -> Thai for every word the design left in English when the app is in Thai.
+   Brand names (EmeraldPay, JustRide, EmeraldCar...) and street addresses stay as they are. */
+window.EM_TH_DICT = {
+  "4.75km · 1874 Rama IV Rd, Pathum Wan, Bangkok, 10330, Thailand": "4.75 กม. · 1874 ถนนพระรามที่ 4 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ 10330",
+  "King Chulalongkorn Memorial Hospital": "โรงพยาบาลจุฬาลงกรณ์ สภากาชาดไทย",
+  "6.20km · 299 Charoen Nakhon Rd, Khlong San, Bangkok, 10600, Thailand": "6.20 กม. · 299 ถนนเจริญนคร เขตคลองสาน กรุงเทพฯ 10600",
+  "ICONSIAM River Park": "ไอคอนสยาม ริเวอร์พาร์ค",
+  "28.4km · 999 Moo 1, Nong Prue, Bang Phli, Samut Prakan, 10540, Thailand": "28.4 กม. · 999 หมู่ 1 ตำบลหนองปรือ อำเภอบางพลี สมุทรปราการ 10540",
+  "Suvarnabhumi Airport Terminal 1": "ท่าอากาศยานสุวรรณภูมิ อาคารผู้โดยสาร 1",
+  "3.40km · 4, 4/5 Ratchadamri Rd, Pathum Wan, Bangkok, 10330, Thailand": "3.40 กม. · 4, 4/5 ถนนราชดำริ แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ 10330",
+  "CentralWorld Hug Thai Entrance": "เซ็นทรัลเวิลด์ ทางเข้าฮักไทย",
+  "2.85km · 991 Rama I Rd, Pathum Wan, Bangkok, 10330, Thailand": "2.85 กม. · 991 ถนนพระรามที่ 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ 10330",
+  "Siam Paragon Main Gate": "สยามพารากอน ประตูหลัก",
+  "2.41km · Phaya Thai, Ratchathewi, Bangkok, 10400, Thailand": "2.41 กม. · แขวงถนนพญาไท เขตราชเทวี กรุงเทพฯ 10400",
+  "BTS Victory Monument Exit 4": "บีทีเอส อนุสาวรีย์ชัยสมรภูมิ ทางออก 4",
+  "3.17km · 32, Soi Bun Yu, Sam Sen Nai, Phaya Thai, Bangkok, 10400, Thailand": "3.17 กม. · 32 ซอยบุญอยู่ แขวงสามเสนใน เขตพญาไท กรุงเทพฯ 10400",
+  "Arpa Prime Residence": "อาภา ไพรม์ เรสซิเดนซ์",
+  "1.97km · 89, Phaya Thai Rd, Thanon Phaya Thai, Ratchathewi, Bangkok, 10400, Thailand": "1.97 กม. · 89 ถนนพญาไท แขวงถนนพญาไท เขตราชเทวี กรุงเทพฯ 10400",
+  "Park Origin Phayathai Lobb...": "พาร์ค ออริจิ้น พญาไท ทางเข้าล็อบบี้",
+  "Park Origin Phayathai Lobby Entrance": "พาร์ค ออริจิ้น พญาไท ทางเข้าล็อบบี้",
+  /* shared */
+  "Go back": "ย้อนกลับ",
+  "User profile": "โปรไฟล์",
+  "Profile": "โปรไฟล์",
+  "Safety center": "ศูนย์ความปลอดภัย",
+  "Switch language": "สลับเป็นภาษาอังกฤษ",
+  "Change language": "เปลี่ยนภาษา",
+  "Switch language to English (EN)": "สลับเป็นภาษาอังกฤษ",
+  "Switch language to English": "สลับเป็นภาษาอังกฤษ",
+  "Switch language to Thai เปลี่ยนภาษาเป็นไทย": "สลับเป็นภาษาอังกฤษ",
+  "Switch language between English and Thai": "สลับเป็นภาษาอังกฤษ",
+  "Switch language to English / เปลี่ยนเป็นภาษาอังกฤษ": "สลับเป็นภาษาอังกฤษ",
+  "สลับเป็นภาษาอังกฤษ / Switch to English": "สลับเป็นภาษาอังกฤษ",
+  "สลับภาษา / Switch Language": "เปลี่ยนภาษา / Switch language",
+
+  /* where to */
+  "Book now": "จองตอนนี้",
+  "Schedule later": "จองล่วงหน้า",
+  "Scan or search by camera": "การค้นหาด้วยภาพ",
+  "Add stop": "เพิ่มจุดแวะ",
+  "Drop-off Selection": "เลือกปลายทาง - Emerald Mobility",
+
+  /* pick-up */
+  "Soi Chulalongkorn 12": "ซอยจุฬาลงกรณ์ 12",
+  "Chulalongkorn University Cultural Promotion Center (Ruen Thai)": "ศูนย์ส่งเสริมศิลปวัฒนธรรม จุฬาลงกรณ์มหาวิทยาลัย (เรือนไทย)",
+  "Cultural Centre": "ศูนย์วัฒนธรรม",
+  "0.1km": "0.1 กม.",
+  "Take photo or search": "การค้นหาด้วยภาพ",
+  "Chat support": "แชทซัพพอร์ต",
+  "Recenter map": "ปรับศูนย์กลางแผนที่ใหม่",
+  "Add pickup details": "เพิ่มรายละเอียดจุดรับ เช่น ใกล้ประตู",
+  "Choose this pickup": "เลือกจุดรับนี้",
+  "Pick Up Selection - Emerald Mobility": "เลือกจุดรับ - Emerald Mobility",
+
+  /* choose a ride */
+  "Skip to Confirm booking": "ข้ามไปที่ปุ่มยืนยันการจอง",
+  "Route Confirmed": "ยืนยันเส้นทางแล้ว",
+  "Work": "ที่ทำงาน",
+  "1.97 km": "1.97 กม.",
+  "est. 8 mins travel time": "ใช้เวลาประมาณ 8 นาที",
+  "JustRide / Standard Car": "JustRide / รถมาตรฐาน",
+  "Popular": "ยอดนิยม",
+  "4 seats": "4 ที่นั่ง",
+  "Car or taxi • Guaranteed upfront fare": "รถยนต์หรือแท็กซี่ • ราคาคงที่ แจ้งก่อนเดินทาง",
+  "High Rated": "คะแนนสูง",
+  "Spacious premium ride & top 1% drivers": "รถพรีเมี่ยมกว้างขวาง คนขับคะแนนสูงสุด 1%",
+  "Emerald Bike": "วินมอเตอร์ไซค์",
+  "Emerald Car Premium": "รถพรีเมี่ยม",
+  "Emerald Assist": "รถสำหรับผู้พิการ",
+  "1 seat (helmet provided)": "1 ที่นั่ง (มีหมวกกันน็อกให้)",
+  "Beat traffic with licensed rider": "หนีรถติดกับคนขับที่มีใบอนุญาต",
+  "Certified": "รับรองแล้ว",
+  "Assist Trained": "อบรมการช่วยเหลือผู้โดยสารแล้ว",
+  "Wheelchair stowage & guide dog friendly": "มีที่เก็บรถเข็นวีลแชร์ และรับสุนัขนำทางได้",
+  "Discount of 19 Baht": "ส่วนลด 19 บาท",
+  "Edit route": "แก้ไขเส้นทาง",
+  "Change route": "เปลี่ยนเส้นทาง",
+  "Pick up now": "จองตอนนี้",
+  "1 Seat passenger": "ผู้โดยสาร 1 ที่นั่ง",
+  "EmeraldPay balance 450 Baht payment": "ชำระด้วย EmeraldPay ยอดเงิน 450 บาท",
+  "1 Promo applied save 19 Baht": "ใช้ส่วนลด 1 รายการ ประหยัด 19 บาท",
+  "Confirm booking": "ยืนยันการจอง",
+  "Confirm Booking - Emerald Mobility": "ยืนยันการจอง - Emerald Mobility",
+
+  /* driver on the way */
+  "Henri Dunant Rd • 450m": "ถ.อังรีดูนังต์ • 450 ม.",
+  "CHULALONGKORN UNIV. GATE 1": "จุฬาฯ ประตู 1",
+  "Gate 1": "ประตู 1",
+  "Driver Somchai Prasert profile photo": "โปรไฟล์คนขับ",
+  "Get Directions to pickup": "นำทาง",
+  "Map: the car is on Henri Dunant Road, 450 metres away. Your pick-up point is Chulalongkorn University Gate 1.": "แผนที่ รถยนต์กำลังวิ่งบนถนนอังรีดูนังต์ อยู่ห่างจากจุดนัดพบที่จุฬาลงกรณ์มหาวิทยาลัย ประตูหนึ่งอีก 450 เมตร",
+  "Live Ride Tracking": "ติดตามการเดินทางแบบสด - Emerald Mobility",
+
+  /* cancel */
+  "Standard Car": "รถมาตรฐาน",
+  "White Toyota Camry • 2กข 8920": "โตโยต้า แคมรี สีขาว • 2กข 8920",
+  "Sukhumvit Soi 31, Watthana": "สุขุมวิท ซอย 31 วัฒนา",
+  "Reason for cancellation": "เหตุผลที่ยกเลิก",
+  "Confirm cancellation": "ยืนยันการยกเลิก",
+  "Keep my ride": "ไม่ยกเลิก สมชายจะมาถึงในอีก 3 นาที",
+  "Cancel Ride Expansion": "ยกเลิกการเดินทาง - Emerald Mobility",
+
+  /* review */
+  "Download receipt": "ดาวน์โหลดใบเสร็จ",
+  "View fare breakdown": "ดูรายละเอียดค่าโดยสาร 4 รายการ",
+  "Rating": "ให้คะแนน",
+  "Compliments": "คำชม",
+  "Report an issue or lost item": "แจ้งปัญหาหรือของหาย",
+  "Submit feedback": "ส่งความคิดเห็น",
+  "Skip and return to home": "ข้ามและกลับหน้าแรก",
+  "Ride Booking Details - Review Submission": "รายละเอียดการเดินทาง - Emerald Mobility"
+};
+
+/* Words that change with the choice the user makes (price, minutes, place) */
+window.EM_TH_RULES = [
+  [/^(\d+) mins? away$/, "อีก $1 นาที"],
+  [/^Confirm Booking • ฿(\d+)$/, "ยืนยันการจอง • ฿$1"],
+  [/^Discounted price: (\d+) Baht, originally (\d+) Baht$/, "ราคาหลังลด $1 บาท จากปกติ $2 บาท"],
+  [/^More options for (.+)$/, "รายละเอียดเพิ่มเติม"],
+  [/^(.+), (\d+) mins? away, (.+), (\d+) Baht,?$/, function (m, name, min, seats, baht) {
+    var s = seats.replace(/^(\d+) seats?$/, "$1 ที่นั่ง").replace("Assist Trained", "อบรมการช่วยเหลือผู้โดยสารแล้ว");
+    return name.replace("Standard Car", "รถมาตรฐาน").replace("Emerald Car Premium", "รถพรีเมี่ยม").replace("Emerald Bike", "วินมอเตอร์ไซค์").replace("Emerald Assist", "รถสำหรับผู้พิการ") + ", อีก " + min + " นาที, " + s + ", " + baht + " บาท";
+  }],
+  [/^plate (.+)$/, function (m, p) { return "ทะเบียน " + p.replace(/Gor Gai/g, "กอไก่").replace(/Khor Khai/g, "ขอไข่").replace(/Nor Nu/g, "นอหนู").replace(/,/g, ""); }],
+  [/^Route Confirmed: (.+?) ไป (.+?)\. 1\.97 km, est\. 8 mins travel time$/, function (m, a, b) { return "ยืนยันเส้นทางแล้ว: " + (a === "Work" ? "ที่ทำงาน" : a) + " ไป " + b + " 1.97 กม. ใช้เวลาประมาณ 8 นาที"; }]
+];
+
+/* Emerald Mobility clone: fixes from the DB1 Thai VoiceOver review (15 Nov 2026).
+   Changes only what VoiceOver reads, never what is seen. Runs after every language change
+   (called from em-th.js), in both languages. */
+(function () {
+  "use strict";
+  var page = (location.pathname.split("/").pop() || "home.html").replace(".html", "");
+  function th() { return document.documentElement.lang === "th"; }
+  function $(s) { return document.querySelector(s); }
+  function $$(s) { return [].slice.call(document.querySelectorAll(s)); }
+
+  var THDIG = ["ศูนย์", "หนึ่ง", "สอง", "สาม", "สี่", "ห้า", "หก", "เจ็ด", "แปด", "เก้า"];
+  function digits(n, sep) { return String(n).split("").map(function (d) { return THDIG[+d]; }).join(sep || ""); }
+
+  /* What VoiceOver should hear for a piece of text */
+  function speak(s, isTh) {
+    s = s.replace(/\s*[•·]\s*/g, isTh ? " " : ", ");                       // Thai VoiceOver read "•" as "หัวข้อย่อย"
+    s = s.replace(/RIDESAFE/g, isTh ? "อาร์ ไอ ดี อี เอส เอ เอฟ อี" : "R I D E S A F E");
+    s = s.replace(/Somchai P\.(?!r)/g, "Somchai Prasert");
+    if (isTh) {
+      s = s.replace(/(\d+)\.(\d\d) บาท/g, "$1 บาท $2 สตางค์");
+      s = s.replace(/(\d)\s*กม\./g, "$1 กิโลเมตร");
+      s = s.replace(/(\d)\s*km\b/g, "$1 กิโลเมตร");
+      s = s.replace("เวลา 19:00 ถึง 23:59 น.", "เวลาสิบเก้านาฬิกา ถึง ยี่สิบสามนาฬิกา 59 นาที");
+      s = s.replace("ยอดเงิน EmeraldPay:", "ยอดเงิน EmeraldPay");
+      s = s.replace(/สมชาย ป\.(?!ร)/g, "สมชาย ประเสริฐ");
+      s = s.replace(/รหัส:/g, "รหัส");
+      s = s.replace(/\s*(\.\.\.|…)/g, " จุด จุด จุด");
+      /* postal codes digit by digit in Thai words: 10400 -> "หนึ่ง ศูนย์ สี่ ศูนย์ ศูนย์" (review 16 Nov) */
+      s = s.replace(/(^|\s)(1\d{4})(?=\s|,|$)/g, function (m, sp, code) { return sp + digits(code, " "); });
+      /* review 16 Nov: numbers on the ride screens in Thai words (VoiceOver read them in English) */
+      s = s.replace(/(\d) กอไก่ ขอไข่ (\d) (\d) (\d) (\d)/g, function (m, a, b, c, d, e) { return digits(a) + " กอไก่ ขอไข่ " + digits(b + c + d + e, " "); });
+      if (page === "ride" || page === "cancel") {
+        s = s.replace(/ป้อมรปภ\.\s*/g, "ป้อมรอปอภอ ");                 // reviewer: "รปภ." was read as "ระปบ"
+        s = s.replace(/^\s*["“](.*ป้อมรอปอภอ.*)["”]\s*$/, "$1");           // the pick-up note is read without its quote marks
+        s = s.replace(/(^|[^\d:.])(\d) นาที/g, function (m, pre, n) { return pre + digits(n) + "นาที"; });
+        s = s.replace(/(?<!ป้อมรอปอภอ )ประตู (\d)(?!\d)/g, function (m, n) { return "ประตู" + digits(n); });
+      }
+      s = s.replace("สุขุมวิทอย่าง", "สุขุมวิท อย่าง");                  // VoiceOver read "สุขุมวิททออย่าง" without the break
+    } else {
+      s = s.replace(/฿\s?(\d[\d,]*(\.\d+)?)/g, "$1 Baht");              // "฿" is a Thai character: keeps the English voice
+      /* 19 Nov test run: English read cut-off names, stray commas and labels worded unlike the Thai ones */
+      s = s.replace(/Intellectual Property Institute Of Chulalo\.\./g, "Intellectual Property Institute of Chulalongkorn University");
+      s = s.replace(/Park Origin Phayathai Lobb\.\.\./g, "Park Origin Phayathai Lobby Entrance");
+      s = s.replace(/(\d)km\b/g, "$1 km");
+      s = s.replace("EmeraldPay balance 450 Baht payment", "Pay with EmeraldPay, balance 450 Baht");
+      s = s.replace("1 Promo applied save 19 Baht", "1 promo applied, save 19 Baht");
+      s = s.replace("1 Seat passenger", "Passengers, 1 seat");
+      s = s.replace(/(mins? away) (White Toyota)/, "$1. $2").replace(/White Camry\s+Driver rating/, "White Camry, driver rating");
+      s = s.replace(/,(\s*,)+/g, ",").replace(/,\s*$/, "");
+    }
+    return s.replace(/\s+/g, " ").trim();
+  }
+  window.EM_SPEAK = speak;
+
+  /* Each new screen starts the screen reader at its title. Moving focus there cuts off what was
+     still being read on the previous screen (for example a long destination name and address). */
+  /* the page is in the saved language while it loads (what VoiceOver reads first); the design's own switch code
+     expects its built-in language, so that is put back just before the screen's scripts run */
+  var html = document.documentElement, builtIn = html.lang;
+  var qs = new URLSearchParams(location.search), qLang = qs.get("lang"), switched = qs.get("sw") === "1";
+  if (qLang === "th" || qLang === "en") {
+    try { localStorage.setItem("em-lang", qLang); } catch (e) {}
+    qs.delete("lang"); qs.delete("sw");
+    try { history.replaceState(history.state, "", location.pathname + (qs.toString() ? "?" + qs : "") + location.hash); } catch (e) {}
+  }
+  try { var saved = localStorage.getItem("em-lang"); if (saved === "th" || saved === "en") html.lang = saved; } catch (e) {}
+  document.addEventListener("DOMContentLoaded", function () { html.lang = builtIn; });
+  function focusStart() {
+    var t = (switched && document.getElementById("lang-toggle-btn")) || document.querySelector("h1, [role=heading][aria-level=\"1\"]") || document.getElementById("input-destination");
+    if (!t) return;
+    if (!/^(INPUT|BUTTON|A)$/.test(t.tagName)) t.setAttribute("tabindex", "-1");
+    t.setAttribute("data-em-start", "");
+    try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); }
+  }
+  document.addEventListener("DOMContentLoaded", function () { setTimeout(focusStart, 300); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) setTimeout(focusStart, 300); });   // coming back with the Back button
+  var st = document.createElement("style"); st.textContent = "[data-em-start]:focus,[data-em-start]:focus-visible{outline:none!important;box-shadow:none!important}"; document.head.appendChild(st);
+
+  /* text as the screen reader would get it (skips hidden parts; root itself may be hidden) */
+  function acc(el, root) {
+    if (!el) return "";
+    if (el.nodeType === 3) return el.nodeValue;
+    if (el.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(el.tagName)) return "";
+    if (!root && el.getAttribute("aria-hidden") === "true") return "";
+    var s = ""; el.childNodes.forEach(function (c) { s += " " + acc(c); }); return s.replace(/\s+/g, " ").trim();
+  }
+
+  /* several bits read as one stop, optionally as a heading (EM.pair, plus a heading level) */
+  function merge(els, fn, level) {
+    els = els.filter(Boolean); if (!els.length || !window.EM) return;
+    if (els[0].hasAttribute("data-em-merged")) return;
+    els.forEach(function (e) { e.setAttribute("data-em-merged", ""); });
+    EM.pair(els, function () { return speak(fn(), th()); });
+    var sr = els[0].previousSibling;
+    if (level) EM.heading(sr, level);
+  }
+
+  /* AA 19 Nov: main action buttons stay on screen (pinned to the bottom) instead of at the end of the page.
+     A spacer keeps the page's own space so nothing is hidden behind them. Reading order does not change. */
+  function dock(el, noSpacer) {
+    if (!el || el.hasAttribute("data-em-dock")) return;
+    el.setAttribute("data-em-dock", "");
+    var sp = null;
+    if (!noSpacer) { sp = document.createElement("div"); sp.setAttribute("aria-hidden", "true"); el.parentNode.insertBefore(sp, el); }
+    var s = el.style; s.position = "fixed"; s.left = "0"; s.right = "0"; s.bottom = "0"; s.margin = "0 auto"; s.maxWidth = "430px"; s.zIndex = "40";
+    if (sp) { var fit = function () { sp.style.height = el.offsetHeight + "px"; }; fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(el); }
+  }
+  window.EM_DOCK = dock;
+
+  /* AA 19 Nov: a tick box drawn in the design's green */
+  function drawTick(b, on) {
+    b.setAttribute("aria-checked", String(on));
+    var box = b.firstElementChild;
+    box.style.background = on ? "#00B14F" : "#fff";
+    box.style.borderColor = on ? "#00B14F" : "#cbd5e1";
+    box.firstElementChild.style.visibility = on ? "visible" : "hidden";
+  }
+
+  /* review 4: Confirm says the chosen ride, "ยืนยันการจอง รถมาตรฐาน" */
+  function confirmLabel() {
+    var cb = $("#confirm-booking-btn"); if (!cb) return;
+    var sel = $('[role="radio"].service-card[aria-checked="true"] h3');
+    var name = sel ? sel.textContent.replace(/\s+/g, " ").trim() : "";
+    cb.setAttribute("aria-label", th() ? "ยืนยันการจอง" + (name ? " " + name : "") : "Confirm booking" + (name ? ", " + name : ""));
+  }
+
+  /* one-time setup per screen */
+  var setup = {
+    home: function () {
+      $$("*").forEach(function (e) { if (e.children.length === 0 && /48dp/.test(e.textContent)) e.setAttribute("aria-hidden", "true"); });
+      $$("[data-em-tag=nav] a, nav a").forEach(function (a) { a.setAttribute("role", "button"); a.removeAttribute("aria-current"); });
+    },
+    pickup: function () {
+      var work = $('[data-purpose="location-card-work"] h3 > button');
+      if (work) {                                               // reviewer: Work is read as text, not a button
+        var t = document.createElement("span"); t.className = "sr-only em-work-text"; work.parentNode.insertBefore(t, work);
+        work.setAttribute("aria-hidden", "true"); work.tabIndex = -1;
+      }
+      /* the design's TH/EN button rewrites these titles by id; moving the id onto the place button keeps our wrapping */
+      $$('[data-purpose^="location-card"] h3[id] > button').forEach(function (b) { var h = b.parentNode; b.id = h.id; h.removeAttribute("id"); });
+      var h1 = $("#em-h1"); if (h1) h1.remove();              // review 16 Nov: hidden title should not be read
+      /* AA 19 Nov: the three dots next to each pick-up spot became a tick box. Ticking a spot chooses it (one at a time).
+         The tick box carries the spot's name and distance, so each spot is one stop: "ที่ทำงาน 0.1 กิโลเมตร ปุ่มเลือก". */
+      var cards = $$('[data-purpose^="location-card"]');
+      if (cards.length) cards[0].parentNode.setAttribute("role", "radiogroup");
+      var ticks = cards.map(function (c) {
+        var name = c.querySelector("h3 > button"), more = c.querySelector(":scope > button");
+        if (!name || !more) return null;
+        name.setAttribute("aria-hidden", "true"); name.tabIndex = -1;
+        var wt = c.querySelector(".em-work-text"); if (wt) wt.setAttribute("aria-hidden", "true");
+        more.className = "em-tick p-2 flex-shrink-0 active:scale-95 transition-all";
+        more.setAttribute("role", "radio");
+        more.innerHTML = '<span aria-hidden="true" style="display:flex;width:22px;height:22px;border:2px solid #cbd5e1;border-radius:6px;align-items:center;justify-content:center;transition:background .15s">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+        more.addEventListener("click", function (e) { e.stopPropagation(); name.click(); });
+        return more;
+      });
+      cards.forEach(function (c, i) {
+        var name = c.querySelector("h3 > button"); if (!name) return;
+        name.addEventListener("click", function () { ticks.forEach(function (t, j) { if (t) drawTick(t, j === i); }); });
+      });
+      ticks.forEach(function (t, i) { if (t) drawTick(t, i === 0); });
+    },
+    cancel: function () {
+      dock($('[data-purpose="actions-footer"]'));           // AA 19 Nov: Confirm cancellation always on screen
+    },
+    "select-ride": function () {
+      dock($('[data-em-tag="footer"]'));                      // AA 19 Nov: Confirm booking always on screen
+      $$('[role="radio"].service-card').forEach(function (c) { c.addEventListener("click", function () { setTimeout(confirmLabel, 0); }); });
+      /* AA 17 Nov: checkboxes made VoiceOver add "double tap to toggle setting". Read them like the ride options
+         ("ปุ่มเลือก", state, "1 จาก 3"), which VoiceOver reads without that hint. They still tick on and off as before. */
+      var prefs = $$('[data-purpose="ride-preferences"] input[type="checkbox"]');
+      if (prefs.length) {
+        prefs[0].closest("label").parentNode.setAttribute("role", "radiogroup");
+        prefs.forEach(function (i) {
+          var sync = function () { i.setAttribute("aria-checked", String(i.checked)); };
+          i.setAttribute("role", "radio"); sync(); i.addEventListener("change", sync);
+        });
+      }
+      /* review 16 Nov: route name, "fastest" and toll/distance are one stop */
+      var rn = $("#txt-route-name"), toll = $("#txt-toll-info");
+      if (rn && toll) merge([rn.parentNode, toll], function () {
+        var tag = $("#txt-route-tag");
+        return th() ? acc(rn, 1).replace(":", "") + " " + acc(tag, 1) + " " + acc(toll, 1)
+                    : acc(rn, 1) + ", " + acc(tag, 1) + ", " + acc(toll, 1);
+      });
+    },
+    "where-to": function () {
+      var h1 = $("#em-h1"); if (h1) h1.remove();              // reviewer: this hidden title should go
+    },
+    ride: function () {
+      var banner = $('[data-purpose="driver-eta-banner"]');
+      if (banner) {
+        var status = banner.querySelector(".sr-only"), h2 = banner.querySelector("h2"), car = h2 && h2.nextElementSibling;
+        merge([status, h2, car], function () {
+          var s = acc(status, 1) + " " + acc(h2, 1) + " " + acc(car, 1).replace(/ทะเบียน:\s*ทะเบียน/, "ทะเบียน").replace(/License plate:\s*plate/i, "license plate");
+          return th() ? s.replace("สถานะ:", "สถานะ").replace(/\.(\s|$)/g, "$1") : s;
+        }, 1);                                                  // reviewer: one stop, heading level 1
+      var photo = $('[data-purpose="driver-information"] img'); if (photo) photo.setAttribute("role", "button");
+      }
+      var plate = $('[data-purpose="driver-information"] span[aria-hidden="true"] + .sr-only');
+      if (plate) {
+        var row = plate.parentNode;
+        merge([row], function () {
+          var p = acc(plate, 1), c = acc(row.lastElementChild, 1);
+          return th() ? p.replace("ทะเบียน", "ทะเบียนรถ") + " รถยนต์" + c : p.replace(/^plate/, "Plate") + ", " + c;
+        });
+      }
+      var mp = $('[data-purpose="meeting-point-details"] h4');
+      if (mp) merge([mp, mp.nextElementSibling], function () { var k = th() ? "data-i18n-th" : "data-i18n-en"; return (th() ? "จุดนัดพบ " : "Meeting Point ") + mp.getAttribute(k) + " " + mp.nextElementSibling.getAttribute(k); }, 4);
+    },
+    review: function () {
+      /* review 16 Nov: compliments say their state and position, like the ride options ("ปุ่มเลือก … 1 จาก 4") */
+      var cg = $('[data-purpose="compliments-grid"]');
+      if (cg) { cg.setAttribute("role", "radiogroup"); cg.removeAttribute("aria-label"); cg.setAttribute("data-em-nolabel", ""); }
+      $$('[data-purpose="compliments-grid"] [aria-checked]').forEach(function (b) { b.setAttribute("role", "radio"); });
+      /* review 16 Nov: the fare button says no "collapsed/expanded" state */
+      var fb = $("#em-breakdown-btn");
+      if (fb) { fb.removeAttribute("aria-expanded"); var sa = fb.setAttribute; fb.setAttribute = function (n, v) { if (n !== "aria-expanded") sa.call(this, n, v); }; }
+      /* review 16 Nov: each fare line is one stop, "ค่าโดยสารเริ่มต้น 35 บาท 1 จาก 4"; no list or term/definition roles */
+      var dl = $("#em-breakdown");
+      if (dl) {
+        dl.setAttribute("role", "none");
+        var rows = [].slice.call(dl.children), n = rows.length;
+        rows.forEach(function (r, i) {
+          var dt = r.querySelector("dt"), dd = r.querySelector("dd");
+          if (dt) dt.setAttribute("role", "none"); if (dd) dd.setAttribute("role", "none");
+          merge([r], function () {
+            var raw = acc(dd, 1), amt = raw.replace(/^[−-]\s*/, "");
+            return th() ? acc(dt, 1) + " " + amt + " " + (i + 1) + " จาก " + n : acc(dt, 1) + ", " + (amt !== raw ? "minus " : "") + amt + ", " + (i + 1) + " of " + n;
+          });
+        });
+      }
+      var cl = $('[data-i18n="compliments_label"]');
+      merge([cl], function () { return th() ? "เพิ่มคำชม" : "Add compliments (optional)"; }, 4);   // reviewer: "หัวข้อย่อย" = subheading
+      var tl = $("#tip-label");
+      merge([tl], function () { return th() ? "ให้ทิปคนขับ สมชายได้รับทิป 100%" : "Add tip for driver. 100% goes to Somchai."; });
+      var grp = $('[data-purpose="driver-tip-chips"]'); if (grp) { grp.removeAttribute("aria-labelledby"); }
+    }
+  };
+
+  /* runs after every language change */
+  window.EM_FIX = function () {
+    var isTh = th();
+    if (!window.EM_FIX.done) {
+      window.EM_FIX.done = true;
+      /* iPhone VoiceOver still said "main จุดสังเกต" with role="none" (review 16 Nov), so landmark tags become plain divs.
+         Children are moved, not copied, so their click handlers stay. */
+      $$("main,header,nav,footer,aside,section").forEach(function (e) {
+        var d = document.createElement("div");
+        for (var i = 0; i < e.attributes.length; i++) d.setAttribute(e.attributes[i].name, e.attributes[i].value);
+        d.setAttribute("data-em-tag", e.tagName.toLowerCase());
+        while (e.firstChild) d.appendChild(e.firstChild);
+        e.parentNode.replaceChild(d, e);
+      });
+      if (setup[page]) setup[page]();
+      /* spoken updates ("driver arrived at gate 1") get the same wording as the screen */
+      if (window.EM && EM.announce && !EM.announce.emSpeak) { var an = EM.announce; EM.announce = function (m, k) { return an.call(EM, speak(String(m), th()), k); }; EM.announce.emSpeak = true; }
+    }
+
+    /* no landmark announcements ("main จุดสังเกต", "ท้าย navigation") */
+    $$("header,main,nav,footer,aside,section[aria-label],[role=banner],[role=main],[role=navigation],[role=contentinfo],[role=region]").forEach(function (e) { e.setAttribute("role", "none"); });
+    /* plain buttons, not toggles ("ปุ่มสลับกดอยู่") */
+    $$("[aria-pressed]").forEach(function (e) { e.removeAttribute("aria-pressed"); });
+    /* "Promotion:" before promo titles is not read */
+    $$(".em-pre").forEach(function (e) { e.setAttribute("aria-hidden", "true"); });
+    $$("[aria-roledescription]").forEach(function (e) { e.removeAttribute("aria-roledescription"); });
+    /* promo buttons say just their own name: "เก็บคูปอง, ปุ่ม" (both languages since 19 Nov) */
+    $$('[id^="promo"][id*="btn"]').forEach(function (b) { b.setAttribute("aria-label", b.textContent.replace(/\s+/g, " ").trim()); });
+    if (isTh) {
+      if (page === "home") $$("[data-em-tag=nav] a, nav a").forEach(function (a) { var t = a.textContent.replace(/\s+/g, " ").trim(); if (t && t.indexOf("แท็ป") !== 0) a.setAttribute("aria-label", "แท็ป" + t); });
+      if (page === "where-to") {
+        var maps = $('[data-purpose="floating-map-trigger"] button'); if (maps) maps.setAttribute("aria-label", "เลือกจากแผนที่ EmeraldMaps");
+      }
+    }
+    /* em-lang-btn: the language button speaks only the current language, so VoiceOver uses that voice
+       (some designs mixed Thai into the English label, which made VoiceOver read it with the Thai voice) */
+    var lb = document.getElementById("lang-toggle-btn");
+    if (lb) { lb.setAttribute("aria-label", isTh ? "สลับเป็นภาษาอังกฤษ" : "Switch to Thai"); lb.setAttribute("lang", isTh ? "th" : "en"); lb.removeAttribute("title"); }   // title was read as an extra "เปลี่ยนภาษา" (review 16 Nov)
+    /* unlabelled icons are decoration ("หน้าแรก ภาพ", review 16 Nov) */
+    $$("svg:not([aria-hidden]):not([aria-label]):not([role])").forEach(function (s) { s.setAttribute("aria-hidden", "true"); });
+    /* review 16 Nov: the destination field's grey hint is not read. It is drawn by a hidden overlay instead of the
+       placeholder attribute, so the field looks the same. */
+    var di = $("#input-destination");
+    if (di && di.getAttribute("placeholder")) {
+      var ph = di.getAttribute("placeholder"), ov = $("#em-dest-hint");
+      if (!ov) {
+        var cs = getComputedStyle(di), pcs = getComputedStyle(di, "::placeholder"), par = di.parentNode;
+        if (getComputedStyle(par).position === "static") par.style.position = "relative";
+        var r = di.getBoundingClientRect(), pr0 = par.getBoundingClientRect();
+        ov = document.createElement("span"); ov.id = "em-dest-hint"; ov.setAttribute("aria-hidden", "true");
+        ov.style.cssText = "position:absolute;pointer-events:none;white-space:nowrap;overflow:hidden;display:flex;align-items:center;" +
+          "left:" + (r.left - pr0.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth)) + "px;top:" + (r.top - pr0.top) + "px;height:" + r.height + "px;" +
+          "max-width:" + (r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + "px;" +
+          "font:" + cs.font + ";color:" + pcs.color + ";letter-spacing:" + cs.letterSpacing;
+        di.parentNode.appendChild(ov);
+        var sync = function () { ov.style.display = di.value ? "none" : "flex"; };
+        di.addEventListener("input", sync); sync();
+      }
+      ov.textContent = ph; di.removeAttribute("placeholder");
+    }
+    /* review 16 Nov: ride options also say the price before the discount; Confirm says the price of the chosen ride */
+    $$('[role="radio"].service-card').forEach(function (c) {
+      var old = c.querySelector(".line-through"), v = c.getAttribute("aria-label") || "";
+      if (!old || /จาก \d+ บาท|was \d+ Baht/.test(v)) return;
+      var o = (old.textContent.match(/\d+/) || [])[0]; if (!o) return;
+      c.setAttribute("aria-label", v.replace(/,\s*$/, "") + (isTh ? " จาก " + o + " บาท" : ", was " + o + " Baht"));
+    });
+    confirmLabel();
+    /* review 4: the booking chips say what they choose: "รูปแบบการจอง จองตอนนี้ ปุ่ม" */
+    [["#txt-chip-now", "จองตอนนี้", "Pick up now"], ["#txt-chip-later", "จองล่วงหน้า", "Schedule later"]].forEach(function (c) {
+      var s = $(c[0]), b = s && s.closest("button");
+      if (b) b.setAttribute("aria-label", isTh ? "รูปแบบการจอง " + c[1] : "Booking type, " + c[2]);
+    });
+    var tipGrp = $('[data-purpose="driver-tip-chips"]'); if (tipGrp) tipGrp.setAttribute("aria-label", isTh ? "ทิป" : "Tip");
+    if (page === "home" && !isTh) $$("[data-em-tag=nav] a, nav a").forEach(function (a) { a.setAttribute("aria-label", a.textContent.replace(/\s+/g, " ").trim() + " tab"); });   // matches the Thai "แท็ป…"
+    /* 19 Nov test run: the cancel screen names the ride that was booked (it always said Standard Car, 169) */
+    if (page === "cancel" && window.EM) {
+      var RIDES = [["Standard Car", "รถมาตรฐาน", 169], ["Emerald Car Premium", "รถพรีเมี่ยม", 240], ["Emerald Bike", "วินมอเตอร์ไซค์", 57], ["Emerald Assist", "รถสำหรับผู้พิการ", 169]];
+      var booked = EM.store("ride"), r = RIDES.filter(function (x) { return booked && (booked === x[0] || booked === x[1]); })[0];
+      var art = $('[data-purpose^="ride-summa"]');
+      if (r && art) {
+        var nm = art.querySelector("span.font-bold"), pr2 = nm && nm.parentNode.nextElementSibling;
+        if (nm) nm.textContent = isTh ? r[1] : r[0];
+        if (pr2) pr2.textContent = "฿" + r[2];
+        var NAME = /^(รถมาตรฐาน|Standard Car|รถพรีเมี่ยม|Emerald Car Premium|วินมอเตอร์ไซค์|Emerald Bike|รถสำหรับผู้พิการ|Emerald Assist),? \d+ (บาท|Baht)/;
+        var sr = art.querySelector(":scope > .sr-only");      // em.js keeps this card's label here, with both languages
+        if (sr) {
+          if (sr.hasAttribute("data-sr-en")) sr.setAttribute("data-sr-en", sr.getAttribute("data-sr-en").replace(NAME, r[0] + ", " + r[2] + " Baht"));
+          if (sr.hasAttribute("data-sr-th")) sr.setAttribute("data-sr-th", sr.getAttribute("data-sr-th").replace(NAME, r[1] + " " + r[2] + " บาท"));
+          sr.textContent = sr.textContent.replace(NAME, isTh ? r[1] + " " + r[2] + " บาท" : r[0] + ", " + r[2] + " Baht");
+        }
+      }
+    }
+
+    /* place name and address (or distance) are one button: "name, address, ปุ่ม" */
+    $$(".em-place, [data-purpose^='location-card'] h3 > button").forEach(function (b) {
+      var h = b.parentNode, info = h.nextElementSibling;
+      if (h.tagName === "H3") h.setAttribute("role", "none");
+      b.removeAttribute("aria-describedby");
+      if (info) info.setAttribute("aria-hidden", "true");
+      var wt = b.previousSibling; if (wt && wt.className === "sr-only em-work-text") wt.textContent = speak(b.textContent + (info ? " " + info.textContent : ""), isTh);
+      b.setAttribute("aria-label", speak(b.textContent + (info ? (isTh ? " " : ", ") + info.textContent : ""), isTh));
+      var tick = h.closest("[data-purpose^='location-card']"); tick = tick && tick.querySelector(":scope > .em-tick");
+      if (tick) tick.setAttribute("aria-label", b.getAttribute("aria-label"));   // the tick box speaks for its spot
+    });
+
+    /* labels and hidden text: no "หัวข้อย่อย", baht and satang, spelled codes */
+    $$("[aria-label]").forEach(function (e) { var v = e.getAttribute("aria-label"), t = speak(v, isTh); if (t !== v) e.setAttribute("aria-label", t); });
+    $$(".sr-only").forEach(function (e) { if (e.children.length) return; var v = e.textContent, t = speak(v, isTh); if (t !== v.trim()) e.textContent = t; });
+
+    /* review: car name is a subheading, the plate is read after it (reviewer: two stops) */
+    var car = $("#em-car");
+    if (car) {
+      car.setAttribute("aria-hidden", "true");
+      var ch = car.previousSibling;
+      if (!ch || !ch.hasAttribute || !ch.hasAttribute("data-em-car")) {
+        ch = document.createElement("span"); ch.className = "sr-only"; ch.setAttribute("data-em-car", ""); EM.heading(ch, 4);
+        var cp = document.createElement("span"); cp.className = "sr-only"; cp.setAttribute("data-em-car", "plate");
+        car.parentNode.insertBefore(ch, car); car.parentNode.insertBefore(cp, car); ch = cp;
+      }
+      var plateEl = car.querySelector(".sr-only"), name = car.textContent.split("•")[0].trim();
+      ch.previousSibling.textContent = name; ch.textContent = plateEl ? speak(plateEl.textContent, isTh) : "";
+    }
+
+    /* visible text that would be read badly gets a hidden twin with the right words */
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, todo = [];
+    while ((n = w.nextNode())) {
+      var p = n.parentElement; if (!p || /^(SCRIPT|STYLE)$/.test(p.tagName)) continue;
+      if (p.closest('[aria-hidden="true"], .sr-only, button, a, [role="button"], [aria-label], [data-em-twin]')) continue;
+      if (speak(n.nodeValue, isTh) !== n.nodeValue.replace(/\s+/g, " ").trim()) todo.push(p);
+    }
+    todo.forEach(function (p) {
+      if (p.hasAttribute("data-em-twinned")) return;
+      p.setAttribute("data-em-twinned", ""); p.setAttribute("aria-hidden", "true");
+      var t = document.createElement("span"); t.className = "sr-only"; t.setAttribute("data-em-twin", "");
+      if (/^H[1-6]$/.test(p.tagName)) { t.setAttribute("role", "heading"); t.setAttribute("aria-level", p.tagName.charAt(1)); }
+      if (p.id === "promo1-tag") EM.heading(t, 4);               // reviewer: "หัวข้อย่อย" = subheading
+      p.parentNode.insertBefore(t, p);
+    });
+    $$("[data-em-twinned]").forEach(function (p) {
+      var t = p.previousSibling; if (!t || !t.hasAttribute || !t.hasAttribute("data-em-twin")) return;
+      var v = speak(acc(p, 1), isTh); if (t.textContent !== v) t.textContent = v;
+    });
+
+    /* AA 19 Nov: advertisements are not read, no headings or text; only their buttons are */
+    var ads = $('[data-purpose="promotions-list"]');
+    if (ads) (function quiet(el) {
+      [].forEach.call(el.children, function (c) {
+        if (c.matches("button, a, [role=button]")) return;
+        if (c.querySelector("button, a, [role=button]")) { if (/^(ARTICLE|H\d)$/.test(c.tagName) || c.hasAttribute("role")) c.setAttribute("role", "none"); quiet(c); }
+        else c.setAttribute("aria-hidden", "true");
+      });
+    })(ads);
+  };
+})();
+
+/* Emerald Mobility: Thai translation layer (clone only, 2026-11-09).
+   When the app is in Thai, any text or screen-reader label that the design left in English
+   is swapped for Thai. Switching back to English restores the original words.
+   It changes words only, never layout. Brand and place names stay as they are. */
+(function () {
+  "use strict";
+  /* Two Stitch screens call a language function that the export never defined (select-ride, cancel).
+     Defining a harmless one stops the error; the words themselves are handled below. */
+  if (!window.toggleAppLanguage) window.toggleAppLanguage = function () {};
+  if (!window.toggleLanguage) window.toggleLanguage = function () {};
+
+  var DICT = window.EM_TH_DICT || {};
+  var RULES = window.EM_TH_RULES || [];
+  var ATTRS = ["aria-label", "placeholder", "title", "alt"];
+  var textOrig = new WeakMap();   // text node -> {en, th}
+  var busy = false, obs = null;
+
+  function isTh() { return document.documentElement.lang === "th"; }
+
+  function tr(s) {
+    var key = s.replace(/\s+/g, " ").trim();
+    if (!key || !/[A-Za-z]/.test(key)) return null;
+    if (Object.prototype.hasOwnProperty.call(DICT, key)) return DICT[key];
+    for (var i = 0; i < RULES.length; i++) {
+      var m = key.match(RULES[i][0]);
+      if (m) return typeof RULES[i][1] === "function" ? RULES[i][1].apply(null, m) : key.replace(RULES[i][0], RULES[i][1]);
+    }
+    return null;
+  }
+
+  function harvest() {
+    /* the design's own English/Thai pairs (data-en / data-th) join the dictionary */
+    document.querySelectorAll("[data-en][data-th]").forEach(function (e) {
+      var en = e.getAttribute("data-en").replace(/\s+/g, " ").trim(), th = e.getAttribute("data-th");
+      if (th.indexOf("<") >= 0) return;
+      if (!(en in DICT)) DICT[en] = th;
+    });
+  }
+
+  function toThai(root) {
+    /* blocks whose Thai holds markup (for example a line break and bold amount) */
+    root.querySelectorAll && root.querySelectorAll("[data-en][data-th]").forEach(function (e) {
+      var th = e.getAttribute("data-th");
+      if (th.indexOf("<") < 0) return;
+      if (!e.hasAttribute("data-em-en-html")) e.setAttribute("data-em-en-html", e.innerHTML);
+      if (e.innerHTML !== th) e.innerHTML = th;
+    });
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (n) {
+      var p = n.parentElement; if (!p || /^(SCRIPT|STYLE)$/.test(p.tagName)) return;
+      var rec = textOrig.get(n);
+      if (rec && n.nodeValue === rec.thFull) return;
+      var t = tr(n.nodeValue); if (t == null) return;
+      var lead = n.nodeValue.match(/^\s*/)[0], trail = n.nodeValue.match(/\s*$/)[0];
+      var full = lead + t + trail;
+      textOrig.set(n, { en: n.nodeValue, thFull: full });
+      n.nodeValue = full;
+    });
+    var els = root.querySelectorAll ? root.querySelectorAll("[" + ATTRS.join("],[") + "]") : [];
+    [].forEach.call(els, function (e) {
+      ATTRS.forEach(function (a) {
+        var v = e.getAttribute(a); if (!v) return;
+        if (e.getAttribute("data-em-th-" + a) === v) return;
+        var t = tr(v); if (t == null) return;
+        if (window.EM_SPEAK) t = window.EM_SPEAK(t, true);
+        e.setAttribute("data-em-en-" + a, v); e.setAttribute("data-em-th-" + a, t); e.setAttribute(a, t);
+      });
+    });
+  }
+
+  function toEnglish() {
+    document.querySelectorAll("[data-em-en-html]").forEach(function (e) { e.innerHTML = e.getAttribute("data-em-en-html"); e.removeAttribute("data-em-en-html"); });
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { var r = textOrig.get(n); if (r && n.nodeValue === r.thFull) n.nodeValue = r.en; textOrig.delete(n); }
+    ATTRS.forEach(function (a) {
+      document.querySelectorAll("[data-em-en-" + a + "]").forEach(function (e) {
+        if (e.getAttribute(a) === e.getAttribute("data-em-th-" + a)) e.setAttribute(a, e.getAttribute("data-em-en-" + a));
+        e.removeAttribute("data-em-en-" + a); e.removeAttribute("data-em-th-" + a);
+      });
+    });
+  }
+
+  function run() {
+    if (busy) return; busy = true;
+    if (obs) obs.disconnect();
+    var th = isTh();
+    if (th) {
+      toThai(document.body);
+      var tt = tr(window.EM_EN_TITLE || document.title); if (tt) document.title = tt;
+    } else {
+      toEnglish();
+      if (window.EM_EN_TITLE && tr(window.EM_EN_TITLE)) document.title = window.EM_EN_TITLE;
+    }
+    /* label-and-value lines read by the screen reader are rebuilt from the translated words */
+    if (window.EM && window.EM.refreshPairs) window.EM.refreshPairs();
+    if (th) toThai(document.body);
+    if (window.EM_FIX) window.EM_FIX();
+    if (obs) obs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS.concat(["aria-pressed", "aria-current", "aria-roledescription"]) });
+    busy = false;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.EM_EN_TITLE) window.EM_EN_TITLE = document.title;
+    harvest();
+    var pending = false;
+    obs = new MutationObserver(function () {
+      if (busy || pending) return;
+      pending = true;
+      setTimeout(function () { pending = false; run(); }, 0);
+    });
+    /* after the screen's own scripts and the shared layer have set up the page */
+    setTimeout(run, 0);
+    document.addEventListener("em-lang", function () { setTimeout(run, 0); });
+  });
+})();
+</script><!--EM-TH-END-->
 </head>
 <body class="bg-neutral-100 flex items-center justify-center min-h-screen p-0 sm:p-4 text-neutral-800 antialiased font-sans" data-page-lang="en">
 <!-- Mobile Container (iPhone Aspect Ratio) -->
@@ -329,15 +1005,15 @@
 
 
 
-<script>(function(){let currentLang='EN';window.toggleLanguage=function(){currentLang=currentLang==='EN'?'TH':'EN';const isThai=currentLang==='TH';const badge=document.getElementById('lang-badge');if(badge)badge.textContent=isThai?'EN':'TH';const btn=document.getElementById('lang-toggle-btn');if(btn)btn.setAttribute('aria-label',isThai?'Switch language to English (EN)':'Switch language to Thai (TH)');const nowEl=document.getElementById('txt-now');if(nowEl)nowEl.textContent=isThai?'ตอนนี้':'Now';const laterEl=document.getElementById('txt-later');if(laterEl)laterEl.textContent=isThai?'จองล่วงหน้า':'Later';const pickupInp=document.getElementById('input-pickup');if(pickupInp){pickupInp.value=isThai?'ที่ทำงาน':'Work';pickupInp.setAttribute('aria-label',isThai?'จุดรับผู้โดยสาร':'Pick-up Location');}const destInp=document.getElementById('input-destination');if(destInp){destInp.placeholder=isThai?'ค้นหาสนามบินตามเที่ยวบิน':'Find airports by flight no.';destInp.setAttribute('aria-label',isThai?'ค้นหาจุดหมายปลายทาง':'Destination Location');}const tabRecent=document.getElementById('tab-recent');if(tabRecent){tabRecent.textContent=isThai?'ล่าสุด':'Recent';tabRecent.setAttribute('aria-label',isThai?'แท็บสถานที่ล่าสุด':'Recent places');}const tabSuggested=document.getElementById('tab-suggested');if(tabSuggested){tabSuggested.textContent=isThai?'แนะนำ':'Suggested';tabSuggested.setAttribute('aria-label',isThai?'แท็บสถานที่แนะนำ':'Suggested places');}const tabSaved=document.getElementById('tab-saved');if(tabSaved){tabSaved.textContent=isThai?'บันทึกไว้':'Saved';tabSaved.setAttribute('aria-label',isThai?'แท็บสถานที่บันทึกไว้':'Saved places');}const mapsTxt=document.getElementById('txt-grabmaps');if(mapsTxt)mapsTxt.textContent=isThai?'เลือกบน EmeraldMaps':'Choose on EmeraldMaps';const mapsBtn=document.querySelector("div[data-purpose='floating-map-trigger'] >");if(mapsBtn)mapsBtn.setAttribute('aria-label',isThai?'เลือกตำแหน่งบน EmeraldMaps':'Choose on EmeraldMaps');};})();</script><script>
+<script>(function(){let currentLang='EN';window.toggleLanguage=function(){currentLang=currentLang==='EN'?'TH':'EN';const isThai=currentLang==='TH';const badge=document.getElementById('lang-badge');if(badge)badge.textContent=isThai?'EN':'TH';const btn=document.getElementById('lang-toggle-btn');if(btn)btn.setAttribute('aria-label',isThai?'Switch language to English (EN)':'Switch language to Thai (TH)');const nowEl=document.getElementById('txt-now');if(nowEl)nowEl.textContent=isThai?'ตอนนี้':'Now';const laterEl=document.getElementById('txt-later');if(laterEl)laterEl.textContent=isThai?'จองล่วงหน้า':'Later';const pickupInp=document.getElementById('input-pickup');if(pickupInp){pickupInp.value=isThai?'ที่ทำงาน':'Work';pickupInp.setAttribute('aria-label',isThai?'จุดรับผู้โดยสาร':'Pick-up Location');}const destInp=document.getElementById('input-destination');if(destInp){destInp.placeholder=isThai?'ค้นหาสนามบินด้วยเลขเที่ยวบิน':'Find airports by flight no.';destInp.setAttribute('aria-label',isThai?'ค้นหาจุดหมายปลายทาง':'Destination Location');}const tabRecent=document.getElementById('tab-recent');if(tabRecent){tabRecent.textContent=isThai?'ล่าสุด':'Recent';tabRecent.setAttribute('aria-label',isThai?'สถานที่ล่าสุด':'Recent places');}const tabSuggested=document.getElementById('tab-suggested');if(tabSuggested){tabSuggested.textContent=isThai?'แนะนำ':'Suggested';tabSuggested.setAttribute('aria-label',isThai?'สถานที่แนะนำ':'Suggested places');}const tabSaved=document.getElementById('tab-saved');if(tabSaved){tabSaved.textContent=isThai?'ที่บันทึกไว้':'Saved';tabSaved.setAttribute('aria-label',isThai?'สถานที่บันทึกไว้':'Saved places');}const mapsTxt=document.getElementById('txt-grabmaps');if(mapsTxt)mapsTxt.textContent=isThai?'เลือกบน EmeraldMaps':'Choose on EmeraldMaps';const mapsBtn=document.querySelector("div[data-purpose='floating-map-trigger'] > button");if(mapsBtn)mapsBtn.setAttribute('aria-label',isThai?'เลือกจากแผนที่ EmeraldMaps':'Choose on EmeraldMaps');};})();</script><script>
 window.EM_PAGE=function(EM){
   var h1=document.getElementById('em-h1');
-  document.addEventListener('em-lang',function(){h1.textContent=EM.th()?'ไปที่ไหน':'Where to?';});
-  h1.textContent=EM.th()?'ไปที่ไหน':'Where to?';
+  document.addEventListener('em-lang',function(){h1.textContent=EM.th()?'จะไปที่ไหน?':'Where to?';});
+  h1.textContent=EM.th()?'จะไปที่ไหน?':'Where to?';
   var arts=[].slice.call(document.querySelectorAll('article[data-place]'));
   arts.forEach(function(a){
     var name=a.querySelector('.em-place').textContent.trim();
-    a.addEventListener('click',function(ev){ if(ev.target.closest('button[aria-label^="More options"]'))return; EM.store('dest',name); EM.go('pickup',(EM.th()?'ตั้งปลายทางแล้ว: ':'Destination set: ')+name);});
+    a.addEventListener('click',function(ev){ var bt=ev.target.closest('button'); if(bt&&!bt.classList.contains('em-place'))return; name=a.querySelector('.em-place').textContent.trim(); EM.store('dest',name); EM.go('pickup',(EM.th()?'ตั้งปลายทางแล้ว: ':'Destination set: ')+name);});
     var more=a.querySelector('button[aria-label^="More options"]'); if(more) more.setAttribute('aria-label','More options for '+name);
   });
   // search filters the list and says how many places match, after typing pauses
@@ -416,7 +1092,7 @@ window.EM_PAGE=function(EM){
   EM.heading = function (el, level) { if (el) { el.setAttribute("role", "heading"); el.setAttribute("aria-level", String(level || 3)); } };
 
   function plateWords(p, th) {
-    var names = { "ก": th ? "ก" : "Gor Gai", "ข": th ? "ข" : "Khor Khai", "น": th ? "น" : "Nor Nu" };
+    var names = { "ก": th ? "กอไก่" : "Gor Gai", "ข": th ? "ขอไข่" : "Khor Khai", "น": th ? "นอหนู" : "Nor Nu" };
     return p.replace(/[\s-]/g, "").split("").map(function (c) { return names[c] || c; }).join(", ");
   }
   EM.plateWords = plateWords;
@@ -477,7 +1153,9 @@ window.EM_PAGE=function(EM){
     }
     if (btn) {
       if (EM.lang() !== pageLang) { btn.click(); current = EM.lang(); }
-      btn.addEventListener("click", function () { current = current === "en" ? "th" : "en"; store("lang", current); refresh(); });
+      btn.addEventListener("click", function (ev) { current = current === "en" ? "th" : "en"; store("lang", current); refresh();
+        /* iPhone VoiceOver keeps the voice of the language the page loaded in, so a real tap reloads the screen in the new language */
+        if (ev.isTrusted) { var u = new URL(location.href); u.searchParams.set("lang", current); u.searchParams.set("sw", "1"); location.replace(u.toString()); } });   // the language rides in the address too, in case storage is slow to save
     }
     refresh();
 
