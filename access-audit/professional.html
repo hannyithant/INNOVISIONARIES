@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core/base.css">
+<style>
+:root{
+  --bg:#F2F5F4;--surface:#FFFFFF;--ink:#0F2220;--muted:#4A5B58;--line:#D5DEDB;--line-strong:#7E8F8B;
+  --rail:#0B3533;--rail-ink:#E4F1EE;--rail-muted:#A9C4BF;
+  --accent:#0B6B66;--accent-ink:#FFFFFF;--focus:#D98E04;
+  --pass:#1C7340;--pass-soft:#E3F1E7;--fail:#B42318;--fail-soft:#FBE9E7;--fail-ink:#9A1D13;--muted-strong:#4A5B58;
+  --font:"Atkinson Hyperlegible Next",system-ui,sans-serif;--font-mono:"Atkinson Hyperlegible Mono",ui-monospace,monospace;--font-display:var(--font);
+  --radius:8px;--radius-s:6px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0C1716;--surface:#132321;--ink:#E7F1EF;--muted:#A8BAB6;--line:#25403C;--line-strong:#6F8C87;
+  --rail:#071110;--accent:#5FD0C6;--accent-ink:#04201E;--pass:#5BC98A;--pass-soft:#123222;--fail:#FF8A7A;--fail-soft:#3A1612;--fail-ink:#FF9F92;--fail-on:#2A0702;--pass-ink:#062012;color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#0C1716;--surface:#132321;--ink:#E7F1EF;--muted:#A8BAB6;--line:#25403C;--line-strong:#6F8C87;
+  --rail:#071110;--accent:#5FD0C6;--accent-ink:#04201E;--pass:#5BC98A;--pass-soft:#123222;--fail:#FF8A7A;--fail-soft:#3A1612;--fail-ink:#FF9F92;--fail-on:#2A0702;--pass-ink:#062012;color-scheme:dark}
+body{font-size:17px}
+.layout{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.rail{background:var(--rail);color:var(--rail-ink);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;padding:0 8px}
+.brand svg{flex:none}
+.rail ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rail a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:6px;text-decoration:none;color:var(--rail-ink);font-weight:600}
+.rail a:hover{background:rgba(255,255,255,.06)}
+.rail a[aria-current=page]{background:var(--rail-ink);color:var(--rail)}
+.rail a svg{width:20px;height:20px;flex:none}
+.rail .meta{margin-top:auto;font-size:.85rem;color:var(--rail-muted);padding:0 8px}
+.rail .meta strong{color:var(--rail-ink);display:block;font-size:.95rem}
+main{min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:14px 40px;border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+.bar .app{font-weight:800}
+.bar dl{display:flex;gap:24px;margin:0;flex-wrap:wrap}
+.bar dl div{display:flex;gap:6px;align-items:baseline}
+.bar dt{color:var(--muted);font-size:.85rem}
+.bar dd{margin:0;font-weight:800;font-family:var(--font-mono)}
+.bar .spacer{flex:1}
+.bar>*{min-width:0}
+.view{padding:36px 40px 80px;max-width:1240px}
+.view>h1{font-size:2rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.lede{margin:0 0 28px;color:var(--muted);max-width:65ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.side{position:sticky;top:90px;display:grid;gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.panel h2{font-size:1.05rem;margin:0 0 12px}
+.legend{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:.88rem}
+.legend li{display:flex;gap:6px;align-items:center}
+.legend svg{width:16px;height:16px}
+/* ledger checklist: id column, then title, note and verdicts */
+[data-view=checklist] .crit{padding:16px 0 18px 4.2em;position:relative}
+[data-view=checklist] .crit-id{position:absolute;left:0;top:17px}
+[data-view=checklist] .segs{margin-top:10px}
+.crit[data-state=fail] legend .crit-id{color:var(--fail-ink)}
+.crit[data-state=pass] legend .crit-id{color:var(--pass)}
+.sec-h{font-size:1.25rem;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.seg span{padding:0 12px;font-size:.92rem}
+.issues-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:start}
+.issues-cols h2{font-size:1.2rem;margin:0 0 14px}
+.report-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.report h2{font-size:1.7rem;margin:0}
+.report h3{padding-top:12px;border-top:2px solid var(--ink)}
+.steps{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.steps li{background:var(--surface);padding:16px}
+.steps a{font-weight:700}
+.steps p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+@media (max-width:980px){.cols,.issues-cols{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media (max-width:760px){[data-view=checklist] .crit{padding-left:0}[data-view=checklist] .crit-id{position:static}}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static;height:auto;padding:12px 16px;gap:10px}
+  .rail ul{display:flex;overflow-x:auto;gap:4px}
+  .rail a{white-space:nowrap;padding:0 10px}
+  .rail .meta{display:none}
+  .bar{padding:12px 16px;position:static}
+  .bar dl{gap:4px 16px}
+  .view{padding:24px 16px 64px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+  <nav class="rail" aria-label="Main">
+    <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/><circle cx="10" cy="18" r="2.6" fill="currentColor"/><circle cx="18" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="18" r="2.6" fill="currentColor"/></svg>Access Audit</div>
+    <ul>
+      <li><a href="#audits" data-nav="audits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Audits</a></li>
+      <li><a href="#setup" data-nav="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>Set up audit</a></li>
+      <li><a href="#checklist" data-nav="checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M4 20h16"/></svg>Checklist</a></li>
+      <li><a href="#issues" data-nav="issues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>Issues</a></li>
+      <li><a href="#report" data-nav="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13h2v4H9zM13 10h2v7h-2z"/></svg>Report</a></li>
+    </ul>
+    <p class="meta"><strong>WCAG 2.2 AA</strong>EN 301 549 V4.1.1<br>Manual testing with VoiceOver and TalkBack</p>
+  </nav>
+  <main id="main">
+    <div class="bar" role="region" aria-label="Current audit">
+      <span class="app" data-stat="app"></span>
+      <dl>
+        <div><dt>Score</dt><dd data-stat="score"></dd></div>
+        <div><dt>Pass</dt><dd data-stat="pass"></dd></div>
+        <div><dt>Fail</dt><dd data-stat="fail"></dd></div>
+        <div><dt>Not tested</dt><dd data-stat="nt"></dd></div>
+        <div><dt>Issues</dt><dd data-stat="issues"></dd></div>
+      </dl>
+      <span class="spacer"></span>
+      <button class="btn btn-small" data-print>Download PDF</button>
+    </div>
+
+    <section class="view" data-view="audits" aria-labelledby="h-audits">
+      <h1 id="h-audits">Audits</h1>
+      <p class="lede">Create an audit, test the real app with a screen reader, and hand the client a report they can act on.</p>
+      <ol class="steps">
+        <li><a href="#setup">1. Set up</a><p>App details and who it must work for.</p></li>
+        <li><a href="#checklist">2. Test</a><p>Pass, fail, not applicable or not tested, per criterion.</p></li>
+        <li><a href="#issues">3. Log issues</a><p>Evidence, severity, impact and the fix.</p></li>
+        <li><a href="#report">4. Report</a><p>Score, diagrams, before and after.</p></li>
+      </ol>
+      <h2>All audits</h2>
+      <div data-slot="audits"></div>
+      <p><button class="btn btn-small" data-reset>Restore the sample audit</button></p>
+    </section>
+
+    <section class="view" data-view="setup" aria-labelledby="h-setup" hidden>
+      <h1 id="h-setup">Set up the audit</h1>
+      <p class="lede">The groups you choose decide which checklist sections apply and how the score is split.</p>
+      <div class="cols">
+        <div data-slot="setup"></div>
+        <section class="side" aria-labelledby="h-an"><div class="panel"><h2 id="h-an">Automatic scan</h2><div data-slot="analysis"></div></div></section>
+      </div>
+    </section>
+
+    <section class="view" data-view="checklist" aria-labelledby="h-check" hidden>
+      <h1 id="h-check">Checklist</h1>
+      <p class="lede">Open the app with VoiceOver or TalkBack and record one result per criterion. Changes save as you go.</p>
+      <div class="cols">
+        <div data-slot="checklist"></div>
+        <section class="side" aria-labelledby="h-cov">
+          <div class="panel">
+            <h2 id="h-cov">Coverage</h2>
+            <div data-slot="grid"></div>
+            <ul class="legend">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7" fill="none" stroke="var(--pass)" stroke-width="2.5"/></svg>Pass</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="var(--fail)" stroke-width="2.5"/></svg>Fail</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" fill="none" stroke="var(--muted)" stroke-width="2.5"/></svg>Not applicable</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2" fill="var(--muted)"/></svg>Not tested</li>
+            </ul>
+          </div>
+          <div class="panel"><h2>Score</h2><p style="margin:0;font-size:2.2rem;font-weight:800;font-family:var(--font-mono)" data-stat="score"></p><p style="margin:0;font-weight:700" data-stat="band"></p></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" data-view="issues" aria-labelledby="h-issues" hidden>
+      <h1 id="h-issues">Issues</h1>
+      <p class="lede">Every failed criterion needs an issue with evidence, severity, impact and a recommended fix before the audit can be approved.</p>
+      <div class="issues-cols">
+        <section aria-labelledby="h-il"><h2 id="h-il">Logged issues</h2><div data-slot="issues"></div></section>
+        <section aria-labelledby="h-if" class="panel"><h2 id="h-if">Log a new issue</h2><div data-slot="issue-form"></div></section>
+      </div>
+    </section>
+
+    <section class="view" data-view="report" aria-labelledby="h-report" hidden>
+      <h1 id="h-report" class="sr-only">Report</h1>
+      <div class="report-tools no-print"><button class="btn btn-primary" data-print>Download PDF</button></div>
+      <div data-slot="report"></div>
+    </section>
+  </main>
+</div>
+<script src="core/data.js"></script>
+<script src="core/engine.js"></script>
+<script src="core/scanner.js"></script>
+<script src="core/app.js"></script>
+<script>App.init({ name: 'Access Audit', img: 'assets/' });</script>
+</body>
+</html>
