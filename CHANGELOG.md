@@ -6,6 +6,12 @@ Emerald Mobility Thai versions v1 to v13 and Access Audit v1 were updated in pla
 
 ## Access Audit
 
+### v3 (29 Nov 2026)
+Tag: `v1.1` (Release with the two Access Audit site zips)
+- The Access Audit tool is now the Professional design only. `access-audit/index.html` opens straight into it, with no page for choosing a design.
+- The other three designs (Innovative, Crazy, Experimental) moved to `access-audit-concepts/`, with their own start page, `core/` and `assets/`.
+- No design or behaviour changed in any of the four pages.
+
 ### v2 (27 Nov 2026)
 Tag: `v1.0` (Release with both site zips)
 - The "analyse" step is a fully automatic scan in all four design directions. Input is an Android accessibility dump (`adb shell uiautomator dump`) per screen, the matching screenshots and the screen density.

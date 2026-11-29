@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access Audit concepts</title>
+<style>
+:root{--bg:#F4F5F2;--surface:#FFFFFF;--ink:#14181A;--muted:#4D5558;--line:#D6DAD7;--focus:#C2410C;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111416;--surface:#1A1F22;--ink:#EBEFF0;--muted:#A9B2B5;--line:#2C3438;--focus:#FB923C;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111416;--surface:#1A1F22;--ink:#EBEFF0;--muted:#A9B2B5;--line:#2C3438;--focus:#FB923C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding-block:48px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(2rem,1.4rem + 2.4vw,3rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+p{max-width:64ch;color:var(--muted);margin:0 0 12px}
+ul{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+li a{display:grid;gap:10px;height:100%;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit}
+li a:hover{border-color:var(--ink)}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sw{height:120px;border-radius:10px}
+li strong{font-size:1.2rem}
+li span{color:var(--muted);font-size:.95rem}
+.note{margin-top:32px;font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Access Audit: three concept directions</h1>
+  <p>These are the three alternative looks for the Access Audit tool. The main tool uses the Professional design and lives on its own page. Each concept is the same working tool: set up an audit for chosen disability groups, test with VoiceOver or TalkBack, log issues, and get a report with diagrams and before-and-after designs. Only the look and the signature feature change.</p>
+  <p>The sample audit is Emerald Mobility’s original design export. Its results are demonstration data, built from the project’s own notes and measurements.</p>
+  <ul>
+    <li><a href="innovative.html"><svg class="sw" viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#13112A"/><rect x="20" y="12" width="56" height="100" rx="10" fill="#0B0A1C" stroke="#37326B"/><polyline points="34,28 60,40 34,58 62,74 40,96" fill="none" stroke="#8EF0C6" stroke-width="2" stroke-dasharray="4 3"/><rect x="28" y="50" width="40" height="14" rx="3" fill="none" stroke="#FFD166" stroke-width="2"/><rect x="92" y="24" width="128" height="40" rx="8" fill="#1D1A3C"/><rect x="102" y="38" width="80" height="8" rx="2" fill="#F2EFFF"/><rect x="92" y="76" width="60" height="18" rx="9" fill="#8EF0C6"/></svg><strong>Innovative</strong><span>Hear it first. A swipe simulator steps through the screen like VoiceOver, as designed and as fixed, with suggestions in a side panel.</span></a></li>
+    <li><a href="crazy.html"><svg class="sw" viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#FF6A2B"/><rect x="12" y="12" width="120" height="96" rx="16" fill="#fff"/><g fill="#1A0B00"><circle cx="32" cy="74" r="6"/><circle cx="48" cy="74" r="6"/><circle cx="32" cy="90" r="6"/><circle cx="68" cy="74" r="6"/><circle cx="84" cy="90" r="6"/></g><circle cx="48" cy="90" r="5" fill="none" stroke="#D0261B" stroke-width="3"/><rect x="24" y="26" width="60" height="22" rx="4" fill="#1A0B00"/><rect x="142" y="12" width="86" height="54" rx="16" fill="#2B3BFF"/><rect x="142" y="74" width="40" height="34" rx="14" fill="#C8F03C"/><rect x="188" y="74" width="40" height="34" rx="14" fill="#FFB3DA"/></svg><strong>Crazy, but really nice</strong><span>Loud bento board. The score is drawn as braille cells: one dot per criterion, solid when it passes.</span></a></li>
+    <li><a href="experimental.html"><svg class="sw" viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#DCE6E9"/><g stroke="#B7C7CC"><path d="M0 30h240M0 60h240M0 90h240M60 0v120M120 0v120M180 0v120"/></g><rect x="12" y="10" width="216" height="16" fill="#F4F8F9" stroke="#0A0F11" stroke-width="2"/><rect x="16" y="36" width="58" height="76" fill="#fff" stroke="#0A0F11" stroke-width="2"/><rect x="88" y="36" width="58" height="76" fill="#fff" stroke="#0A0F11" stroke-width="2"/><rect x="160" y="36" width="58" height="76" fill="#fff" stroke="#0A0F11" stroke-width="2"/><ellipse cx="44" cy="60" rx="22" ry="10" fill="none" stroke="#D21F14" stroke-width="3"/><path d="M104 54l20 20m0-20l-20 20" stroke="#D21F14" stroke-width="3"/></svg><strong>Experimental</strong><span>The journey as a marked-up tape of screens with red-pen notes, and a command bar: type “fail D7” to record a result.</span></a></li>
+  </ul>
+  <p class="note">Download PDF saves a PDF of the report. Outside Claude it opens the print dialog; choose Save as PDF.</p>
+</main>
+</body>
+</html>

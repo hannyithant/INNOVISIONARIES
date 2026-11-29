@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core/base.css">
+<style>
+:root{
+  --orange:#FF6A2B;--blue:#2B3BFF;--lime:#C8F03C;--pink:#FFB3DA;--paper:#FFFFFF;
+  --bg:var(--orange);--surface:#FFFFFF;--ink:#1A0B00;--muted:#5A3A2A;--line:#F1D9CC;--line-strong:#8A5A44;
+  --accent:#1A0B00;--accent-ink:#FFFFFF;--focus:#2B3BFF;
+  --pass:#0B7A3B;--pass-soft:#DDF5E5;--fail:#D0261B;--fail-soft:#FFE3DE;--fail-ink:#B21F15;--na-strong:#2B3BFF;
+  --font:"Bricolage Grotesque",system-ui,sans-serif;--font-display:var(--font);--font-mono:var(--font);
+  --radius:28px;--radius-s:16px;color-scheme:light;
+}
+body{font-size:18px;font-variation-settings:"wdth" 100}
+.top{display:flex;align-items:center;gap:16px;padding:18px 28px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.5rem;letter-spacing:-.03em;display:flex;gap:10px;align-items:center;font-variation-settings:"wdth" 75}
+.top nav ul{display:flex;gap:8px;list-style:none;margin:0;padding:6px;background:var(--ink);border-radius:99px;flex-wrap:wrap}
+.top nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;color:#fff;text-decoration:none;font-weight:700}
+.top nav a[aria-current=page]{background:var(--lime);color:var(--ink)}
+.top nav a:focus-visible{outline-color:var(--lime)}
+.top .score-pill{margin-left:auto;background:var(--surface);border-radius:99px;padding:8px 18px;font-weight:800}
+.view{padding:12px 28px 80px;max-width:1320px;margin:0 auto}
+.view>h1{font-size:clamp(2.6rem,1.6rem + 4vw,5.6rem);line-height:.9;letter-spacing:-.04em;margin:8px 0 14px;font-variation-settings:"wdth" 75;font-weight:800}
+.lede{max-width:56ch;margin:0 0 28px;font-size:1.1rem;color:#2A1200}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.tile{border-radius:var(--radius);padding:26px;box-shadow:0 18px 30px -18px rgba(70,20,0,.55),inset 0 -6px 0 rgba(0,0,0,.08);min-width:0}
+.tile h2{margin:0 0 8px;font-size:1.35rem;letter-spacing:-.02em}
+.t-score{grid-column:span 7;background:var(--paper)}
+.t-groups{grid-column:span 5;background:var(--blue);color:#fff}
+.t-issues{grid-column:span 4;background:var(--lime)}
+.t-next{grid-column:span 4;background:var(--pink)}
+.t-journey{grid-column:span 4;background:var(--paper)}
+.big{font-size:clamp(4rem,2rem + 7vw,8.5rem);line-height:.85;font-weight:800;letter-spacing:-.05em;font-variation-settings:"wdth" 75;margin:6px 0 4px}
+.band{font-size:1.3rem;font-weight:800;margin:0 0 18px}
+.braille{display:flex;flex-wrap:wrap;gap:14px 18px}
+.cellg{display:grid;grid-template-columns:repeat(2,18px);gap:6px}
+.dot{width:18px;height:18px;border-radius:50%}
+.dot.pass{background:var(--ink)}
+.dot.fail{border:3px solid var(--fail);background:var(--fail-soft);position:relative}
+.dot.fail::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;background:var(--fail);transform:rotate(45deg)}
+.dot.na{background:transparent;border:3px solid #C9B6AB}
+.dot.nt{border:2px dashed #8A5A44}
+.dot.empty{visibility:hidden}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:18px 0 0;font-size:.92rem;font-weight:600}
+.key li{display:flex;align-items:center;gap:8px}
+.key .dot{width:14px;height:14px}
+.g-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 0;border-top:2px solid rgba(255,255,255,.35)}
+.g-row:first-of-type{border-top:0}
+.g-row b{font-size:3rem;letter-spacing:-.04em;font-variation-settings:"wdth" 75}
+.g-row span{font-weight:700;font-size:1.1rem}
+.g-row small{display:block;font-weight:500;opacity:.9;font-size:.85rem}
+.sev{list-style:none;padding:0;margin:10px 0 16px;display:grid;gap:6px}
+.sev li{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;border-bottom:2px solid rgba(26,11,0,.2);padding:6px 0}
+.tile .btn{border-width:3px;border-radius:99px}
+.todo{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px;font-weight:600}
+.todo li{background:rgba(255,255,255,.55);border-radius:14px;padding:10px 12px}
+/* chunky checklist */
+.work{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.panel{background:var(--surface);border-radius:var(--radius);padding:26px;box-shadow:0 18px 30px -18px rgba(70,20,0,.55)}
+.panel+.panel{margin-top:18px}
+.panel h2{margin:0 0 12px}
+.side{position:sticky;top:16px}
+.sec{background:var(--surface);border-radius:var(--radius);padding:24px 26px;box-shadow:0 18px 30px -18px rgba(70,20,0,.55)}
+.sec-h{font-size:2rem;line-height:1;letter-spacing:-.03em;font-variation-settings:"wdth" 75}
+.crit{border-top:2px dashed var(--line)}
+.crit-id{font-weight:800;color:var(--ink)!important;background:var(--lime);border-radius:8px;padding:0 8px;min-width:auto!important;margin-right:6px}
+.crit[data-state=fail] .crit-id{background:var(--fail);color:#fff!important}
+.seg span{border-radius:99px;border-width:3px;font-weight:700}
+.seg-na input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.issues-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px;align-items:start}
+.issue-row{border-radius:22px;border:0;box-shadow:0 12px 24px -16px rgba(70,20,0,.6)}
+.report{background:var(--surface);border-radius:var(--radius);padding:40px;max-width:1000px}
+.report h2{font-size:2.6rem;letter-spacing:-.04em;line-height:1;font-variation-settings:"wdth" 75;margin:0}
+.report h3{display:inline-block;background:var(--lime);padding:4px 14px;border-radius:12px}
+.r-big .num{font-variation-settings:"wdth" 75;font-size:4.5em}
+.tools{margin:0 0 18px}
+.audits-wrap{background:var(--surface);border-radius:var(--radius);padding:10px 22px;margin-top:28px}
+@media (max-width:1000px){.t-score,.t-groups{grid-column:span 12}.t-issues,.t-next,.t-journey{grid-column:span 6}.work,.issues-cols{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media (max-width:640px){.top{padding:14px 16px}.top nav{width:100%;order:3}.top nav ul{overflow-x:auto;flex-wrap:nowrap}.top nav a{white-space:nowrap;padding:0 14px}.view{padding:8px 16px 64px}.t-issues,.t-next,.t-journey{grid-column:span 12}.tile,.sec,.panel{padding:20px}.report{padding:20px}.report h2{font-size:2rem}}
+@media print{.report{box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top shell">
+  <div class="brand"><svg width="30" height="40" viewBox="0 0 30 40" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#1A0B00"/><circle cx="22" cy="8" r="6" fill="#2B3BFF"/><circle cx="8" cy="20" r="6" fill="#fff"/><circle cx="22" cy="20" r="6" fill="#1A0B00"/><circle cx="8" cy="32" r="6" fill="#C8F03C"/><circle cx="22" cy="32" r="5" fill="none" stroke="#1A0B00" stroke-width="2"/></svg>Access Audit</div>
+  <nav aria-label="Main"><ul>
+    <li><a href="#audits" data-nav="audits">Board</a></li>
+    <li><a href="#setup" data-nav="setup">Set up</a></li>
+    <li><a href="#checklist" data-nav="checklist">Checklist</a></li>
+    <li><a href="#issues" data-nav="issues">Issues</a></li>
+    <li><a href="#report" data-nav="report">Report</a></li>
+  </ul></nav>
+  <p class="score-pill"><span data-stat="app"></span>: <span data-stat="score"></span></p>
+</header>
+<main id="main">
+  <section class="view" data-view="audits" aria-labelledby="h-board">
+    <h1 id="h-board">Can everyone use it?</h1>
+    <p class="lede">Every dot below is one checklist criterion, grouped six to a cell like braille. Solid means it passes.</p>
+    <div class="bento">
+      <section class="tile t-score" aria-labelledby="h-sc">
+        <h2 id="h-sc"><span data-stat="app"></span> score</h2>
+        <p class="big" data-stat="score"></p>
+        <p class="band" data-stat="band"></p>
+        <div class="braille" role="img" aria-label=""></div>
+        <ul class="key" aria-hidden="true"><li><span class="dot pass"></span>Pass</li><li><span class="dot fail"></span>Fail</li><li><span class="dot na"></span>Not applicable</li><li><span class="dot nt"></span>Not tested</li></ul>
+      </section>
+      <section class="tile t-groups" aria-labelledby="h-gr"><h2 id="h-gr">By group</h2><div class="groups-out"></div></section>
+      <section class="tile t-issues" aria-labelledby="h-is"><h2 id="h-is"><span data-stat="issues"></span> issues</h2><ul class="sev"></ul><a class="btn" href="#issues">See issues</a></section>
+      <section class="tile t-next" aria-labelledby="h-nx"><h2 id="h-nx">Before you send it</h2><ul class="todo"></ul></section>
+      <section class="tile t-journey" aria-labelledby="h-jo"><h2 id="h-jo">Journeys</h2><div class="journey-out"></div><a class="btn btn-primary" href="#report">Open the report</a></section>
+    </div>
+    <div class="audits-wrap"><h2>All audits</h2><div data-slot="audits"></div><p><button class="btn btn-small" data-reset>Restore the sample audit</button></p></div>
+  </section>
+
+  <section class="view" data-view="setup" aria-labelledby="h-setup" hidden>
+    <h1 id="h-setup">Who is it for?</h1>
+    <p class="lede">Pick the people this app has to work for. Each one gets a score.</p>
+    <div class="work"><div class="panel" data-slot="setup"></div><section class="panel" aria-labelledby="h-an"><h2 id="h-an">Scan it automatically</h2><div data-slot="analysis"></div></section></div>
+  </section>
+
+  <section class="view" data-view="checklist" aria-labelledby="h-check" hidden>
+    <h1 id="h-check">Test it</h1>
+    <p class="lede">Grab the phone, turn on VoiceOver or TalkBack, and mark each one.</p>
+    <div class="work">
+      <div data-slot="checklist" class="checklist-stack" style="display:grid;gap:18px"></div>
+      <section class="side" aria-labelledby="h-live"><div class="panel"><h2 id="h-live">Live score: <span data-stat="score"></span></h2><div class="braille" role="img" aria-label=""></div></div></section>
+    </div>
+  </section>
+
+  <section class="view" data-view="issues" aria-labelledby="h-issues" hidden>
+    <h1 id="h-issues">What broke</h1>
+    <p class="lede">Every fail needs evidence, a severity, what it does to people, and a fix.</p>
+    <div class="issues-cols"><section aria-labelledby="h-il"><h2 id="h-il" class="sr-only">Logged issues</h2><div data-slot="issues"></div></section><section class="panel" aria-labelledby="h-if"><h2 id="h-if">Log a new one</h2><div data-slot="issue-form"></div></section></div>
+  </section>
+
+  <section class="view" data-view="report" aria-labelledby="h-report" hidden>
+    <h1 id="h-report" class="sr-only">Report</h1>
+    <div class="tools no-print"><button class="btn btn-primary" data-print style="background:var(--lime);color:var(--ink);border-color:var(--ink);border-width:3px">Download PDF</button></div>
+    <div data-slot="report"></div>
+  </section>
+</main>
+<script src="core/data.js"></script>
+<script src="core/engine.js"></script>
+<script src="core/scanner.js"></script>
+<script src="core/app.js"></script>
+<script>
+(function () {
+  const A = Audit;
+  function braille() {
+    const list = A.inScope(); const cells = [];
+    for (let i = 0; i < list.length; i += 6) cells.push(list.slice(i, i + 6));
+    const order = [0, 3, 1, 4, 2, 5]; // braille numbering: dots 1-3 left column, 4-6 right
+    const html = cells.map((c) => `<span class="cellg">${order.map((k) => c[k] ? `<span class="dot ${A.audit.results[c[k].id] || 'nt'}"></span>` : '<span class="dot empty"></span>').join('')}</span>`).join('');
+    const t = A.score();
+    document.querySelectorAll('.braille').forEach((b) => { b.innerHTML = html; b.setAttribute('aria-label', `${list.length} criteria: ${t.pass} pass, ${t.fail} fail, ${t.na} not applicable, ${t.nt} not tested.`); });
+  }
+  function update() {
+    braille();
+    document.querySelector('.groups-out').innerHTML = A.groupScores().map((g) => `<p class="g-row"><span>${A.esc(g.name)}<small>${g.pass} pass, ${g.fail} fail</small></span><b>${g.score == null ? '–' : g.score + '%'}</b></p>`).join('');
+    document.querySelector('.sev').innerHTML = ['Critical', 'Major', 'Minor'].map((s) => `<li><span>${s}</span><span>${A.audit.issues.filter((i) => i.severity === s).length}</span></li>`).join('');
+    const open = A.approval().filter((a) => !a.ok);
+    document.querySelector('.todo').innerHTML = open.length ? open.map((a) => `<li>${A.esc(a.label)}. ${A.esc(a.detail)}.</li>`).join('') : '<li>Everything is in place. Send the report.</li>';
+    document.querySelector('.journey-out').innerHTML = A.journeySVG().replace('id="jour-t"', 'id="jour-t2"').replace('aria-labelledby="jour-t"', 'aria-labelledby="jour-t2"');
+  }
+  App.init({ name: 'Access Audit', img: 'assets/', update });
+})();
+</script>
+</body>
+</html>

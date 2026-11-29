@@ -6,8 +6,10 @@ Nov 27, 2026 · @AA
 
 Every change to the Access Audit prototypes gets a new row in the timeline and a dated section under Changes, newest first. The Emerald Mobility ride app has its own catalog and is not changed by this work.
 
-- Live link (private, all four directions): [Access Audit prototypes](https://claude.ai/artifact/31GTBjze2qYRra6twojgw4)
-- Project files: `audit-app/` (one page per direction, shared engine in `core/`, screenshots in `assets/`)
+- Live link (Professional design, the main tool): [Access Audit](https://claude.ai/artifact/31GTBjze2qYRra6twojgw4)
+- Concepts link (Innovative, Crazy, Experimental, private): [Access Audit concepts](https://claude.ai/artifact/EXR4nTUjFtGbH9ET4UZ5ja)
+- Project files: `audit-app/` (Professional tool as index.html, shared engine in `core/`, screenshots in `assets/`)
+- Concept files: `audit-app-concepts/` (three direction pages with their own copy of `core/` and `assets/`), hosting zip `audit-app-concepts/audit-app-concepts-site.zip`
 - Hosting zip for Netlify or similar: `audit-app/audit-app-site.zip`
 - Product brief the designs follow: `audit-app/PRODUCT.md`
 
@@ -15,10 +17,20 @@ Every change to the Access Audit prototypes gets a new row in the timeline and a
 
 | Date | Version | What changed | Trigger |
 | --- | --- | --- | --- |
+| 29 Nov 2026 | v3 | Split: the main link is the Professional design only and opens straight into it; Innovative, Crazy and Experimental moved to a separate concepts link. No design changes | AA: “only display professional UI … separate the other 3” |
 | 27 Nov 2026 | v2 | Fully automatic scan replaces the transcript suggestions; two wrong findings in the v1 sample corrected | AA: “fully automatic scan” |
 | 27 Nov 2026 | v1 | First build: four design directions on one shared audit engine, sample audit of Emerald Mobility, report with diagrams and before-and-after screens, PDF download | AA brief plus proposal and checklist PDFs |
 
 ## Changes
+
+### v3, 29 November 2026
+
+The Access Audit link now shows only the Professional design, and the other three designs have their own link.
+
+- **Main tool:** `access-audit/index.html` (and the Access Audit link) opens straight into the Professional design. The page for choosing a design and the other three pages were removed from it.
+- **Concepts:** `access-audit-concepts/` has a start page for Innovative, Crazy and Experimental, with its own copy of `core/` and `assets/`.
+- **Unchanged:** every page looks and works exactly as in v2. Both copies use the same engine, checklist, scan and sample data.
+- **Checks:** all four pages load with no script errors or missing files; no sideways scrolling at phone width on the Professional report and the concepts start page.
 
 ### v2, 27 November 2026
 
@@ -50,7 +62,7 @@ All four directions run the same flow from the proposal: set up the audit, test 
 - [ ] **“Analyse the app”:** answered by AA on 27 Nov: fully automatic scan. Built in v2 for Android dumps; see Known limits.
 - [ ] **Grade:** shown as a percentage plus a band (Strong 90+, Good with gaps 75+, Needs work 50+, Major barriers below 50). Confirm or give your own grades.
 - [ ] **Name:** “Access Audit” is a placeholder. Give the real product name.
-- [ ] **Which direction:** pick one (or parts of several) to take further.
+- [ ] **Which direction:** answered by AA on 29 Nov: Professional is the main tool; the other three are kept as concepts.
 - [ ] **Sample results:** the Emerald Mobility audit is demonstration data from the project’s build notes and measurements, not a formal audit.
 
 ## Known limits
