@@ -3,9 +3,9 @@
 Two web prototypes that explore how mobile apps can work well for blind and low-vision people who use the screen readers already built into their phones (VoiceOver on iPhone, TalkBack on Android).
 
 1. **Emerald Mobility** (`emerald-mobility/`): a ride-hailing app made screen-reader friendly, always on.
-   --> https://prototype-db1-ridehailing.netlify.app/home.html <--    
-3. **Access Audit** (`access-audit/`): a tool that grades how accessible a mobile app is and writes a report with fixes, in its Professional design.
-   --> https://visio-audit-advisory-prototype-v2.netlify.app/#report <--
+    --> https://prototype-db1-ridehailing.netlify.app/home.html <--    
+2. **Access Audit** (`access-audit/`): a tool that grades how accessible a mobile app is and writes a report with fixes, in its Professional design.
+    --> https://visio-audit-advisory-prototype-v2.netlify.app/#report <--
 
 
 
